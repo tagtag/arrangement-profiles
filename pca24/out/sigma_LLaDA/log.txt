@@ -1,0 +1,53 @@
+== sigma_LLaDA   (sigma, LLaDA-8B-Base, with a leading space)
+   reader sigfb_sigma;  28 input files
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Fable5__0-4.json  md5 ba2ab01b987afb520cb039ab8db07c7a  records 50  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Fable5__1-4.json  md5 c52cef2bdf7b09e3b2d9b1b0f40d3006  records 50  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Fable5__2-4.json  md5 a0760d30e9f3078817f5b76f96877334  records 50  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Fable5__3-4.json  md5 9b36189daf0303b4642c1130b59af2a6  records 50  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Gemini31__0-4.json  md5 1558812448c38c8ddfc818c869df461a  records 50  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Gemini31__1-4.json  md5 4b7d03c94799313a2423c179e884cb95  records 50  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Gemini31__2-4.json  md5 748ff35e15be6a3901b6443e7e97a7a0  records 50  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Gemini31__3-4.json  md5 2cedc16c6b813a7240d26939b3ceae57  records 50  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT54__0-4.json  md5 9ea3da6ef6ee5d27c1dcb70fb5d23594  records 50  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT54__1-4.json  md5 95958fc70494fa50d06963d5655256ba  records 50  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT54__2-4.json  md5 b4b80a82171ed6d1028f0c05d4dc8b41  records 50  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT54__3-4.json  md5 8f2222a77f99e9d636b6318c2bd1a1bc  records 50  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT56__0-4.json  md5 7cffc810d4e6db7dd70e0eac935eb75d  records 50  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT56__1-4.json  md5 05b63ab806a57016784dad2f9048d75d  records 50  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT56__2-4.json  md5 9a2842f1c6c89afcd714574d034ed682  records 50  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT56__3-4.json  md5 53aeff645e1a1d774135f97ea769b0b4  records 50  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus__0-4.json  md5 370d2d6fad0575c49a45210016a4c2ef  records 172  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus__1-4.json  md5 f22d40b1aaab07fb9309a92730a1b2f9  records 172  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus__2-4.json  md5 0e95654d78f106653a5b4aa2fe19f230  records 172  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus__3-4.json  md5 603772fa1bbd92fd6244c3c5d7f0ec05  records 172  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus_gpt__0-4.json  md5 0b388d09163f5f0b5b3d3674704ef3ef  records 40  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus_gpt__1-4.json  md5 ba6fa3aa2e70330bfa5c35cc6fe198da  records 40  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus_gpt__2-4.json  md5 8ae7afb6d9aceefffff44156148c7cbb  records 40  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus_gpt__3-4.json  md5 70ed2a91390281242fd961b0054b9bdb  records 39  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Opus46__0-4.json  md5 8a0421fe5c893419661b3c39e910a8d9  records 50  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Opus46__1-4.json  md5 daae4794b4ce0103e765eac1cbeb1355  records 50  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Opus46__2-4.json  md5 67e1704440aff1c51d01135e8235a6fc  records 50  prefix_space TRUE  rearrange text
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Opus46__3-4.json  md5 ef371bb6471d3a883c10cde7f511a10c  records 50  prefix_space TRUE  rearrange text
+  check: max |sigma(ABCD) - sigma_fb_written| 0.00e+00;  max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00
+  check: text of 1847 records identical to the corpus files
+   texts used (corpus x category):
+              
+               causal noncausal
+       sagawa     500       500
+       ours       338       350
+       chatgpt     79        80
+   written arrangement ABCD, medians (compare with correction/logs 45, 52):
+      corpus_set  category midrank_ABCD value_ABCD
+         chatgpt    causal       0.4375  -0.013155
+            ours    causal       0.4792   0.056126
+          sagawa    causal       0.4375   0.074372
+         chatgpt noncausal       0.5208   0.002027
+            ours noncausal       0.4375   0.035721
+          sagawa noncausal       0.5208   0.117372
+   causal vs non-causal: best pair PC6-PC17 of 24 components (D 0.228, AUC 0.564); next: PC11-PC17 0.226, PC12-PC17 0.224, PC6-PC11 0.221
+   the same plane within each corpus set (own pooled covariance):
+      corpus_set n_causal n_noncausal     D   AUC
+          sagawa      500         500 0.216 0.557
+            ours      338         350 0.209 0.565
+         chatgpt       79          80 0.444 0.614
+   rank 24;  % variance PC1..PC5: 53.68 10.03 9.19 9.17 2.84

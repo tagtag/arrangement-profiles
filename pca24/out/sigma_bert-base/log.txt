@@ -1,0 +1,46 @@
+== sigma_bert-base   (sigma, bert-base-uncased, WordPiece (no seam either way))
+   reader sigfb_sigma;  21 input files
+  correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__graphcorpus_gpt__0-4.json  md5 b35f87bd5070b32f8132bcfc1be69b80  records 40  prefix_space NA  rearrange NA
+  correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__graphcorpus_gpt__1-4.json  md5 e79d71cf803ab8bafd66a53b7b029077  records 40  prefix_space NA  rearrange NA
+  correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__graphcorpus_gpt__2-4.json  md5 410ebe0392dc1a1c6be37be052eee1ce  records 40  prefix_space NA  rearrange NA
+  correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__graphcorpus_gpt__3-4.json  md5 12444a99d007a5413e49b226367b8500  records 39  prefix_space NA  rearrange NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__0-12.json  md5 3e07cef375f92ba9b5a5d69997759ae9  records 58  prefix_space NA  rearrange NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__1-12.json  md5 8529d976c1dfd97791cabaa4feeb278f  records 58  prefix_space NA  rearrange NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__10-12.json  md5 a0ab6e72757e11ac98106f1fb4588681  records 57  prefix_space NA  rearrange NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__11-12.json  md5 23ecb3491e098c4d541a8b2db3242e4a  records 57  prefix_space NA  rearrange NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__2-12.json  md5 54fbdaee4193b4c3605d8364110ba1cb  records 58  prefix_space NA  rearrange NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__3-12.json  md5 5fd9769cba4a952e15e3dd1757ff6990  records 58  prefix_space NA  rearrange NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__4-12.json  md5 42c1e1c6a24eb840ea566738db0f67c5  records 57  prefix_space NA  rearrange NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__5-12.json  md5 8ed7c6ee86d4f71988c3ab2c210f7f38  records 57  prefix_space NA  rearrange NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__6-12.json  md5 4a2564f210003344e27289e2432794a1  records 57  prefix_space NA  rearrange NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__7-12.json  md5 dff60f48f318f1fc21401d00458ad636  records 57  prefix_space NA  rearrange NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__8-12.json  md5 f0eeec7a8f269d90a412264b977e808f  records 57  prefix_space NA  rearrange NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__9-12.json  md5 c832d01334d2e4d2a692f3ff16c62ddc  records 57  prefix_space NA  rearrange NA
+  order-intervention/results_sigfb/sigfb_bert-base-uncased__Fable5__0-1.json  md5 21f7741c529f05dcb076ebb57e49c382  records 200  prefix_space NA  rearrange NA
+  order-intervention/results_sigfb/sigfb_bert-base-uncased__Gemini31__0-1.json  md5 9a23a56062a260902e7d1d2cade657d0  records 200  prefix_space NA  rearrange NA
+  order-intervention/results_sigfb/sigfb_bert-base-uncased__GPT54__0-1.json  md5 ed0ef9c21f8f5aa7b70b1d4b695eb912  records 200  prefix_space NA  rearrange NA
+  order-intervention/results_sigfb/sigfb_bert-base-uncased__GPT56__0-1.json  md5 b6a43f4f09648d9ecf338d3b0027d725  records 200  prefix_space NA  rearrange NA
+  order-intervention/results_sigfb/sigfb_bert-base-uncased__Opus46__0-1.json  md5 e3adfeb20b9fe87790d5dddee72241c2  records 200  prefix_space NA  rearrange NA
+  check: max |sigma(ABCD) - sigma_fb_written| 0.00e+00;  max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00
+  check: text of 1847 records identical to the corpus files
+   texts used (corpus x category):
+              
+               causal noncausal
+       sagawa     500       500
+       ours       338       350
+       chatgpt     79        80
+   written arrangement ABCD, medians (compare with correction/logs 45, 52):
+      corpus_set  category midrank_ABCD value_ABCD
+         chatgpt    causal       0.6042    0.09336
+            ours    causal       0.5833    0.07707
+          sagawa    causal       0.4375   -0.20476
+         chatgpt noncausal       0.5208   -0.04936
+            ours noncausal       0.4792    0.09666
+          sagawa noncausal       0.5208    0.11400
+   causal vs non-causal: best pair PC1-PC2 of 24 components (D 0.636, AUC 0.667); next: PC1-PC7 0.621, PC1-PC3 0.616, PC1-PC6 0.614
+   the same plane within each corpus set (own pooled covariance):
+      corpus_set n_causal n_noncausal     D   AUC
+          sagawa      500         500 1.021 0.766
+            ours      338         350 0.292 0.576
+         chatgpt       79          80 0.608 0.656
+   rank 24;  % variance PC1..PC5: 62.78 8.43 8.27 7.51 2.48

@@ -1,0 +1,5 @@
+delta1/queue/
+delta1/logs/
+delta1/results/*.tmp.*
+out/logs/
+*.tgz

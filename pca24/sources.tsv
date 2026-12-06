@@ -1,0 +1,25 @@
+# One PCA per row. globs: ';'-separated, relative to the repository root.
+# reader: sigfb_sigma (block_sigma_fb.py, sigma_fb), sigfb_delta_l2r (block_sigma_fb.py,
+#   Delta_block from ll_l2r as in step 52), blkord_perms (block_order_pll.py with 'perms').
+name	quantity	evaluator	setting	setting_label	reader	globs
+sigma_LLaDA	sigma	LLaDA-8B-Base	1	with a leading space	sigfb_sigma	correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__*.json
+sigma_iLLaDA	sigma	iLLaDA-8B-Base	1	with a leading space	sigfb_sigma	correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__*.json
+sigma_bert-base	sigma	bert-base-uncased	-	WordPiece (no seam either way)	sigfb_sigma	correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__*.json;correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__*.json;order-intervention/results_sigfb/sigfb_bert-base-uncased__*__0-1.json
+delta_l2r_LLaDA	delta	LLaDA-8B-Base	1	setting 1, log P = log P_l2r	sigfb_delta_l2r	correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__*.json
+delta_l2r_iLLaDA	delta	iLLaDA-8B-Base	1	setting 1, log P = log P_l2r	sigfb_delta_l2r	correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__*.json
+delta_l2r_bert-base	delta	bert-base-uncased	-	log P = log P_l2r (WordPiece)	sigfb_delta_l2r	correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__*.json;correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__*.json;order-intervention/results_sigfb/sigfb_bert-base-uncased__*__0-1.json
+delta1_gpt2	delta	gpt2	1	setting 1 (leading space), recomputed	blkord_perms	pca24/delta1/results/blkord_gpt2__*.json
+delta1_gpt2-medium	delta	gpt2-medium	1	setting 1 (leading space), recomputed	blkord_perms	pca24/delta1/results/blkord_gpt2-medium__*.json
+delta1_gpt2-large	delta	gpt2-large	1	setting 1 (leading space), recomputed	blkord_perms	pca24/delta1/results/blkord_gpt2-large__*.json
+delta1_gpt2-xl	delta	gpt2-xl	1	setting 1 (leading space), recomputed	blkord_perms	pca24/delta1/results/blkord_gpt2-xl__*.json
+delta1_Qwen3-4B	delta	Qwen3-4B-Base	1	setting 1 (leading space), recomputed	blkord_perms	pca24/delta1/results/blkord_Qwen_Qwen3-4B-Base__*.json
+delta2A_gpt2	delta	gpt2	2A	setting 2A (no leading space, token blocks)	blkord_perms	correction/data/runpod_ab/results_delta_2a/blkord_gpt2__*.json
+delta2A_gpt2-medium	delta	gpt2-medium	2A	setting 2A (no leading space, token blocks)	blkord_perms	correction/data/runpod_ab/results_delta_2a/blkord_gpt2-medium__*.json
+delta2A_gpt2-large	delta	gpt2-large	2A	setting 2A (no leading space, token blocks)	blkord_perms	correction/data/runpod_ab/results_delta_2a/blkord_gpt2-large__*.json
+delta2A_gpt2-xl	delta	gpt2-xl	2A	setting 2A (no leading space, token blocks)	blkord_perms	correction/data/runpod_ab/results_delta_2a/blkord_gpt2-xl__*.json
+delta2A_Qwen3-4B	delta	Qwen3-4B-Base	2A	setting 2A (no leading space, token blocks)	blkord_perms	correction/data/runpod_ab/results_delta_2a/blkord_Qwen_Qwen3-4B-Base__*.json
+delta2B_gpt2	delta	gpt2	2B	setting 2B (no leading space, re-tokenized)	blkord_perms	correction/data/runpod_ab/results_delta_2b/blkord_gpt2__*.json
+delta2B_gpt2-medium	delta	gpt2-medium	2B	setting 2B (no leading space, re-tokenized)	blkord_perms	correction/data/runpod_ab/results_delta_2b/blkord_gpt2-medium__*.json
+delta2B_gpt2-large	delta	gpt2-large	2B	setting 2B (no leading space, re-tokenized)	blkord_perms	correction/data/runpod_ab/results_delta_2b/blkord_gpt2-large__*.json
+delta2B_gpt2-xl	delta	gpt2-xl	2B	setting 2B (no leading space, re-tokenized)	blkord_perms	correction/data/runpod_ab/results_delta_2b/blkord_gpt2-xl__*.json
+delta2B_Qwen3-4B	delta	Qwen3-4B-Base	2B	setting 2B (no leading space, re-tokenized)	blkord_perms	correction/data/runpod_ab/results_delta_2b/blkord_Qwen_Qwen3-4B-Base__*.json

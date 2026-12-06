@@ -1,0 +1,50 @@
+# model=gpt2-large (causal)  corpus=fixed_text_GPT56.json  max_perms=24  shard=0/1  rearrange=text  prefix_space=True
+#   causal 10/100  (7s)
+#   causal 20/100  (11s)
+#   causal 30/100  (16s)
+#   causal 40/100  (21s)
+#   causal 50/100  (25s)
+#   causal 60/100  (30s)
+#   causal 70/100  (35s)
+#   causal 80/100  (40s)
+#   causal 90/100  (44s)
+#   causal 100/100  (49s)
+# done causal: 100 texts
+#   noncausal 10/100  (54s)
+#   noncausal 20/100  (58s)
+#   noncausal 30/100  (63s)
+#   noncausal 40/100  (68s)
+#   noncausal 50/100  (72s)
+#   noncausal 60/100  (77s)
+#   noncausal 70/100  (82s)
+#   noncausal 80/100  (86s)
+#   noncausal 90/100  (91s)
+#   noncausal 100/100  (96s)
+# done noncausal: 100 texts
+
+============================================================================================
+Written block order among all block orders: gpt2-large (causal), fixed_text_GPT56.json
+  200/200 texts enumerated exactly
+  percentile: 0.50 = indistinguishable from an arbitrary order, 1.00 = the most forward-costly of them all
+============================================================================================
+group          n   med pct  mean pct    med z  strict max  med sigma   med max
+causal       100    0.7292    0.6612    0.711       14.0%    0.08767   0.21702
+noncausal    100    0.6875    0.6017    0.492        4.0%    0.05802   0.22955
+
+measure                med causal  med noncaus        r           p
+percentile_written         0.7292       0.6875   0.1543   5.907e-02
+z_written                  0.7113       0.4917   0.1740   3.363e-02
+sigma_written              0.0877       0.0580   0.1736   3.404e-02
+
+============================================================================================
+Reading
+============================================================================================
+  The authored order ranks EQUALLY HIGH in both groups.
+  With every between-set confound removed, what sigma
+  responds to is the text being in its authored order, not
+  its causal structure.  The causal/non-causal effect size
+  is then not evidence that entropy production measures
+  causality.
+
+# wrote /workspace/delta1_send/runpod_delta1/results_delta1/blkord_gpt2-large__GPT56__0-1.json.tmp.3  (96s)
+output check ok: 200 records with 24 values

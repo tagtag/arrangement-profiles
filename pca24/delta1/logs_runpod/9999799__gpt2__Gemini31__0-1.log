@@ -1,0 +1,48 @@
+# model=gpt2 (causal)  corpus=fixed_text_Gemini31.json  max_perms=24  shard=0/1  rearrange=text  prefix_space=True
+#   causal 10/100  (3s)
+#   causal 20/100  (5s)
+#   causal 30/100  (6s)
+#   causal 40/100  (8s)
+#   causal 50/100  (10s)
+#   causal 60/100  (11s)
+#   causal 70/100  (13s)
+#   causal 80/100  (15s)
+#   causal 90/100  (16s)
+#   causal 100/100  (18s)
+# done causal: 100 texts
+#   noncausal 10/100  (20s)
+#   noncausal 20/100  (21s)
+#   noncausal 30/100  (23s)
+#   noncausal 40/100  (25s)
+#   noncausal 50/100  (26s)
+#   noncausal 60/100  (28s)
+#   noncausal 70/100  (30s)
+#   noncausal 80/100  (31s)
+#   noncausal 90/100  (33s)
+#   noncausal 100/100  (35s)
+# done noncausal: 100 texts
+
+============================================================================================
+Written block order among all block orders: gpt2 (causal), fixed_text_Gemini31.json
+  200/200 texts enumerated exactly
+  percentile: 0.50 = indistinguishable from an arbitrary order, 1.00 = the most forward-costly of them all
+============================================================================================
+group          n   med pct  mean pct    med z  strict max  med sigma   med max
+causal       100    0.7292    0.6642    0.743       13.0%    0.07308   0.22165
+noncausal    100    0.5417    0.5204    0.136        8.0%    0.01368   0.22547
+
+measure                med causal  med noncaus        r           p
+percentile_written         0.7292       0.5417   0.2863   4.621e-04
+z_written                  0.7432       0.1358   0.2906   3.867e-04
+sigma_written              0.0731       0.0137   0.2624   1.353e-03
+
+============================================================================================
+Reading
+============================================================================================
+  The authored order ranks HIGHER among arbitrary block
+  orders for causal texts than for non-causal ones.  Within
+  a text, with length and vocabulary held fixed, sigma
+  responds to causal order specifically.
+
+# wrote /workspace/delta1_send/runpod_delta1/results_delta1/blkord_gpt2__Gemini31__0-1.json.tmp.3  (35s)
+output check ok: 200 records with 24 values

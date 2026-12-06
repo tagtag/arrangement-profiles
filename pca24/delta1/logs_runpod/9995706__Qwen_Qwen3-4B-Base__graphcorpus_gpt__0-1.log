@@ -1,0 +1,44 @@
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:01<00:03,  1.92s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:03<00:01,  1.91s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:03<00:00,  1.30s/it]
+# model=Qwen/Qwen3-4B-Base (causal)  corpus=fixed_text_graphcorpus_gpt.json  max_perms=24  shard=0/1  rearrange=text  prefix_space=True
+#   causal 10/79  (21s)
+#   causal 20/79  (33s)
+#   causal 30/79  (45s)
+#   causal 40/79  (58s)
+#   causal 50/79  (72s)
+#   causal 60/79  (85s)
+#   causal 70/79  (98s)
+# done causal: 79 texts
+#   noncausal 10/80  (122s)
+#   noncausal 20/80  (134s)
+#   noncausal 30/80  (146s)
+#   noncausal 40/80  (158s)
+#   noncausal 50/80  (170s)
+#   noncausal 60/80  (181s)
+#   noncausal 70/80  (193s)
+#   noncausal 80/80  (205s)
+# done noncausal: 80 texts
+
+============================================================================================
+Written block order among all block orders: Qwen/Qwen3-4B-Base (causal), fixed_text_graphcorpus_gpt.json
+  159/159 texts enumerated exactly
+  percentile: 0.50 = indistinguishable from an arbitrary order, 1.00 = the most forward-costly of them all
+============================================================================================
+group          n   med pct  mean pct    med z  strict max  med sigma   med max
+causal        79    0.7708    0.7028    0.866       21.5%    0.11150   0.31119
+noncausal     80    0.4792    0.4833   -0.061        2.5%   -0.01176   0.29259
+
+measure                med causal  med noncaus        r           p
+percentile_written         0.7708       0.4792   0.4476   1.064e-06
+z_written                  0.8661      -0.0607   0.4304   2.823e-06
+sigma_written              0.1115      -0.0118   0.3791   3.704e-05
+
+============================================================================================
+Reading
+============================================================================================
+  The authored order ranks HIGHER among arbitrary block
+  orders for causal texts than for non-causal ones.  Within
+  a text, with length and vocabulary held fixed, sigma
+  responds to causal order specifically.
+
+# wrote /workspace/delta1_send/runpod_delta1/results_delta1/blkord_Qwen_Qwen3-4B-Base__graphcorpus_gpt__0-1.json.tmp.2  (205s)
+output check ok: 159 records with 24 values

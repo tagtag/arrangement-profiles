@@ -1,0 +1,25 @@
+# model=gpt2 (causal)  corpus=fixed_text_Opus46.json  max_perms=24  shard=0/1  rearrange=text  prefix_space=True
+# done causal: 1 texts
+# done noncausal: 1 texts
+
+============================================================================================
+Written block order among all block orders: gpt2 (causal), fixed_text_Opus46.json
+  2/2 texts enumerated exactly
+  percentile: 0.50 = indistinguishable from an arbitrary order, 1.00 = the most forward-costly of them all
+============================================================================================
+group          n   med pct  mean pct    med z  strict max  med sigma   med max
+causal         1    0.9792    0.9792    1.668      100.0%    0.26991   0.26991
+noncausal      1    0.3125    0.3125   -0.824        0.0%   -0.21244   0.37278
+
+measure                med causal  med noncaus        r           p
+percentile_written         0.9792       0.3125      nan         nan
+z_written                  1.6678      -0.8236      nan         nan
+sigma_written              0.2699      -0.2124      nan         nan
+
+============================================================================================
+Reading
+============================================================================================
+  Non-causal texts rank HIGHER, which fits neither reading
+  and must be explained before anything is claimed.
+
+# wrote /workspace/delta1_send/runpod_delta1/logs/smoke_gpt2.json  (2s)

@@ -1,0 +1,23 @@
+#!/bin/bash
+# Run on the local WSL2 after the pod is up:  bash send_delta1.sh
+# Finds runpod_delta1.tgz and pod_setup_delta1.sh (newest copy under
+# ~/RESEARCH/LLM2 or the Windows Downloads folder), checks that the tgz is this
+# version (md5), puts both in ~/RESEARCH/LLM2/delta1_send and sends the folder
+# with runpodctl.  Note the "Code is: ..." it prints.
+set -e
+DEST="$HOME/RESEARCH/LLM2/delta1_send"
+WANT_MD5="@WANT_MD5@"
+find_one() {   # newest file with this name under the usual places
+    find "$HOME/RESEARCH/LLM2" /mnt/c/Users/*/Downloads -maxdepth 3 -name "$1" \
+         -not -path "$DEST/*" -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -1 | cut -d' ' -f2-
+}
+B=$(find_one runpod_delta1.tgz); S=$(find_one pod_setup_delta1.sh)
+[ -n "$B" ] || { echo "runpod_delta1.tgz not found: download it from the chat first"; exit 1; }
+[ -n "$S" ] || { echo "pod_setup_delta1.sh not found: download it from the chat first"; exit 1; }
+got=$(md5sum "$B" | cut -d' ' -f1)
+[ "$got" = "$WANT_MD5" ] || { echo "runpod_delta1.tgz md5 $got, expected $WANT_MD5 (old copy?): $B"; exit 1; }
+mkdir -p "$DEST"; rm -f "$DEST"/*
+cp -f "$B" "$S" "$DEST/"
+echo "folder ready: $DEST"; ls -l "$DEST"
+cd "$(dirname "$DEST")"
+runpodctl send "$(basename "$DEST")"

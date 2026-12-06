@@ -1,0 +1,48 @@
+# model=gpt2-medium (causal)  corpus=fixed_text_Opus46.json  max_perms=24  shard=0/1  rearrange=text  prefix_space=True
+#   causal 10/100  (5s)
+#   causal 20/100  (8s)
+#   causal 30/100  (11s)
+#   causal 40/100  (14s)
+#   causal 50/100  (18s)
+#   causal 60/100  (21s)
+#   causal 70/100  (24s)
+#   causal 80/100  (27s)
+#   causal 90/100  (30s)
+#   causal 100/100  (34s)
+# done causal: 100 texts
+#   noncausal 10/100  (37s)
+#   noncausal 20/100  (40s)
+#   noncausal 30/100  (43s)
+#   noncausal 40/100  (47s)
+#   noncausal 50/100  (50s)
+#   noncausal 60/100  (53s)
+#   noncausal 70/100  (56s)
+#   noncausal 80/100  (60s)
+#   noncausal 90/100  (63s)
+#   noncausal 100/100  (66s)
+# done noncausal: 100 texts
+
+============================================================================================
+Written block order among all block orders: gpt2-medium (causal), fixed_text_Opus46.json
+  200/200 texts enumerated exactly
+  percentile: 0.50 = indistinguishable from an arbitrary order, 1.00 = the most forward-costly of them all
+============================================================================================
+group          n   med pct  mean pct    med z  strict max  med sigma   med max
+causal       100    0.8542    0.8004    1.253       20.0%    0.16705   0.26229
+noncausal    100    0.6042    0.5625    0.275        3.0%    0.02820   0.23587
+
+measure                med causal  med noncaus        r           p
+percentile_written         0.8542       0.6042   0.5333   6.435e-11
+z_written                  1.2528       0.2746   0.5566   1.055e-11
+sigma_written              0.1671       0.0282   0.5444   2.937e-11
+
+============================================================================================
+Reading
+============================================================================================
+  The authored order ranks HIGHER among arbitrary block
+  orders for causal texts than for non-causal ones.  Within
+  a text, with length and vocabulary held fixed, sigma
+  responds to causal order specifically.
+
+# wrote /workspace/delta1_send/runpod_delta1/results_delta1/blkord_gpt2-medium__Opus46__0-1.json.tmp.0  (66s)
+output check ok: 200 records with 24 values

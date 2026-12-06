@@ -1,0 +1,24 @@
+== delta2B_gpt2-xl   (Delta_block, gpt2-xl, setting 2B (no leading space, re-tokenized))
+   reader blkord_perms;  2 input files
+  correction/data/runpod_ab/results_delta_2b/blkord_gpt2-xl__graphcorpus__0-1.json  md5 32c3b530d5657d27d06664b70051a8cb  records 688  prefix_space FALSE  rearrange text
+  correction/data/runpod_ab/results_delta_2b/blkord_gpt2-xl__graphcorpus_gpt__0-1.json  md5 34b1039c7024c49fadc170bc040fefc2  records 159  prefix_space FALSE  rearrange text
+  check: max |Delta(ABCD) - sigma_written| 0.00e+00;  max |midrank recomputed - percentile_written| 0.00e+00
+  check: max |Delta(pi) + Delta(pibar)| 0.00e+00 (antisymmetry)
+   texts used (corpus x category):
+              
+               causal noncausal
+       sagawa       0         0
+       ours       338       350
+       chatgpt     79        80
+   written arrangement ABCD, medians (compare with correction/logs 45, 52):
+      corpus_set  category midrank_ABCD value_ABCD
+         chatgpt    causal       0.7708    0.09664
+            ours    causal       0.7292    0.06731
+         chatgpt noncausal       0.5625    0.02321
+            ours noncausal       0.5625    0.02336
+   causal vs non-causal: best pair PC2-PC4 of 12 components (D 0.670, AUC 0.680); next: PC4-PC5 0.615, PC4-PC11 0.599, PC4-PC6 0.593
+   the same plane within each corpus set (own pooled covariance):
+      corpus_set n_causal n_noncausal     D   AUC
+            ours      338         350 0.641 0.671
+         chatgpt       79          80 0.811 0.723
+   rank 12;  % variance PC1..PC5: 29.27 27.85 23.90 3.71 3.48

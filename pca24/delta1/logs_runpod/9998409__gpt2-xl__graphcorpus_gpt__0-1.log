@@ -1,0 +1,43 @@
+# model=gpt2-xl (causal)  corpus=fixed_text_graphcorpus_gpt.json  max_perms=24  shard=0/1  rearrange=text  prefix_space=True
+#   causal 10/79  (9s)
+#   causal 20/79  (16s)
+#   causal 30/79  (22s)
+#   causal 40/79  (29s)
+#   causal 50/79  (37s)
+#   causal 60/79  (44s)
+#   causal 70/79  (50s)
+# done causal: 79 texts
+#   noncausal 10/80  (64s)
+#   noncausal 20/80  (70s)
+#   noncausal 30/80  (77s)
+#   noncausal 40/80  (83s)
+#   noncausal 50/80  (90s)
+#   noncausal 60/80  (96s)
+#   noncausal 70/80  (102s)
+#   noncausal 80/80  (109s)
+# done noncausal: 80 texts
+
+============================================================================================
+Written block order among all block orders: gpt2-xl (causal), fixed_text_graphcorpus_gpt.json
+  159/159 texts enumerated exactly
+  percentile: 0.50 = indistinguishable from an arbitrary order, 1.00 = the most forward-costly of them all
+============================================================================================
+group          n   med pct  mean pct    med z  strict max  med sigma   med max
+causal        79    0.7708    0.6870    0.815       12.7%    0.09892   0.22689
+noncausal     80    0.6042    0.5312    0.330        5.0%    0.02786   0.17962
+
+measure                med causal  med noncaus        r           p
+percentile_written         0.7708       0.6042   0.3269   3.670e-04
+z_written                  0.8147       0.3295   0.3421   1.975e-04
+sigma_written              0.0989       0.0279   0.3829   3.092e-05
+
+============================================================================================
+Reading
+============================================================================================
+  The authored order ranks HIGHER among arbitrary block
+  orders for causal texts than for non-causal ones.  Within
+  a text, with length and vocabulary held fixed, sigma
+  responds to causal order specifically.
+
+# wrote /workspace/delta1_send/runpod_delta1/results_delta1/blkord_gpt2-xl__graphcorpus_gpt__0-1.json.tmp.3  (109s)
+output check ok: 159 records with 24 values

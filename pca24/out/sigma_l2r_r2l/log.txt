@@ -1,0 +1,348 @@
+pca24_sigma_l2r_r2l.R   2026-12-06 13:56:51 
+repository: /home/claude/ext/sigma-order 
+
+ends_identity  fml_identity mean_identity   planted_l2r planted_r2l_0 
+         TRUE          TRUE          TRUE          TRUE          TRUE 
+planted_sigma       extract 
+         TRUE          TRUE 
+selftest OK
+
+== sigma_LLaDA (LLaDA-8B-Base), 28 files
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Fable5__0-4.json  md5 ba2ab01b987afb520cb039ab8db07c7a  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Fable5__1-4.json  md5 c52cef2bdf7b09e3b2d9b1b0f40d3006  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Fable5__2-4.json  md5 a0760d30e9f3078817f5b76f96877334  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Fable5__3-4.json  md5 9b36189daf0303b4642c1130b59af2a6  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT54__0-4.json  md5 9ea3da6ef6ee5d27c1dcb70fb5d23594  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT54__1-4.json  md5 95958fc70494fa50d06963d5655256ba  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT54__2-4.json  md5 b4b80a82171ed6d1028f0c05d4dc8b41  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT54__3-4.json  md5 8f2222a77f99e9d636b6318c2bd1a1bc  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT56__0-4.json  md5 7cffc810d4e6db7dd70e0eac935eb75d  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT56__1-4.json  md5 05b63ab806a57016784dad2f9048d75d  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT56__2-4.json  md5 9a2842f1c6c89afcd714574d034ed682  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT56__3-4.json  md5 53aeff645e1a1d774135f97ea769b0b4  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Gemini31__0-4.json  md5 1558812448c38c8ddfc818c869df461a  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Gemini31__1-4.json  md5 4b7d03c94799313a2423c179e884cb95  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Gemini31__2-4.json  md5 748ff35e15be6a3901b6443e7e97a7a0  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Gemini31__3-4.json  md5 2cedc16c6b813a7240d26939b3ceae57  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Opus46__0-4.json  md5 8a0421fe5c893419661b3c39e910a8d9  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Opus46__1-4.json  md5 daae4794b4ce0103e765eac1cbeb1355  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Opus46__2-4.json  md5 67e1704440aff1c51d01135e8235a6fc  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Opus46__3-4.json  md5 ef371bb6471d3a883c10cde7f511a10c  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus__0-4.json  md5 370d2d6fad0575c49a45210016a4c2ef  records 172  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus__1-4.json  md5 f22d40b1aaab07fb9309a92730a1b2f9  records 172  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus__2-4.json  md5 0e95654d78f106653a5b4aa2fe19f230  records 172  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus__3-4.json  md5 603772fa1bbd92fd6244c3c5d7f0ec05  records 172  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus_gpt__0-4.json  md5 0b388d09163f5f0b5b3d3674704ef3ef  records 40  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus_gpt__1-4.json  md5 ba6fa3aa2e70330bfa5c35cc6fe198da  records 40  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus_gpt__2-4.json  md5 8ae7afb6d9aceefffff44156148c7cbb  records 40  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus_gpt__3-4.json  md5 70ed2a91390281242fd961b0054b9bdb  records 39  prefix_space TRUE
+  check: max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00;  text of 1847 records identical to the corpus files
+  check: 1847 texts, the same as /home/claude/icr_out/out/sigma_LLaDA/vectors.tsv.gz (md5 d5df248f456d97780c3980c7ad5dfeec); max |sigma - (l2r - r2l)| 5.00e-11
+
+== sigma_iLLaDA (iLLaDA-8B-Base), 14 files
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Fable5__0-2.json  md5 05e3d5362f4e17dceda54e95d767ea3c  records 100  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Fable5__1-2.json  md5 ddddc8744c064af37b24538fa61e65aa  records 100  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__GPT54__0-2.json  md5 0f76a305d7c882055550e94caf78630b  records 100  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__GPT54__1-2.json  md5 c8948f4e2ed7a9ab34ec329e8e96e808  records 100  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__GPT56__0-2.json  md5 c0081cfbdf73541ad43bb6c8ba63b4be  records 100  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__GPT56__1-2.json  md5 f64e2d051993db1792431c0314351828  records 100  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Gemini31__0-2.json  md5 6831ac1ebad55fc11413124881d62d61  records 100  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Gemini31__1-2.json  md5 b0fdb8829af191a123fe614888024831  records 100  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Opus46__0-2.json  md5 f3a5e00fd10eaabb7ab4f8e0b111b133  records 100  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Opus46__1-2.json  md5 b2a1f70793af7e63f316433b17a6a683  records 100  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__graphcorpus__0-2.json  md5 e27e8e17083c0e5ca74acac693c6431c  records 344  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__graphcorpus__1-2.json  md5 12308fd9a5ffa5a6ab9079425a49e88a  records 344  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__graphcorpus_gpt__0-2.json  md5 c2ecedc7bd2f885fcb520f080a30064d  records 80  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__graphcorpus_gpt__1-2.json  md5 aa168645219f620ffce46f7d5e8a5e0f  records 79  prefix_space TRUE
+  check: max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00;  text of 1847 records identical to the corpus files
+  check: 1847 texts, the same as /home/claude/icr_out/out/sigma_iLLaDA/vectors.tsv.gz (md5 28b3c802f153a4e66cd24a4fb69e2666); max |sigma - (l2r - r2l)| 5.00e-11
+
+== sigma_bert-base (bert-base-uncased), 21 files
+  correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__graphcorpus_gpt__0-4.json  md5 b35f87bd5070b32f8132bcfc1be69b80  records 40  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__graphcorpus_gpt__1-4.json  md5 e79d71cf803ab8bafd66a53b7b029077  records 40  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__graphcorpus_gpt__2-4.json  md5 410ebe0392dc1a1c6be37be052eee1ce  records 40  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__graphcorpus_gpt__3-4.json  md5 12444a99d007a5413e49b226367b8500  records 39  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__0-12.json  md5 3e07cef375f92ba9b5a5d69997759ae9  records 58  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__1-12.json  md5 8529d976c1dfd97791cabaa4feeb278f  records 58  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__10-12.json  md5 a0ab6e72757e11ac98106f1fb4588681  records 57  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__11-12.json  md5 23ecb3491e098c4d541a8b2db3242e4a  records 57  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__2-12.json  md5 54fbdaee4193b4c3605d8364110ba1cb  records 58  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__3-12.json  md5 5fd9769cba4a952e15e3dd1757ff6990  records 58  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__4-12.json  md5 42c1e1c6a24eb840ea566738db0f67c5  records 57  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__5-12.json  md5 8ed7c6ee86d4f71988c3ab2c210f7f38  records 57  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__6-12.json  md5 4a2564f210003344e27289e2432794a1  records 57  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__7-12.json  md5 dff60f48f318f1fc21401d00458ad636  records 57  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__8-12.json  md5 f0eeec7a8f269d90a412264b977e808f  records 57  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__9-12.json  md5 c832d01334d2e4d2a692f3ff16c62ddc  records 57  prefix_space NA
+  order-intervention/results_sigfb/sigfb_bert-base-uncased__Fable5__0-1.json  md5 21f7741c529f05dcb076ebb57e49c382  records 200  prefix_space NA
+  order-intervention/results_sigfb/sigfb_bert-base-uncased__GPT54__0-1.json  md5 ed0ef9c21f8f5aa7b70b1d4b695eb912  records 200  prefix_space NA
+  order-intervention/results_sigfb/sigfb_bert-base-uncased__GPT56__0-1.json  md5 b6a43f4f09648d9ecf338d3b0027d725  records 200  prefix_space NA
+  order-intervention/results_sigfb/sigfb_bert-base-uncased__Gemini31__0-1.json  md5 9a23a56062a260902e7d1d2cade657d0  records 200  prefix_space NA
+  order-intervention/results_sigfb/sigfb_bert-base-uncased__Opus46__0-1.json  md5 e3adfeb20b9fe87790d5dddee72241c2  records 200  prefix_space NA
+  check: max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00;  text of 1847 records identical to the corpus files
+  check: 1847 texts, the same as /home/claude/icr_out/out/sigma_bert-base/vectors.tsv.gz (md5 63c7973be3c1507aca379c3e09e3eba4); max |sigma - (l2r - r2l)| 5.00e-11
+
+== 1. sentence A, all corpora: causal - non-causal of first / last (vs middle), ends = (first + last)/2, first - last ==
+
+sigma_LLaDA
+      first             last              ends              first_minus_last 
+l2r   +0.0200 (t  +5.6) -0.0178 (t  -8.9) +0.0011 (t  +0.6) +0.0378 (t  +8.6)
+r2l   +0.0312 (t +13.0) -0.0071 (t  -1.7) +0.0121 (t  +5.4) +0.0383 (t  +7.5)
+sigma -0.0112 (t  -2.5) -0.0107 (t  -2.4) -0.0110 (t  -4.0) -0.0005 (t  -0.1)
+mean  +0.0256 (t +12.3) -0.0124 (t  -5.2) +0.0066 (t  +4.3) +0.0381 (t +11.7)
+
+sigma_iLLaDA
+      first             last              ends              first_minus_last 
+l2r   +0.0147 (t  +4.3) -0.0094 (t  -5.2) +0.0027 (t  +1.5) +0.0241 (t  +5.8)
+r2l   +0.0344 (t +16.3) +0.0001 (t  +0.0) +0.0172 (t  +8.6) +0.0343 (t  +8.0)
+sigma -0.0196 (t  -4.9) -0.0094 (t  -2.3) -0.0145 (t  -5.8) -0.0102 (t  -1.6)
+mean  +0.0245 (t +12.0) -0.0047 (t  -2.4) +0.0099 (t  +7.0) +0.0292 (t +10.4)
+
+sigma_bert-base
+      first             last              ends              first_minus_last 
+l2r   -0.0004 (t  -0.1) -0.0182 (t  -4.2) -0.0093 (t  -2.6) +0.0179 (t  +2.5)
+r2l   +0.0119 (t  +2.5) +0.0243 (t  +4.0) +0.0181 (t  +4.8) -0.0124 (t  -1.6)
+sigma -0.0123 (t  -1.6) -0.0425 (t  -5.3) -0.0274 (t  -5.6) +0.0302 (t  +2.4)
+mean  +0.0058 (t  +1.6) +0.0030 (t  +0.9) +0.0044 (t  +1.6) +0.0028 (t  +0.6)
+
+== 2. sentence A, ends and first - last, by corpus set ==
+          source   group sentence quantity           effect mean_causal mean_noncausal      diff       t        p
+     sigma_LLaDA  sagawa        A      l2r             ends    0.006366       5.92e-03  4.44e-04  0.1617 8.72e-01
+     sigma_LLaDA    ours        A      l2r             ends   -0.000667      -5.94e-04 -7.29e-05 -0.0273 9.78e-01
+     sigma_LLaDA chatgpt        A      l2r             ends    0.009621      -3.06e-05  9.65e-03  1.6194 1.07e-01
+     sigma_LLaDA  sagawa        A      l2r first_minus_last    0.066245       1.94e-02  4.69e-02  7.2730 7.16e-13
+     sigma_LLaDA    ours        A      l2r first_minus_last    0.021012      -5.08e-04  2.15e-02  3.4132 6.80e-04
+     sigma_LLaDA chatgpt        A      l2r first_minus_last    0.052658       4.09e-03  4.86e-02  3.7870 2.17e-04
+     sigma_LLaDA  sagawa        A      r2l             ends    0.006077      -5.94e-03  1.20e-02  3.3423 8.62e-04
+     sigma_LLaDA    ours        A      r2l             ends    0.010430       5.79e-04  9.85e-03  3.5450 4.21e-04
+     sigma_LLaDA chatgpt        A      r2l             ends    0.016141      -6.27e-03  2.24e-02  4.2249 4.05e-05
+     sigma_LLaDA  sagawa        A      r2l first_minus_last    0.071587       1.45e-02  5.70e-02  7.4539 1.96e-13
+     sigma_LLaDA    ours        A      r2l first_minus_last    0.023241       7.39e-03  1.58e-02  2.2146 2.71e-02
+     sigma_LLaDA chatgpt        A      r2l first_minus_last    0.031480       1.63e-02  1.51e-02  1.0879 2.78e-01
+     sigma_LLaDA  sagawa        A    sigma             ends    0.000290       1.19e-02 -1.16e-02 -2.7377 6.30e-03
+     sigma_LLaDA    ours        A    sigma             ends   -0.011097      -1.17e-03 -9.92e-03 -2.6865 7.40e-03
+     sigma_LLaDA chatgpt        A    sigma             ends   -0.006520       6.24e-03 -1.28e-02 -1.5908 1.14e-01
+     sigma_LLaDA  sagawa        A    sigma first_minus_last   -0.005341       4.84e-03 -1.02e-02 -0.9929 3.21e-01
+     sigma_LLaDA    ours        A    sigma first_minus_last   -0.002229      -7.90e-03  5.67e-03  0.5398 5.89e-01
+     sigma_LLaDA chatgpt        A    sigma first_minus_last    0.021178      -1.22e-02  3.34e-02  1.7067 8.99e-02
+     sigma_LLaDA  sagawa        A     mean             ends    0.006222      -1.09e-05  6.23e-03  2.5935 9.64e-03
+     sigma_LLaDA    ours        A     mean             ends    0.004881      -7.72e-06  4.89e-03  2.4423 1.49e-02
+     sigma_LLaDA chatgpt        A     mean             ends    0.012881      -3.15e-03  1.60e-02  4.0406 8.35e-05
+     sigma_LLaDA  sagawa        A     mean first_minus_last    0.068916       1.70e-02  5.20e-02 10.6600 3.42e-25
+     sigma_LLaDA    ours        A     mean first_minus_last    0.022127       3.44e-03  1.87e-02  4.4181 1.16e-05
+     sigma_LLaDA chatgpt        A     mean first_minus_last    0.042069       1.02e-02  3.19e-02  3.4905 6.26e-04
+    sigma_iLLaDA  sagawa        A      l2r             ends    0.006521       1.35e-03  5.17e-03  1.9342 5.34e-02
+    sigma_iLLaDA    ours        A      l2r             ends   -0.000201       3.01e-04 -5.02e-04 -0.1995 8.42e-01
+    sigma_iLLaDA chatgpt        A      l2r             ends    0.001428       9.76e-04  4.51e-04  0.0742 9.41e-01
+    sigma_iLLaDA  sagawa        A      l2r first_minus_last    0.051059       2.05e-02  3.06e-02  4.8103 1.74e-06
+    sigma_iLLaDA    ours        A      l2r first_minus_last    0.016564       4.43e-03  1.21e-02  2.3201 2.06e-02
+    sigma_iLLaDA chatgpt        A      l2r first_minus_last    0.032715      -3.82e-04  3.31e-02  2.5083 1.32e-02
+    sigma_iLLaDA  sagawa        A      r2l             ends    0.013875      -6.45e-03  2.03e-02  6.3959 2.48e-10
+    sigma_iLLaDA    ours        A      r2l             ends    0.012262      -1.19e-03  1.35e-02  5.4522 7.04e-08
+    sigma_iLLaDA chatgpt        A      r2l             ends    0.014985       8.90e-04  1.41e-02  2.9007 4.26e-03
+    sigma_iLLaDA  sagawa        A      r2l first_minus_last    0.053007       6.58e-03  4.64e-02  7.0074 4.47e-12
+    sigma_iLLaDA    ours        A      r2l first_minus_last    0.017825       2.39e-03  1.54e-02  2.7574 5.99e-03
+    sigma_iLLaDA chatgpt        A      r2l first_minus_last    0.035030      -2.74e-03  3.78e-02  3.1098 2.25e-03
+    sigma_iLLaDA  sagawa        A    sigma             ends   -0.007354       7.80e-03 -1.52e-02 -3.9335 8.95e-05
+    sigma_iLLaDA    ours        A    sigma             ends   -0.012463       1.49e-03 -1.40e-02 -4.0693 5.27e-05
+    sigma_iLLaDA chatgpt        A    sigma             ends   -0.013557       8.67e-05 -1.36e-02 -1.8657 6.40e-02
+    sigma_iLLaDA  sagawa        A    sigma first_minus_last   -0.001948       1.39e-02 -1.59e-02 -1.5973 1.11e-01
+    sigma_iLLaDA    ours        A    sigma first_minus_last   -0.001261       2.04e-03 -3.30e-03 -0.4154 6.78e-01
+    sigma_iLLaDA chatgpt        A    sigma first_minus_last   -0.002316       2.35e-03 -4.67e-03 -0.2658 7.91e-01
+    sigma_iLLaDA  sagawa        A     mean             ends    0.010198      -2.55e-03  1.27e-02  5.7543 1.17e-08
+    sigma_iLLaDA    ours        A     mean             ends    0.006031      -4.44e-04  6.47e-03  3.5838 3.64e-04
+    sigma_iLLaDA chatgpt        A     mean             ends    0.008206       9.33e-04  7.27e-03  1.7662 7.93e-02
+    sigma_iLLaDA  sagawa        A     mean first_minus_last    0.052033       1.35e-02  3.85e-02  9.2000 2.06e-19
+    sigma_iLLaDA    ours        A     mean first_minus_last    0.017195       3.41e-03  1.38e-02  3.7488 1.93e-04
+    sigma_iLLaDA chatgpt        A     mean first_minus_last    0.033873      -1.56e-03  3.54e-02  3.8750 1.61e-04
+ sigma_bert-base  sagawa        A      l2r             ends   -0.017892      -6.76e-03 -1.11e-02 -2.1694 3.03e-02
+ sigma_bert-base    ours        A      l2r             ends   -0.011272      -2.06e-03 -9.21e-03 -1.6900 9.15e-02
+ sigma_bert-base chatgpt        A      l2r             ends   -0.003029      -5.44e-03  2.42e-03  0.2009 8.41e-01
+ sigma_bert-base  sagawa        A      l2r first_minus_last    0.001053       1.07e-02 -9.68e-03 -0.9899 3.22e-01
+ sigma_bert-base    ours        A      l2r first_minus_last    0.043386      -3.62e-03  4.70e-02  4.0066 6.84e-05
+ sigma_bert-base chatgpt        A      l2r first_minus_last    0.077207       1.10e-02  6.62e-02  2.7826 6.05e-03
+ sigma_bert-base  sagawa        A      r2l             ends    0.002045      -1.33e-02  1.54e-02  2.8563 4.38e-03
+ sigma_bert-base    ours        A      r2l             ends    0.010879      -7.05e-03  1.79e-02  3.0418 2.44e-03
+ sigma_bert-base chatgpt        A      r2l             ends    0.029120      -7.52e-03  3.66e-02  3.0969 2.33e-03
+ sigma_bert-base  sagawa        A      r2l first_minus_last    0.013963      -2.04e-03  1.60e-02  1.6116 1.07e-01
+ sigma_bert-base    ours        A      r2l first_minus_last   -0.039840       1.05e-02 -5.04e-02 -3.5913 3.53e-04
+ sigma_bert-base chatgpt        A      r2l first_minus_last   -0.022319       5.84e-03 -2.82e-02 -1.0492 2.96e-01
+ sigma_bert-base  sagawa        A    sigma             ends   -0.019937       6.55e-03 -2.65e-02 -3.8859 1.09e-04
+ sigma_bert-base    ours        A    sigma             ends   -0.022151       4.99e-03 -2.71e-02 -3.5024 4.92e-04
+ sigma_bert-base chatgpt        A    sigma             ends   -0.032149       2.08e-03 -3.42e-02 -2.2568 2.54e-02
+ sigma_bert-base  sagawa        A    sigma first_minus_last   -0.012911       1.28e-02 -2.57e-02 -1.6047 1.09e-01
+ sigma_bert-base    ours        A    sigma first_minus_last    0.083225      -1.42e-02  9.74e-02  4.5593 6.08e-06
+ sigma_bert-base chatgpt        A    sigma first_minus_last    0.099526       5.13e-03  9.44e-02  2.2286 2.73e-02
+ sigma_bert-base  sagawa        A     mean             ends   -0.007923      -1.00e-02  2.12e-03  0.5289 5.97e-01
+ sigma_bert-base    ours        A     mean             ends   -0.000196      -4.56e-03  4.36e-03  1.0508 2.94e-01
+ sigma_bert-base chatgpt        A     mean             ends    0.013046      -6.48e-03  1.95e-02  2.1213 3.55e-02
+ sigma_bert-base  sagawa        A     mean first_minus_last    0.007508       4.35e-03  3.16e-03  0.5497 5.83e-01
+ sigma_bert-base    ours        A     mean first_minus_last    0.001773       3.46e-03 -1.68e-03 -0.2307 8.18e-01
+ sigma_bert-base chatgpt        A     mean first_minus_last    0.027444       8.41e-03  1.90e-02  1.3635 1.75e-01
+
+== 3. sentence A, first and last (vs middle), by corpus set ==
+          source   group sentence quantity effect mean_causal mean_noncausal     diff      t        p
+     sigma_LLaDA  sagawa        A      l2r  first    0.039489       1.56e-02  0.02387  4.565 5.61e-06
+     sigma_LLaDA    ours        A      l2r  first    0.009839      -8.49e-04  0.01069  2.106 3.55e-02
+     sigma_LLaDA chatgpt        A      l2r  first    0.035950       2.01e-03  0.03394  3.197 1.68e-03
+     sigma_LLaDA  sagawa        A      l2r   last   -0.026756      -3.77e-03 -0.02299 -7.875 8.99e-15
+     sigma_LLaDA    ours        A      l2r   last   -0.011173      -3.40e-04 -0.01083 -3.746 1.95e-04
+     sigma_LLaDA chatgpt        A      l2r   last   -0.016708      -2.07e-03 -0.01463 -2.297 2.30e-02
+     sigma_LLaDA  sagawa        A      r2l  first    0.041870       1.33e-03  0.04054 11.765 5.26e-30
+     sigma_LLaDA    ours        A      r2l  first    0.022051       4.28e-03  0.01778  4.873 1.40e-06
+     sigma_LLaDA chatgpt        A      r2l  first    0.031881       1.89e-03  0.02999  4.468 1.52e-05
+     sigma_LLaDA  sagawa        A      r2l   last   -0.029717      -1.32e-02 -0.01650 -2.508 1.23e-02
+     sigma_LLaDA    ours        A      r2l   last   -0.001191      -3.12e-03  0.00193  0.366 7.15e-01
+     sigma_LLaDA chatgpt        A      r2l   last    0.000401      -1.44e-02  0.01484  1.427 1.56e-01
+    sigma_iLLaDA  sagawa        A      l2r  first    0.032050       1.16e-02  0.02045  3.943 8.62e-05
+    sigma_iLLaDA    ours        A      l2r  first    0.008081       2.52e-03  0.00556  1.230 2.19e-01
+    sigma_iLLaDA chatgpt        A      l2r  first    0.017785       7.85e-04  0.01700  1.477 1.42e-01
+    sigma_iLLaDA  sagawa        A      l2r   last   -0.019009      -8.89e-03 -0.01012 -3.681 2.45e-04
+    sigma_iLLaDA    ours        A      l2r   last   -0.008483      -1.92e-03 -0.00657 -2.716 6.78e-03
+    sigma_iLLaDA chatgpt        A      l2r   last   -0.014929       1.17e-03 -0.01610 -3.009 3.07e-03
+    sigma_iLLaDA  sagawa        A      r2l  first    0.040378      -3.16e-03  0.04354 13.710 2.73e-39
+    sigma_iLLaDA    ours        A      r2l  first    0.021175       6.87e-06  0.02117  7.432 3.38e-13
+    sigma_iLLaDA chatgpt        A      r2l  first    0.032500      -4.79e-04  0.03298  5.218 5.66e-07
+    sigma_iLLaDA  sagawa        A      r2l   last   -0.012629      -9.73e-03 -0.00290 -0.511 6.09e-01
+    sigma_iLLaDA    ours        A      r2l   last    0.003350      -2.39e-03  0.00573  1.291 1.97e-01
+    sigma_iLLaDA chatgpt        A      r2l   last   -0.002531       2.26e-03 -0.00479 -0.532 5.96e-01
+ sigma_bert-base  sagawa        A      l2r  first   -0.017365      -1.39e-03 -0.01597 -2.049 4.08e-02
+ sigma_bert-base    ours        A      l2r  first    0.010421      -3.87e-03  0.01429  1.575 1.16e-01
+ sigma_bert-base chatgpt        A      l2r  first    0.035575       4.28e-05  0.03553  1.752 8.17e-02
+ sigma_bert-base  sagawa        A      l2r   last   -0.018418      -1.21e-02 -0.00629 -0.998 3.18e-01
+ sigma_bert-base    ours        A      l2r   last   -0.032964      -2.48e-04 -0.03272 -4.830 1.70e-06
+ sigma_bert-base chatgpt        A      l2r   last   -0.041632      -1.09e-02 -0.03070 -2.419 1.67e-02
+ sigma_bert-base  sagawa        A      r2l  first    0.009027      -1.43e-02  0.02336  3.608 3.23e-04
+ sigma_bert-base    ours        A      r2l  first   -0.009041      -1.78e-03 -0.00726 -0.914 3.61e-01
+ sigma_bert-base chatgpt        A      r2l  first    0.017961      -4.60e-03  0.02256  1.553 1.22e-01
+ sigma_bert-base  sagawa        A      r2l   last   -0.004936      -1.23e-02  0.00736  0.911 3.62e-01
+ sigma_bert-base    ours        A      r2l   last    0.030799      -1.23e-02  0.04312  4.211 2.88e-05
+ sigma_bert-base chatgpt        A      r2l   last    0.040279      -1.04e-02  0.05072  2.448 1.55e-02
+
+== 4. all sentences, ends rather than middle, all corpora ==
+          source group sentence quantity effect mean_causal mean_noncausal     diff      t        p
+     sigma_LLaDA   all        A      l2r   ends    0.004054       0.002958  0.00110  0.588 5.57e-01
+     sigma_LLaDA   all        B      l2r   ends   -0.008752      -0.002549 -0.00620 -3.255 1.15e-03
+     sigma_LLaDA   all        C      l2r   ends   -0.007704      -0.002289 -0.00542 -2.929 3.44e-03
+     sigma_LLaDA   all        D      l2r   ends    0.012402       0.001880  0.01052  5.403 7.39e-08
+     sigma_LLaDA   all        A      r2l   ends    0.008548      -0.003517  0.01207  5.352 9.81e-08
+     sigma_LLaDA   all        B      r2l   ends   -0.014011      -0.002931 -0.01108 -5.168 2.63e-07
+     sigma_LLaDA   all        C      r2l   ends   -0.009949       0.004229 -0.01418 -6.996 3.67e-12
+     sigma_LLaDA   all        D      r2l   ends    0.015412       0.002220  0.01319  5.879 4.90e-09
+     sigma_LLaDA   all        A    sigma   ends   -0.004494       0.006475 -0.01097 -3.963 7.68e-05
+     sigma_LLaDA   all        B    sigma   ends    0.005259       0.000382  0.00488  1.820 6.90e-02
+     sigma_LLaDA   all        C    sigma   ends    0.002245      -0.006517  0.00876  3.410 6.63e-04
+     sigma_LLaDA   all        D    sigma   ends   -0.003010      -0.000340 -0.00267 -0.953 3.41e-01
+     sigma_LLaDA   all        A     mean   ends    0.006301      -0.000280  0.00658  4.276 2.00e-05
+     sigma_LLaDA   all        B     mean   ends   -0.011382      -0.002740 -0.00864 -5.675 1.61e-08
+     sigma_LLaDA   all        C     mean   ends   -0.008827       0.000970 -0.00980 -6.741 2.11e-11
+     sigma_LLaDA   all        D     mean   ends    0.013907       0.002050  0.01186  7.576 5.71e-14
+    sigma_iLLaDA   all        A      l2r   ends    0.003604       0.000925  0.00268  1.487 1.37e-01
+    sigma_iLLaDA   all        B      l2r   ends   -0.012675      -0.002121 -0.01055 -6.152 9.36e-10
+    sigma_iLLaDA   all        C      l2r   ends   -0.006704      -0.001590 -0.00511 -2.967 3.05e-03
+    sigma_iLLaDA   all        D      l2r   ends    0.015774       0.002786  0.01299  7.359 2.78e-13
+    sigma_iLLaDA   all        A      r2l   ends    0.013376      -0.003836  0.01721  8.622 1.43e-17
+    sigma_iLLaDA   all        B      r2l   ends   -0.014636      -0.000329 -0.01431 -7.172 1.06e-12
+    sigma_iLLaDA   all        C      r2l   ends   -0.012026       0.002936 -0.01496 -7.928 3.84e-15
+    sigma_iLLaDA   all        D      r2l   ends    0.013286       0.001229  0.01206  5.949 3.21e-09
+    sigma_iLLaDA   all        A    sigma   ends   -0.009772       0.004761 -0.01453 -5.752 1.03e-08
+    sigma_iLLaDA   all        B    sigma   ends    0.001961      -0.001792  0.00375  1.477 1.40e-01
+    sigma_iLLaDA   all        C    sigma   ends    0.005322      -0.004527  0.00985  3.997 6.67e-05
+    sigma_iLLaDA   all        D    sigma   ends    0.002488       0.001558  0.00093  0.370 7.11e-01
+    sigma_iLLaDA   all        A     mean   ends    0.008490      -0.001456  0.00995  6.997 3.69e-12
+    sigma_iLLaDA   all        B     mean   ends   -0.013655      -0.001225 -0.01243 -9.147 1.51e-19
+    sigma_iLLaDA   all        C     mean   ends   -0.009365       0.000673 -0.01004 -7.590 5.05e-14
+    sigma_iLLaDA   all        D     mean   ends    0.014530       0.002008  0.01252  8.784 3.56e-18
+ sigma_bert-base   all        A      l2r   ends   -0.014171      -0.004879 -0.00929 -2.588 9.73e-03
+ sigma_bert-base   all        B      l2r   ends    0.002895       0.002535  0.00036  0.102 9.19e-01
+ sigma_bert-base   all        C      l2r   ends    0.007023       0.002210  0.00481  1.349 1.78e-01
+ sigma_bert-base   all        D      l2r   ends    0.004252       0.000134  0.00412  1.140 2.55e-01
+ sigma_bert-base   all        A      r2l   ends    0.007634      -0.010460  0.01809  4.771 1.98e-06
+ sigma_bert-base   all        B      r2l   ends   -0.004006       0.003008 -0.00701 -1.773 7.64e-02
+ sigma_bert-base   all        C      r2l   ends   -0.003743       0.006636 -0.01038 -2.651 8.09e-03
+ sigma_bert-base   all        D      r2l   ends    0.000116       0.000816 -0.00070 -0.173 8.63e-01
+ sigma_bert-base   all        A    sigma   ends   -0.021805       0.005581 -0.02739 -5.635 2.02e-08
+ sigma_bert-base   all        B    sigma   ends    0.006902      -0.000473  0.00737  1.516 1.30e-01
+ sigma_bert-base   all        C    sigma   ends    0.010767      -0.004426  0.01519  3.019 2.57e-03
+ sigma_bert-base   all        D    sigma   ends    0.004137      -0.000682  0.00482  0.939 3.48e-01
+ sigma_bert-base   all        A     mean   ends   -0.003269      -0.007669  0.00440  1.582 1.14e-01
+ sigma_bert-base   all        B     mean   ends   -0.000555       0.002771 -0.00333 -1.165 2.44e-01
+ sigma_bert-base   all        C     mean   ends    0.001640       0.004423 -0.00278 -1.003 3.16e-01
+ sigma_bert-base   all        D     mean   ends    0.002184       0.000475  0.00171  0.600 5.49e-01
+
+== 5. sentence A, ends rather than middle, by generator ==
+          source        group quantity n_causal n_noncausal      diff       t        p
+     sigma_LLaDA   gen:Fable5      l2r      100         100 -0.009226 -1.6003 1.11e-01
+     sigma_LLaDA    gen:GPT54      l2r      100         100  0.001491  0.2156 8.30e-01
+     sigma_LLaDA    gen:GPT56      l2r      100         100 -0.000303 -0.0497 9.60e-01
+     sigma_LLaDA gen:Gemini31      l2r      100         100  0.002685  0.4800 6.32e-01
+     sigma_LLaDA   gen:Opus46      l2r      100         100  0.007575  1.2122 2.27e-01
+     sigma_LLaDA  gen:chatgpt      l2r       79          80  0.009652  1.6194 1.07e-01
+     sigma_LLaDA   gen:claude      l2r      175         171 -0.007116 -1.9410 5.31e-02
+     sigma_LLaDA   gen:gemini      l2r      163         179  0.007373  1.9410 5.31e-02
+     sigma_LLaDA   gen:Fable5      r2l      100         100  0.024231  2.9172 3.94e-03
+     sigma_LLaDA    gen:GPT54      r2l      100         100 -0.005399 -0.5954 5.52e-01
+     sigma_LLaDA    gen:GPT56      r2l      100         100  0.023262  3.1167 2.10e-03
+     sigma_LLaDA gen:Gemini31      r2l      100         100  0.009336  1.1866 2.37e-01
+     sigma_LLaDA   gen:Opus46      r2l      100         100  0.008674  1.2133 2.27e-01
+     sigma_LLaDA  gen:chatgpt      r2l       79          80  0.022414  4.2249 4.05e-05
+     sigma_LLaDA   gen:claude      r2l      175         171  0.004578  1.2429 2.15e-01
+     sigma_LLaDA   gen:gemini      r2l      163         179  0.014959  3.5556 4.44e-04
+     sigma_LLaDA   gen:Fable5    sigma      100         100 -0.033457 -3.5231 5.33e-04
+     sigma_LLaDA    gen:GPT54    sigma      100         100  0.006890  0.6494 5.17e-01
+     sigma_LLaDA    gen:GPT56    sigma      100         100 -0.023564 -2.5606 1.12e-02
+     sigma_LLaDA gen:Gemini31    sigma      100         100 -0.006651 -0.7247 4.70e-01
+     sigma_LLaDA   gen:Opus46    sigma      100         100 -0.001098 -0.1315 8.96e-01
+     sigma_LLaDA  gen:chatgpt    sigma       79          80 -0.012763 -1.5908 1.14e-01
+     sigma_LLaDA   gen:claude    sigma      175         171 -0.011694 -2.3568 1.90e-02
+     sigma_LLaDA   gen:gemini    sigma      163         179 -0.007586 -1.3895 1.66e-01
+    sigma_iLLaDA   gen:Fable5      l2r      100         100 -0.000573 -0.1016 9.19e-01
+    sigma_iLLaDA    gen:GPT54      l2r      100         100 -0.003702 -0.5989 5.50e-01
+    sigma_iLLaDA    gen:GPT56      l2r      100         100  0.004331  0.7157 4.75e-01
+    sigma_iLLaDA gen:Gemini31      l2r      100         100  0.009284  1.5895 1.14e-01
+    sigma_iLLaDA   gen:Opus46      l2r      100         100  0.016495  2.6927 7.69e-03
+    sigma_iLLaDA  gen:chatgpt      l2r       79          80  0.000451  0.0742 9.41e-01
+    sigma_iLLaDA   gen:claude      l2r      175         171 -0.006511 -1.7360 8.35e-02
+    sigma_iLLaDA   gen:gemini      l2r      163         179  0.005949  1.8161 7.03e-02
+    sigma_iLLaDA   gen:Fable5      r2l      100         100  0.013854  2.0595 4.08e-02
+    sigma_iLLaDA    gen:GPT54      r2l      100         100  0.008988  1.1364 2.57e-01
+    sigma_iLLaDA    gen:GPT56      r2l      100         100  0.025909  3.6882 2.92e-04
+    sigma_iLLaDA gen:Gemini31      r2l      100         100  0.026407  3.6794 3.02e-04
+    sigma_iLLaDA   gen:Opus46      r2l      100         100  0.026443  4.2242 3.73e-05
+    sigma_iLLaDA  gen:chatgpt      r2l       79          80  0.014095  2.9007 4.26e-03
+    sigma_iLLaDA   gen:claude      r2l      175         171  0.010355  3.0648 2.36e-03
+    sigma_iLLaDA   gen:gemini      r2l      163         179  0.016483  4.5827 6.58e-06
+    sigma_iLLaDA   gen:Fable5    sigma      100         100 -0.014427 -1.7632 7.94e-02
+    sigma_iLLaDA    gen:GPT54    sigma      100         100 -0.012691 -1.3755 1.71e-01
+    sigma_iLLaDA    gen:GPT56    sigma      100         100 -0.021578 -2.5174 1.26e-02
+    sigma_iLLaDA gen:Gemini31    sigma      100         100 -0.017123 -1.9285 5.52e-02
+    sigma_iLLaDA   gen:Opus46    sigma      100         100 -0.009949 -1.2449 2.15e-01
+    sigma_iLLaDA  gen:chatgpt    sigma       79          80 -0.013643 -1.8657 6.40e-02
+    sigma_iLLaDA   gen:claude    sigma      175         171 -0.016866 -3.5934 3.74e-04
+    sigma_iLLaDA   gen:gemini    sigma      163         179 -0.010534 -2.1194 3.48e-02
+ sigma_bert-base   gen:Fable5      l2r      100         100 -0.026315 -2.1818 3.03e-02
+ sigma_bert-base    gen:GPT54      l2r      100         100 -0.000470 -0.0402 9.68e-01
+ sigma_bert-base    gen:GPT56      l2r      100         100 -0.006515 -0.6246 5.33e-01
+ sigma_bert-base gen:Gemini31      l2r      100         100 -0.008355 -0.6176 5.38e-01
+ sigma_bert-base   gen:Opus46      l2r      100         100 -0.013996 -1.5379 1.26e-01
+ sigma_bert-base  gen:chatgpt      l2r       79          80  0.002415  0.2009 8.41e-01
+ sigma_bert-base   gen:claude      l2r      175         171  0.001944  0.2540 8.00e-01
+ sigma_bert-base   gen:gemini      l2r      163         179 -0.021174 -2.7495 6.32e-03
+ sigma_bert-base   gen:Fable5      r2l      100         100  0.019893  1.7039 9.00e-02
+ sigma_bert-base    gen:GPT54      r2l      100         100 -0.012421 -1.0907 2.77e-01
+ sigma_bert-base    gen:GPT56      r2l      100         100  0.038692  3.1898 1.66e-03
+ sigma_bert-base gen:Gemini31      r2l      100         100  0.009736  0.8313 4.07e-01
+ sigma_bert-base   gen:Opus46      r2l      100         100  0.020907  1.6353 1.04e-01
+ sigma_bert-base  gen:chatgpt      r2l       79          80  0.036639  3.0969 2.33e-03
+ sigma_bert-base   gen:claude      r2l      175         171  0.015905  1.9486 5.22e-02
+ sigma_bert-base   gen:gemini      r2l      163         179  0.019870  2.3228 2.08e-02
+ sigma_bert-base   gen:Fable5    sigma      100         100 -0.046209 -3.1101 2.15e-03
+ sigma_bert-base    gen:GPT54    sigma      100         100  0.011951  0.8216 4.12e-01
+ sigma_bert-base    gen:GPT56    sigma      100         100 -0.045207 -3.0968 2.24e-03
+ sigma_bert-base gen:Gemini31    sigma      100         100 -0.018090 -1.0620 2.90e-01
+ sigma_bert-base   gen:Opus46    sigma      100         100 -0.034903 -2.4339 1.59e-02
+ sigma_bert-base  gen:chatgpt    sigma       79          80 -0.034224 -2.2568 2.54e-02
+ sigma_bert-base   gen:claude    sigma      175         171 -0.013961 -1.3031 1.93e-01
+ sigma_bert-base   gen:gemini    sigma      163         179 -0.041044 -3.6517 3.06e-04
+
+written: direction_effects.tsv, direction_effects_A.pdf, log.txt 

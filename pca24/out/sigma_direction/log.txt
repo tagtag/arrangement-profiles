@@ -1,0 +1,582 @@
+pca24_sigma_direction.R   2026-12-06 13:27:04 
+in: /home/claude/icr_out/out  folds: 10  reps: 5  seed: 1 
+input md5:
+  d5df248f456d97780c3980c7ad5dfeec  sigma_LLaDA/vectors.tsv.gz
+  28b3c802f153a4e66cd24a4fb69e2666  sigma_iLLaDA/vectors.tsv.gz
+  63c7973be3c1507aca379c3e09e3eba4  sigma_bert-base/vectors.tsv.gz
+  96010363854a1a6719a5bd223ad6e603  delta1_Qwen3-4B/vectors.tsv.gz
+  be7c3cfe5b2c571f39499d75b51014b6  delta1_gpt2/vectors.tsv.gz
+  792430da9c45870a37051d1745d9b3ad  delta1_gpt2-large/vectors.tsv.gz
+  f72ea3d6a1581cd4b9c525305b09c788  delta1_gpt2-medium/vectors.tsv.gz
+  c9fccc2a0a781ecfb20f9ffd92b32ee3  delta1_gpt2-xl/vectors.tsv.gz
+  9ae6ba875dfc14088c47b8d7adce15f3  delta2A_Qwen3-4B/vectors.tsv.gz
+  c2cd75317767a4a4ac45edf2e1aac7ca  delta2A_gpt2/vectors.tsv.gz
+  466ee2aa5243806ce34877283b58dafe  delta2A_gpt2-large/vectors.tsv.gz
+  93e1ef413f7c31371c5426ca5bbb0be3  delta2A_gpt2-medium/vectors.tsv.gz
+  1115623a390c7518605ac06f0c7c124c  delta2A_gpt2-xl/vectors.tsv.gz
+  f57fb5bebdef07b336469d49275668f3  delta2B_Qwen3-4B/vectors.tsv.gz
+  423c170e24c3273d1338eb83c94db3c8  delta2B_gpt2/vectors.tsv.gz
+  820fa48ff8d3e71f48da02e51e76d4d8  delta2B_gpt2-large/vectors.tsv.gz
+  e974c445c8a7595f312f49689f9c7106  delta2B_gpt2-medium/vectors.tsv.gz
+  b5b817c68dd3e5dfa56dfbc9313a85e1  delta2B_gpt2-xl/vectors.tsv.gz
+  9b74e017534c1867a5030be574076efd  delta_l2r_LLaDA/vectors.tsv.gz
+  08f0356272bf467b432ec35b09e1a8f2  delta_l2r_bert-base/vectors.tsv.gz
+  3fb5ea2d24490f5d6b6e4fc6c1a1a109  delta_l2r_iLLaDA/vectors.tsv.gz
+
+   sum_is_identity         idempotent          symmetric              ranks 
+              TRUE               TRUE               TRUE               TRUE 
+     sym_anti_dims   first_order_span    phi_orthonormal pos_quad_symmetric 
+              TRUE               TRUE               TRUE               TRUE 
+linlin_is_spearman      cyclic_in_211    antisym_support    antisym_no_edge 
+              TRUE               TRUE               TRUE               TRUE 
+    parity_is_sign      planted_table      planted_in_31      edge_sum_zero 
+              TRUE               TRUE               TRUE               TRUE 
+      planted_edge        planted_sym 
+              TRUE               TRUE 
+selftest OK
+
+== 1. isotypic components: share of d, and LDA within / without each component ==
+
+sigma_LLaDA          n=1847 (causal 917)  full LDA dim 24: D 0.436  AUC in 0.625  cv 0.588
+ component dim var_share  d_share only_dim  only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1  0.536705 3.00e-01        1 0.05774       0.506     0.433          0.588
+     [3,1]   9  0.389662 6.48e-01        9 0.34795       0.579     0.262          0.538
+     [2,2]   4  0.019478 1.10e-02        4 0.12932       0.524     0.413          0.584
+   [2,1,1]   9  0.053362 4.09e-02        9 0.21750       0.532     0.376          0.580
+ [1,1,1,1]   1  0.000793 1.23e-05        1 0.00963       0.468     0.436          0.590
+
+sigma_iLLaDA         n=1847 (causal 917)  full LDA dim 24: D 0.505  AUC in 0.642  cv 0.613
+ component dim var_share  d_share only_dim  only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1  0.512980 8.00e-01        1 0.18299       0.550     0.469          0.599
+     [3,1]   9  0.411332 1.79e-01        9 0.31506       0.570     0.389          0.586
+     [2,2]   4  0.020124 3.42e-03        4 0.15280       0.531     0.482          0.610
+   [2,1,1]   9  0.054735 1.84e-02        9 0.31281       0.568     0.401          0.592
+ [1,1,1,1]   1  0.000829 1.96e-06        1 0.00711       0.467     0.505          0.614
+
+sigma_bert-base      n=1847 (causal 917)  full LDA dim 24: D 0.742  AUC in 0.697  cv 0.675
+ component dim var_share  d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1  0.627358 9.70e-01        1 0.5988       0.657     0.440          0.589
+     [3,1]   9  0.340864 2.97e-02        9 0.3819       0.594     0.645          0.655
+     [2,2]   4  0.009593 1.88e-04        4 0.1217       0.516     0.727          0.674
+   [2,1,1]   9  0.021981 3.35e-04        9 0.1986       0.529     0.722          0.679
+ [1,1,1,1]   1  0.000203 1.02e-06        1 0.0327       0.490     0.742          0.676
+
+delta1_Qwen3-4B      n=1847 (causal 917)  full LDA dim 12: D 1.003  AUC in 0.766  cv 0.759
+ component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1     0.000   0.000        0     NA          NA     1.003          0.759
+     [3,1]   9     0.899   0.542        6  0.395       0.600     0.949          0.746
+     [2,2]   4     0.000   0.000        0     NA          NA     1.003          0.759
+   [2,1,1]   9     0.101   0.458        6  0.949       0.746     0.395          0.600
+ [1,1,1,1]   1     0.000   0.000        0     NA          NA     1.003          0.759
+
+delta1_gpt2          n=1847 (causal 917)  full LDA dim 12: D 0.507  AUC in 0.642  cv 0.627
+ component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1    0.0000   0.000        0     NA          NA     0.507          0.627
+     [3,1]   9    0.9037   0.825        6  0.336       0.585     0.405          0.604
+     [2,2]   4    0.0000   0.000        0     NA          NA     0.507          0.627
+   [2,1,1]   9    0.0963   0.175        6  0.405       0.604     0.336          0.585
+ [1,1,1,1]   1    0.0000   0.000        0     NA          NA     0.507          0.627
+
+delta1_gpt2-large    n=1847 (causal 917)  full LDA dim 12: D 0.803  AUC in 0.714  cv 0.705
+ component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1      0.00   0.000        0     NA          NA     0.803          0.705
+     [3,1]   9      0.89   0.807        6  0.488       0.627     0.674          0.684
+     [2,2]   4      0.00   0.000        0     NA          NA     0.803          0.705
+   [2,1,1]   9      0.11   0.193        6  0.674       0.684     0.488          0.627
+ [1,1,1,1]   1      0.00   0.000        0     NA          NA     0.803          0.705
+
+delta1_gpt2-medium   n=1847 (causal 917)  full LDA dim 12: D 0.781  AUC in 0.711  cv 0.700
+ component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1     0.000   0.000        0     NA          NA     0.781          0.700
+     [3,1]   9     0.894   0.766        6  0.476       0.622     0.658          0.674
+     [2,2]   4     0.000   0.000        0     NA          NA     0.781          0.700
+   [2,1,1]   9     0.106   0.234        6  0.658       0.674     0.476          0.622
+ [1,1,1,1]   1     0.000   0.000        0     NA          NA     0.781          0.700
+
+delta1_gpt2-xl       n=1847 (causal 917)  full LDA dim 12: D 0.793  AUC in 0.715  cv 0.705
+ component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1     0.000   0.000        0     NA          NA     0.793          0.705
+     [3,1]   9     0.886   0.715        6  0.416       0.614     0.712          0.688
+     [2,2]   4     0.000   0.000        0     NA          NA     0.793          0.705
+   [2,1,1]   9     0.114   0.285        6  0.712       0.688     0.416          0.614
+ [1,1,1,1]   1     0.000   0.000        0     NA          NA     0.793          0.705
+
+delta2A_Qwen3-4B     n=847 (causal 417)  full LDA dim 12: D 1.337  AUC in 0.838  cv 0.827
+ component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1    0.0000   0.000        0     NA          NA     1.337          0.827
+     [3,1]   9    0.9157   0.885        6  0.833       0.736     1.024          0.755
+     [2,2]   4    0.0000   0.000        0     NA          NA     1.337          0.827
+   [2,1,1]   9    0.0843   0.115        6  1.024       0.755     0.833          0.736
+ [1,1,1,1]   1    0.0000   0.000        0     NA          NA     1.337          0.827
+
+delta2A_gpt2         n=847 (causal 417)  full LDA dim 12: D 0.581  AUC in 0.660  cv 0.628
+ component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1    0.0000   0.000        0     NA          NA     0.581          0.628
+     [3,1]   9    0.9099   0.587        6  0.222       0.533     0.539          0.631
+     [2,2]   4    0.0000   0.000        0     NA          NA     0.581          0.628
+   [2,1,1]   9    0.0901   0.413        6  0.539       0.631     0.222          0.533
+ [1,1,1,1]   1    0.0000   0.000        0     NA          NA     0.581          0.628
+
+delta2A_gpt2-large   n=847 (causal 417)  full LDA dim 12: D 1.027  AUC in 0.767  cv 0.752
+ component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1     0.000   0.000        0     NA          NA     1.027          0.752
+     [3,1]   9     0.892   0.619        6  0.606       0.651     0.827          0.707
+     [2,2]   4     0.000   0.000        0     NA          NA     1.027          0.752
+   [2,1,1]   9     0.108   0.381        6  0.827       0.707     0.606          0.651
+ [1,1,1,1]   1     0.000   0.000        0     NA          NA     1.027          0.752
+
+delta2A_gpt2-medium  n=847 (causal 417)  full LDA dim 12: D 1.106  AUC in 0.785  cv 0.769
+ component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1     0.000     0.0        0     NA          NA     1.106          0.769
+     [3,1]   9     0.896     0.6        6  0.777       0.698     0.822          0.706
+     [2,2]   4     0.000     0.0        0     NA          NA     1.106          0.769
+   [2,1,1]   9     0.104     0.4        6  0.822       0.706     0.777          0.698
+ [1,1,1,1]   1     0.000     0.0        0     NA          NA     1.106          0.769
+
+delta2A_gpt2-xl      n=847 (causal 417)  full LDA dim 12: D 1.066  AUC in 0.772  cv 0.756
+ component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1     0.000   0.000        0     NA          NA     1.066          0.756
+     [3,1]   9     0.884   0.528        6  0.709       0.686     0.809          0.697
+     [2,2]   4     0.000   0.000        0     NA          NA     1.066          0.756
+   [2,1,1]   9     0.116   0.472        6  0.809       0.697     0.709          0.686
+ [1,1,1,1]   1     0.000   0.000        0     NA          NA     1.066          0.756
+
+delta2B_Qwen3-4B     n=1847 (causal 917)  full LDA dim 12: D 1.040  AUC in 0.772  cv 0.765
+ component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1     0.000   0.000        0     NA          NA     1.040          0.765
+     [3,1]   9     0.893   0.585        6  0.435       0.611     0.986          0.755
+     [2,2]   4     0.000   0.000        0     NA          NA     1.040          0.765
+   [2,1,1]   9     0.107   0.415        6  0.986       0.755     0.435          0.611
+ [1,1,1,1]   1     0.000   0.000        0     NA          NA     1.040          0.765
+
+delta2B_gpt2         n=847 (causal 417)  full LDA dim 12: D 0.548  AUC in 0.657  cv 0.622
+ component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1    0.0000   0.000        0     NA          NA     0.548          0.622
+     [3,1]   9    0.9169   0.776        6  0.353       0.573     0.436          0.600
+     [2,2]   4    0.0000   0.000        0     NA          NA     0.548          0.622
+   [2,1,1]   9    0.0831   0.224        6  0.436       0.600     0.353          0.573
+ [1,1,1,1]   1    0.0000   0.000        0     NA          NA     0.548          0.622
+
+delta2B_gpt2-large   n=847 (causal 417)  full LDA dim 12: D 0.823  AUC in 0.718  cv 0.701
+ component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1    0.0000   0.000        0     NA          NA     0.823          0.701
+     [3,1]   9    0.9025   0.761        6  0.421       0.595     0.734          0.685
+     [2,2]   4    0.0000   0.000        0     NA          NA     0.823          0.701
+   [2,1,1]   9    0.0975   0.239        6  0.734       0.685     0.421          0.595
+ [1,1,1,1]   1    0.0000   0.000        0     NA          NA     0.823          0.701
+
+delta2B_gpt2-medium  n=847 (causal 417)  full LDA dim 12: D 0.798  AUC in 0.709  cv 0.689
+ component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1    0.0000   0.000        0     NA          NA     0.798          0.689
+     [3,1]   9    0.9035   0.764        6  0.487       0.617     0.685          0.668
+     [2,2]   4    0.0000   0.000        0     NA          NA     0.798          0.689
+   [2,1,1]   9    0.0965   0.236        6  0.685       0.668     0.487          0.617
+ [1,1,1,1]   1    0.0000   0.000        0     NA          NA     0.798          0.689
+
+delta2B_gpt2-xl      n=847 (causal 417)  full LDA dim 12: D 0.826  AUC in 0.713  cv 0.693
+ component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1     0.000   0.000        0     NA          NA     0.826          0.693
+     [3,1]   9     0.897   0.696        6  0.412       0.597     0.736          0.680
+     [2,2]   4     0.000   0.000        0     NA          NA     0.826          0.693
+   [2,1,1]   9     0.103   0.304        6  0.736       0.680     0.412          0.597
+ [1,1,1,1]   1     0.000   0.000        0     NA          NA     0.826          0.693
+
+delta_l2r_LLaDA      n=1847 (causal 917)  full LDA dim 12: D 1.008  AUC in 0.768  cv 0.760
+ component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1     0.000   0.000        0     NA          NA     1.008          0.760
+     [3,1]   9     0.849   0.654        6  0.556       0.647     0.903          0.735
+     [2,2]   4     0.000   0.000        0     NA          NA     1.008          0.760
+   [2,1,1]   9     0.151   0.346        6  0.903       0.735     0.556          0.647
+ [1,1,1,1]   1     0.000   0.000        0     NA          NA     1.008          0.760
+
+delta_l2r_bert-base  n=1847 (causal 917)  full LDA dim 12: D 0.300  AUC in 0.590  cv 0.565
+ component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1    0.0000  0.0000        0     NA          NA     0.300          0.565
+     [3,1]   9    0.9294  0.9785        6  0.255       0.564     0.152          0.524
+     [2,2]   4    0.0000  0.0000        0     NA          NA     0.300          0.565
+   [2,1,1]   9    0.0706  0.0215        6  0.152       0.524     0.255          0.564
+ [1,1,1,1]   1    0.0000  0.0000        0     NA          NA     0.300          0.565
+
+delta_l2r_iLLaDA     n=1847 (causal 917)  full LDA dim 12: D 0.994  AUC in 0.763  cv 0.755
+ component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1     0.000    0.00        0     NA          NA     0.994          0.755
+     [3,1]   9     0.859    0.52        6  0.431       0.610     0.925          0.742
+     [2,2]   4     0.000    0.00        0     NA          NA     0.994          0.755
+   [2,1,1]   9     0.141    0.48        6  0.925       0.742     0.431          0.610
+ [1,1,1,1]   1     0.000    0.00        0     NA          NA     0.994          0.755
+
+== 2. first-order coefficients, causal - non-causal: t (share of the difference) ==
+
+sigma_LLaDA [all]
+          pos_lin     pos_quad    pos_cub    
+item_lin   -0.6 ( 2%)  +2.0 ( 6%)  +1.3 ( 1%)
+item_quad  -2.1 (23%)  -4.5 (27%)  +3.1 ( 5%)
+item_cub   -2.5 (34%)  -0.2 ( 0%)  -1.6 ( 1%)
+
+sigma_LLaDA [sagawa]
+          pos_lin     pos_quad    pos_cub    
+item_lin   -2.0 (32%)  +1.1 ( 3%)  +1.3 ( 2%)
+item_quad  -1.4 (16%)  -4.0 (34%)  +1.5 ( 2%)
+item_cub   -1.0 ( 8%)  -1.2 ( 3%)  -0.2 ( 0%)
+
+sigma_LLaDA [ours]
+          pos_lin     pos_quad    pos_cub    
+item_lin   +1.4 (16%)  +2.1 ( 9%)  -0.0 ( 0%)
+item_quad  -0.6 ( 3%)  -1.4 ( 4%)  +3.0 ( 8%)
+item_cub   -2.7 (55%)  +0.8 ( 1%)  -2.2 ( 4%)
+
+sigma_LLaDA [chatgpt]
+          pos_lin     pos_quad    pos_cub    
+item_lin   +0.7 ( 5%)  +0.3 ( 0%)  +1.1 ( 1%)
+item_quad  -2.4 (63%)  -1.8 (10%)  +0.9 ( 1%)
+item_cub   -1.1 (15%)  +1.2 ( 4%)  -1.1 ( 1%)
+
+sigma_iLLaDA [all]
+          pos_lin     pos_quad    pos_cub    
+item_lin   -2.5 (35%)  +4.1 (27%)  +0.5 ( 0%)
+item_quad  -0.2 ( 0%)  -4.6 (36%)  +0.3 ( 0%)
+item_cub   +0.4 ( 1%)  -0.2 ( 0%)  +0.7 ( 0%)
+
+sigma_iLLaDA [sagawa]
+          pos_lin     pos_quad    pos_cub    
+item_lin   -2.1 (33%)  +2.7 (16%)  +2.3 ( 5%)
+item_quad  +1.0 ( 7%)  -3.6 (30%)  -1.2 ( 1%)
+item_cub   +0.9 ( 6%)  -1.0 ( 2%)  +0.1 ( 0%)
+
+sigma_iLLaDA [ours]
+          pos_lin     pos_quad    pos_cub    
+item_lin   -1.2 (13%)  +3.7 (39%)  -2.2 ( 5%)
+item_quad  -1.5 (22%)  -1.9 (12%)  +2.4 ( 6%)
+item_cub   -0.3 ( 1%)  +0.8 ( 2%)  +1.0 ( 1%)
+
+sigma_iLLaDA [chatgpt]
+          pos_lin     pos_quad    pos_cub    
+item_lin   -0.8 (11%)  +0.2 ( 0%)  -1.2 ( 3%)
+item_quad  -1.2 (27%)  -2.6 (39%)  +0.4 ( 0%)
+item_cub   -0.9 (16%)  +0.5 ( 2%)  +0.7 ( 1%)
+
+sigma_bert-base [all]
+          pos_lin     pos_quad    pos_cub    
+item_lin   -0.0 ( 0%)  +4.0 (13%)  -3.4 ( 4%)
+item_quad  -5.0 (68%)  -3.9 (12%)  -0.8 ( 0%)
+item_cub   -0.8 ( 1%)  +0.3 ( 0%)  +1.1 ( 0%)
+
+sigma_bert-base [sagawa]
+          pos_lin     pos_quad    pos_cub    
+item_lin   -3.7 (44%)  +2.1 ( 5%)  -4.2 ( 8%)
+item_quad  -3.1 (29%)  -3.7 (15%)  +0.0 ( 0%)
+item_cub   -0.1 ( 0%)  -0.2 ( 0%)  +1.0 ( 0%)
+
+sigma_bert-base [ours]
+          pos_lin     pos_quad    pos_cub    
+item_lin   +3.9 (47%)  +3.3 ( 9%)  -0.6 ( 0%)
+item_quad  -3.3 (37%)  -1.7 ( 2%)  -1.2 ( 0%)
+item_cub   -1.2 ( 5%)  -0.2 ( 0%)  +1.1 ( 0%)
+
+sigma_bert-base [chatgpt]
+          pos_lin     pos_quad    pos_cub    
+item_lin   +1.0 (11%)  +1.8 (10%)  +0.8 ( 1%)
+item_quad  -2.3 (61%)  -0.3 ( 0%)  -0.6 ( 0%)
+item_cub   +0.3 ( 1%)  +2.4 (15%)  -0.9 ( 1%)
+
+delta_l2r_LLaDA [all]
+          pos_lin     pos_quad    pos_cub    
+item_lin  +11.4 (97%)    NA ( 0%)  +3.0 ( 1%)
+item_quad  -0.1 ( 0%)    NA ( 0%)  +2.9 ( 1%)
+item_cub   -1.3 ( 1%)    NA ( 0%)  +0.8 ( 0%)
+
+delta_l2r_LLaDA [sagawa]
+          pos_lin     pos_quad    pos_cub    
+item_lin   +9.2 (98%)    NA ( 0%)  +2.4 ( 1%)
+item_quad  +0.0 ( 0%)    NA ( 0%)  +2.7 ( 1%)
+item_cub   +0.3 ( 0%)    NA ( 0%)  +1.7 ( 0%)
+
+delta_l2r_LLaDA [ours]
+          pos_lin     pos_quad    pos_cub    
+item_lin   +5.4 (80%)    NA ( 0%)  +1.3 ( 1%)
+item_quad  +0.1 ( 0%)    NA ( 0%)  +0.8 ( 0%)
+item_cub   -2.6 (19%)    NA ( 0%)  -0.4 ( 0%)
+
+delta_l2r_LLaDA [chatgpt]
+          pos_lin     pos_quad    pos_cub    
+item_lin   +5.0 (96%)    NA ( 0%)  +1.3 ( 1%)
+item_quad  -0.5 ( 2%)    NA ( 0%)  +1.2 ( 1%)
+item_cub   -0.1 ( 0%)    NA ( 0%)  -1.2 ( 1%)
+
+delta1_Qwen3-4B [all]
+          pos_lin     pos_quad    pos_cub    
+item_lin   +7.1 (96%)    NA ( 0%)  -0.8 ( 0%)
+item_quad  +0.9 ( 2%)    NA ( 0%)  +2.5 ( 2%)
+item_cub   +0.3 ( 0%)    NA ( 0%)  +0.4 ( 0%)
+
+delta1_Qwen3-4B [sagawa]
+          pos_lin     pos_quad    pos_cub    
+item_lin   +6.4 (90%)    NA ( 0%)  -1.9 ( 1%)
+item_quad  -1.4 ( 4%)    NA ( 0%)  +0.8 ( 0%)
+item_cub   +1.4 ( 4%)    NA ( 0%)  +1.1 ( 0%)
+
+delta1_Qwen3-4B [ours]
+          pos_lin     pos_quad    pos_cub    
+item_lin   +2.5 (48%)    NA ( 0%)  +0.3 ( 0%)
+item_quad  +2.3 (39%)    NA ( 0%)  +2.8 ( 9%)
+item_cub   -0.7 ( 3%)    NA ( 0%)  -0.8 ( 1%)
+
+delta1_Qwen3-4B [chatgpt]
+          pos_lin     pos_quad    pos_cub    
+item_lin   +2.5 (41%)    NA ( 0%)  +1.5 ( 2%)
+item_quad  +2.5 (43%)    NA ( 0%)  +1.2 ( 1%)
+item_cub   -1.3 (13%)    NA ( 0%)  -0.1 ( 0%)
+
+== 3. symmetric / antisymmetric halves (sigma rows): LDA, CV AUC ==
+          source        subspace dim      D AUC_in AUC_cv
+     sigma_LLaDA            full  24 0.4359  0.625  0.588
+     sigma_LLaDA           level   1 0.0577  0.511  0.506
+     sigma_LLaDA       symmetric  12 0.3292  0.594  0.570
+     sigma_LLaDA    sym_no_level  11 0.3250  0.592  0.569
+     sigma_LLaDA   antisymmetric  12 0.2644  0.575  0.546
+     sigma_LLaDA pos_quad_column   3 0.2302  0.562  0.555
+    sigma_iLLaDA            full  24 0.5051  0.642  0.613
+    sigma_iLLaDA           level   1 0.1830  0.551  0.550
+    sigma_iLLaDA       symmetric  12 0.4585  0.630  0.615
+    sigma_iLLaDA    sym_no_level  11 0.4180  0.618  0.602
+    sigma_iLLaDA   antisymmetric  12 0.2229  0.558  0.524
+    sigma_iLLaDA pos_quad_column   3 0.2872  0.583  0.577
+ sigma_bert-base            full  24 0.7424  0.697  0.675
+ sigma_bert-base           level   1 0.5988  0.658  0.657
+ sigma_bert-base       symmetric  12 0.6710  0.679  0.668
+ sigma_bert-base    sym_no_level  11 0.3237  0.593  0.572
+ sigma_bert-base   antisymmetric  12 0.3211  0.590  0.565
+ sigma_bert-base pos_quad_column   3 0.2686  0.574  0.568
+
+== 4. hold-out across corpus sets: LDA fitted on one set, AUC on the others (one-sided Wilcoxon) ==
+          source        subspace fit_on test_on   AUC p_one_sided
+     sigma_LLaDA            full sagawa    ours 0.573    4.34e-04
+     sigma_LLaDA            full sagawa chatgpt 0.618    5.21e-03
+     sigma_LLaDA            full   ours  sagawa 0.572    3.78e-05
+     sigma_LLaDA            full   ours chatgpt 0.609    8.77e-03
+     sigma_LLaDA           level sagawa    ours 0.475    8.73e-01
+     sigma_LLaDA           level sagawa chatgpt 0.521    3.22e-01
+     sigma_LLaDA           level   ours  sagawa 0.458    9.89e-01
+     sigma_LLaDA           level   ours chatgpt 0.479    6.80e-01
+     sigma_LLaDA       symmetric sagawa    ours 0.564    1.92e-03
+     sigma_LLaDA       symmetric sagawa chatgpt 0.571    6.12e-02
+     sigma_LLaDA       symmetric   ours  sagawa 0.555    1.36e-03
+     sigma_LLaDA       symmetric   ours chatgpt 0.557    1.08e-01
+     sigma_LLaDA    sym_no_level sagawa    ours 0.573    4.26e-04
+     sigma_LLaDA    sym_no_level sagawa chatgpt 0.564    8.33e-02
+     sigma_LLaDA    sym_no_level   ours  sagawa 0.564    2.53e-04
+     sigma_LLaDA    sym_no_level   ours chatgpt 0.552    1.27e-01
+     sigma_LLaDA   antisymmetric sagawa    ours 0.534    6.23e-02
+     sigma_LLaDA   antisymmetric sagawa chatgpt 0.636    1.52e-03
+     sigma_LLaDA   antisymmetric   ours  sagawa 0.527    6.91e-02
+     sigma_LLaDA   antisymmetric   ours chatgpt 0.571    6.08e-02
+     sigma_LLaDA pos_quad_column sagawa    ours 0.542    2.81e-02
+     sigma_LLaDA pos_quad_column sagawa chatgpt 0.546    1.60e-01
+     sigma_LLaDA pos_quad_column   ours  sagawa 0.541    1.18e-02
+     sigma_LLaDA pos_quad_column   ours chatgpt 0.562    8.98e-02
+    sigma_iLLaDA            full sagawa    ours 0.571    6.48e-04
+    sigma_iLLaDA            full sagawa chatgpt 0.612    7.61e-03
+    sigma_iLLaDA            full   ours  sagawa 0.565    2.01e-04
+    sigma_iLLaDA            full   ours chatgpt 0.632    2.04e-03
+    sigma_iLLaDA           level sagawa    ours 0.575    3.36e-04
+    sigma_iLLaDA           level sagawa chatgpt 0.609    8.85e-03
+    sigma_iLLaDA           level   ours  sagawa 0.523    1.08e-01
+    sigma_iLLaDA           level   ours chatgpt 0.609    8.85e-03
+    sigma_iLLaDA       symmetric sagawa    ours 0.602    1.88e-06
+    sigma_iLLaDA       symmetric sagawa chatgpt 0.660    2.50e-04
+    sigma_iLLaDA       symmetric   ours  sagawa 0.577    1.20e-05
+    sigma_iLLaDA       symmetric   ours chatgpt 0.632    2.00e-03
+    sigma_iLLaDA    sym_no_level sagawa    ours 0.582    9.35e-05
+    sigma_iLLaDA    sym_no_level sagawa chatgpt 0.640    1.13e-03
+    sigma_iLLaDA    sym_no_level   ours  sagawa 0.581    4.90e-06
+    sigma_iLLaDA    sym_no_level   ours chatgpt 0.573    5.63e-02
+    sigma_iLLaDA   antisymmetric sagawa    ours 0.475    8.76e-01
+    sigma_iLLaDA   antisymmetric sagawa chatgpt 0.480    6.67e-01
+    sigma_iLLaDA   antisymmetric   ours  sagawa 0.492    6.72e-01
+    sigma_iLLaDA   antisymmetric   ours chatgpt 0.525    2.97e-01
+    sigma_iLLaDA pos_quad_column sagawa    ours 0.575    3.33e-04
+    sigma_iLLaDA pos_quad_column sagawa chatgpt 0.597    1.76e-02
+    sigma_iLLaDA pos_quad_column   ours  sagawa 0.567    1.35e-04
+    sigma_iLLaDA pos_quad_column   ours chatgpt 0.558    1.02e-01
+ sigma_bert-base            full sagawa    ours 0.569    8.91e-04
+ sigma_bert-base            full sagawa chatgpt 0.362    9.99e-01
+ sigma_bert-base            full   ours  sagawa 0.649    1.57e-16
+ sigma_bert-base            full   ours chatgpt 0.617    5.43e-03
+ sigma_bert-base           level sagawa    ours 0.577    2.58e-04
+ sigma_bert-base           level sagawa chatgpt 0.344    1.00e+00
+ sigma_bert-base           level   ours  sagawa 0.752    1.09e-43
+ sigma_bert-base           level   ours chatgpt 0.344    1.00e+00
+ sigma_bert-base       symmetric sagawa    ours 0.585    5.96e-05
+ sigma_bert-base       symmetric sagawa chatgpt 0.364    9.98e-01
+ sigma_bert-base       symmetric   ours  sagawa 0.678    1.07e-22
+ sigma_bert-base       symmetric   ours chatgpt 0.578    4.49e-02
+ sigma_bert-base    sym_no_level sagawa    ours 0.556    5.79e-03
+ sigma_bert-base    sym_no_level sagawa chatgpt 0.553    1.22e-01
+ sigma_bert-base    sym_no_level   ours  sagawa 0.541    1.31e-02
+ sigma_bert-base    sym_no_level   ours chatgpt 0.680    4.45e-05
+ sigma_bert-base   antisymmetric sagawa    ours 0.512    2.88e-01
+ sigma_bert-base   antisymmetric sagawa chatgpt 0.506    4.47e-01
+ sigma_bert-base   antisymmetric   ours  sagawa 0.520    1.32e-01
+ sigma_bert-base   antisymmetric   ours chatgpt 0.603    1.27e-02
+ sigma_bert-base pos_quad_column sagawa    ours 0.571    6.14e-04
+ sigma_bert-base pos_quad_column sagawa chatgpt 0.560    9.44e-02
+ sigma_bert-base pos_quad_column   ours  sagawa 0.562    3.63e-04
+ sigma_bert-base pos_quad_column   ours chatgpt 0.583    3.51e-02
+
+== 5. sentence effects: ends (first or last) minus middle, causal vs non-causal ==
+          source   group sentence mean_causal mean_noncausal      diff       t        p
+     sigma_LLaDA     all        A   -0.004494       6.48e-03 -0.010969 -3.9631 7.68e-05
+     sigma_LLaDA     all        B    0.005259       3.82e-04  0.004877  1.8198 6.90e-02
+     sigma_LLaDA     all        C    0.002245      -6.52e-03  0.008762  3.4102 6.63e-04
+     sigma_LLaDA     all        D   -0.003010      -3.40e-04 -0.002670 -0.9527 3.41e-01
+     sigma_LLaDA  sagawa        A    0.000290       1.19e-02 -0.011576 -2.7377 6.30e-03
+     sigma_LLaDA  sagawa        B    0.005056       6.75e-04  0.004381  1.0702 2.85e-01
+     sigma_LLaDA  sagawa        C    0.002824      -1.11e-02  0.013971  3.5908 3.46e-04
+     sigma_LLaDA  sagawa        D   -0.008170      -1.39e-03 -0.006776 -1.5895 1.12e-01
+     sigma_LLaDA    ours        A   -0.011097      -1.17e-03 -0.009924 -2.6865 7.40e-03
+     sigma_LLaDA    ours        B    0.003227       5.19e-05  0.003175  0.8846 3.77e-01
+     sigma_LLaDA    ours        C    0.003135       2.14e-04  0.002922  0.8333 4.05e-01
+     sigma_LLaDA    ours        D    0.004735       9.08e-04  0.003827  1.0078 3.14e-01
+     sigma_LLaDA chatgpt        A   -0.006520       6.24e-03 -0.012763 -1.5908 1.14e-01
+     sigma_LLaDA chatgpt        B    0.015238      -3.31e-06  0.015242  1.8606 6.48e-02
+     sigma_LLaDA chatgpt        C   -0.005223      -7.02e-03  0.001800  0.2333 8.16e-01
+     sigma_LLaDA chatgpt        D   -0.003495       7.84e-04 -0.004279 -0.5137 6.08e-01
+    sigma_iLLaDA     all        A   -0.009772       4.76e-03 -0.014533 -5.7518 1.03e-08
+    sigma_iLLaDA     all        B    0.001961      -1.79e-03  0.003754  1.4772 1.40e-01
+    sigma_iLLaDA     all        C    0.005322      -4.53e-03  0.009849  3.9970 6.67e-05
+    sigma_iLLaDA     all        D    0.002488       1.56e-03  0.000930  0.3703 7.11e-01
+    sigma_iLLaDA  sagawa        A   -0.007354       7.80e-03 -0.015153 -3.9335 8.95e-05
+    sigma_iLLaDA  sagawa        B    0.000341      -2.45e-03  0.002787  0.7321 4.64e-01
+    sigma_iLLaDA  sagawa        C    0.005933      -7.56e-03  0.013493  3.6461 2.80e-04
+    sigma_iLLaDA  sagawa        D    0.001081       2.21e-03 -0.001127 -0.2928 7.70e-01
+    sigma_iLLaDA    ours        A   -0.012463       1.49e-03 -0.013953 -4.0693 5.27e-05
+    sigma_iLLaDA    ours        B    0.002899       1.62e-04  0.002737  0.7696 4.42e-01
+    sigma_iLLaDA    ours        C    0.004641      -4.26e-04  0.005067  1.5376 1.25e-01
+    sigma_iLLaDA    ours        D    0.004923      -1.23e-03  0.006148  1.8740 6.14e-02
+    sigma_iLLaDA chatgpt        A   -0.013557       8.67e-05 -0.013643 -1.8657 6.40e-02
+    sigma_iLLaDA chatgpt        B    0.008206      -6.25e-03  0.014457  1.8214 7.05e-02
+    sigma_iLLaDA chatgpt        C    0.004373      -3.51e-03  0.007881  0.9113 3.64e-01
+    sigma_iLLaDA chatgpt        D    0.000978       9.67e-03 -0.008694 -1.0694 2.87e-01
+ sigma_bert-base     all        A   -0.021805       5.58e-03 -0.027386 -5.6351 2.02e-08
+ sigma_bert-base     all        B    0.006902      -4.73e-04  0.007374  1.5156 1.30e-01
+ sigma_bert-base     all        C    0.010767      -4.43e-03  0.015193  3.0188 2.57e-03
+ sigma_bert-base     all        D    0.004137      -6.82e-04  0.004819  0.9386 3.48e-01
+ sigma_bert-base  sagawa        A   -0.019937       6.55e-03 -0.026492 -3.8859 1.09e-04
+ sigma_bert-base  sagawa        B    0.007519      -2.64e-03  0.010164  1.4523 1.47e-01
+ sigma_bert-base  sagawa        C    0.010024      -1.04e-02  0.020413  2.8668 4.23e-03
+ sigma_bert-base  sagawa        D    0.002394       6.48e-03 -0.004086 -0.5552 5.79e-01
+ sigma_bert-base    ours        A   -0.022151       4.99e-03 -0.027142 -3.5024 4.92e-04
+ sigma_bert-base    ours        B    0.005696       6.00e-03 -0.000303 -0.0407 9.68e-01
+ sigma_bert-base    ours        C    0.014211      -1.24e-03  0.015455  1.9602 5.04e-02
+ sigma_bert-base    ours        D    0.002244      -9.75e-03  0.011989  1.5285 1.27e-01
+ sigma_bert-base chatgpt        A   -0.032149       2.08e-03 -0.034224 -2.2568 2.54e-02
+ sigma_bert-base chatgpt        B    0.008150      -1.52e-02  0.023362  1.5500 1.23e-01
+ sigma_bert-base chatgpt        C    0.000734       1.89e-02 -0.018193 -1.1643 2.46e-01
+ sigma_bert-base chatgpt        D    0.023265      -5.79e-03  0.029056  1.8315 6.90e-02
+
+   same, sentence A by generator:
+          source        group n_causal n_noncausal     diff      t        p
+     sigma_LLaDA   gen:Fable5      100         100 -0.03346 -3.523 0.000533
+     sigma_LLaDA    gen:GPT54      100         100  0.00689  0.649 0.516816
+     sigma_LLaDA    gen:GPT56      100         100 -0.02356 -2.561 0.011223
+     sigma_LLaDA gen:Gemini31      100         100 -0.00665 -0.725 0.469529
+     sigma_LLaDA   gen:Opus46      100         100 -0.00110 -0.131 0.895520
+     sigma_LLaDA  gen:chatgpt       79          80 -0.01276 -1.591 0.113713
+     sigma_LLaDA   gen:claude      175         171 -0.01169 -2.357 0.018995
+     sigma_LLaDA   gen:gemini      163         179 -0.00759 -1.389 0.165642
+    sigma_iLLaDA   gen:Fable5      100         100 -0.01443 -1.763 0.079431
+    sigma_iLLaDA    gen:GPT54      100         100 -0.01269 -1.375 0.170540
+    sigma_iLLaDA    gen:GPT56      100         100 -0.02158 -2.517 0.012617
+    sigma_iLLaDA gen:Gemini31      100         100 -0.01712 -1.929 0.055227
+    sigma_iLLaDA   gen:Opus46      100         100 -0.00995 -1.245 0.214625
+    sigma_iLLaDA  gen:chatgpt       79          80 -0.01364 -1.866 0.064034
+    sigma_iLLaDA   gen:claude      175         171 -0.01687 -3.593 0.000374
+    sigma_iLLaDA   gen:gemini      163         179 -0.01053 -2.119 0.034801
+ sigma_bert-base   gen:Fable5      100         100 -0.04621 -3.110 0.002148
+ sigma_bert-base    gen:GPT54      100         100  0.01195  0.822 0.412265
+ sigma_bert-base    gen:GPT56      100         100 -0.04521 -3.097 0.002244
+ sigma_bert-base gen:Gemini31      100         100 -0.01809 -1.062 0.289526
+ sigma_bert-base   gen:Opus46      100         100 -0.03490 -2.434 0.015908
+ sigma_bert-base  gen:chatgpt       79          80 -0.03422 -2.257 0.025401
+ sigma_bert-base   gen:claude      175         171 -0.01396 -1.303 0.193396
+ sigma_bert-base   gen:gemini      163         179 -0.04104 -3.652 0.000306
+
+   first minus last, causal vs non-causal:
+          source   group sentence      diff       t        p
+     sigma_LLaDA     all        A -0.000485 -0.0693 9.45e-01
+     sigma_LLaDA     all        B  0.006554  0.9007 3.68e-01
+     sigma_LLaDA     all        C -0.020834 -2.9691 3.03e-03
+     sigma_LLaDA     all        D  0.014764  2.0539 4.01e-02
+     sigma_LLaDA  sagawa        A -0.010181 -0.9929 3.21e-01
+     sigma_LLaDA  sagawa        B -0.003972 -0.3708 7.11e-01
+     sigma_LLaDA  sagawa        C -0.010884 -1.0657 2.87e-01
+     sigma_LLaDA  sagawa        D  0.025038  2.3405 1.95e-02
+     sigma_LLaDA    ours        A  0.005672  0.5398 5.89e-01
+     sigma_LLaDA    ours        B  0.024404  2.2967 2.19e-02
+     sigma_LLaDA    ours        C -0.028142 -2.6589 8.04e-03
+     sigma_LLaDA    ours        D -0.001934 -0.1885 8.51e-01
+     sigma_LLaDA chatgpt        A  0.033424  1.7067 8.99e-02
+     sigma_LLaDA chatgpt        B -0.003099 -0.1416 8.88e-01
+     sigma_LLaDA chatgpt        C -0.051691 -2.4730 1.45e-02
+     sigma_LLaDA chatgpt        D  0.021366  0.9923 3.23e-01
+    sigma_iLLaDA     all        A -0.010176 -1.6114 1.07e-01
+    sigma_iLLaDA     all        B -0.006932 -1.0842 2.78e-01
+    sigma_iLLaDA     all        C  0.005419  0.8617 3.89e-01
+    sigma_iLLaDA     all        D  0.011689  1.8830 5.99e-02
+    sigma_iLLaDA  sagawa        A -0.015857 -1.5973 1.11e-01
+    sigma_iLLaDA  sagawa        B -0.006589 -0.6696 5.03e-01
+    sigma_iLLaDA  sagawa        C  0.015836  1.6193 1.06e-01
+    sigma_iLLaDA  sagawa        D  0.006610  0.6855 4.93e-01
+    sigma_iLLaDA    ours        A -0.003304 -0.4154 6.78e-01
+    sigma_iLLaDA    ours        B -0.007741 -0.8970 3.70e-01
+    sigma_iLLaDA    ours        C -0.004003 -0.5042 6.14e-01
+    sigma_iLLaDA    ours        D  0.015048  1.9126 5.62e-02
+    sigma_iLLaDA chatgpt        A -0.004670 -0.2658 7.91e-01
+    sigma_iLLaDA chatgpt        B -0.004597 -0.2654 7.91e-01
+    sigma_iLLaDA chatgpt        C -0.019220 -0.9914 3.23e-01
+    sigma_iLLaDA chatgpt        D  0.028487  1.4816 1.41e-01
+ sigma_bert-base     all        A  0.030230  2.4331 1.51e-02
+ sigma_bert-base     all        B -0.031598 -2.6037 9.30e-03
+ sigma_bert-base     all        C -0.040648 -3.2394 1.22e-03
+ sigma_bert-base     all        D  0.042016  3.2983 9.91e-04
+ sigma_bert-base  sagawa        A -0.025686 -1.6047 1.09e-01
+ sigma_bert-base  sagawa        B -0.046825 -2.9171 3.62e-03
+ sigma_bert-base  sagawa        C -0.010512 -0.6363 5.25e-01
+ sigma_bert-base  sagawa        D  0.083023  4.8175 1.69e-06
+ sigma_bert-base    ours        A  0.097385  4.5593 6.08e-06
+ sigma_bert-base    ours        B -0.004379 -0.2163 8.29e-01
+ sigma_bert-base    ours        C -0.080236 -3.7981 1.59e-04
+ sigma_bert-base    ours        D -0.012771 -0.6046 5.46e-01
+ sigma_bert-base chatgpt        A  0.094393  2.2286 2.73e-02
+ sigma_bert-base chatgpt        B -0.051000 -1.1621 2.47e-01
+ sigma_bert-base chatgpt        C -0.063954 -1.5017 1.35e-01
+ sigma_bert-base chatgpt        D  0.020561  0.5170 6.06e-01
+
+== 6. sentence length (words) and the ends-minus-middle effect of A ==
+ corpus_set     class words_A words_B words_C words_D rel_len_A
+     sagawa    causal    7.50    7.50    7.53    7.88     0.989
+     sagawa noncausal    7.46    7.47    7.50    7.75     0.990
+       ours    causal   12.65   12.53   12.58   12.92     1.000
+       ours noncausal   12.93   12.72   12.76   12.77     1.011
+    chatgpt    causal   12.13   12.87   13.03   13.04     0.950
+    chatgpt noncausal   11.54   11.75   11.86   12.19     0.975
+
+   EA ~ causal + relative length of A + corpus set:
+          source        term  Estimate Std. Error t value Pr(>|t|)
+     sigma_LLaDA (Intercept) -0.011086    0.01656 -0.6695 5.03e-01
+     sigma_LLaDA      causal -0.010954    0.00276 -3.9711 7.43e-05
+     sigma_LLaDA        relA  0.017069    0.01638  1.0421 2.97e-01
+     sigma_LLaDA      csours -0.006745    0.00526 -1.2826 2.00e-01
+     sigma_LLaDA    cssagawa  0.005756    0.00508  1.1341 2.57e-01
+    sigma_iLLaDA (Intercept) -0.024265    0.01515 -1.6016 1.09e-01
+    sigma_iLLaDA      causal -0.014413    0.00252 -5.7102 1.31e-08
+    sigma_iLLaDA        relA  0.025694    0.01499  1.7145 8.66e-02
+    sigma_iLLaDA      csours  0.000143    0.00481  0.0297 9.76e-01
+    sigma_iLLaDA    cssagawa  0.006276    0.00464  1.3514 1.77e-01
+ sigma_bert-base (Intercept) -0.040360    0.02918 -1.3833 1.67e-01
+ sigma_bert-base      causal -0.027142    0.00486 -5.5839 2.70e-08
+ sigma_bert-base        relA  0.040427    0.02886  1.4008 1.61e-01
+ sigma_bert-base      csours  0.004698    0.00927  0.5069 6.12e-01
+ sigma_bert-base    cssagawa  0.007247    0.00894  0.8103 4.18e-01
+
+written: first_order_tables.pdf, first_order_tables.tsv, holdout.tsv, isotypic.tsv, length_control.tsv, log.txt, poly_coef.tsv, sentence_edge_effects.pdf, sentence_effects.tsv, sentence_words.tsv, sym_anti.tsv 

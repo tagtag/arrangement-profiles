@@ -1,0 +1,209 @@
+# pca24 — 24通りの並べ方の値を各文章の24次元ベクトルとみた PCA
+
+作成 2026-12-06。書かれた文章1件ごとに、4つの文 A、B、C、D の24通りの並べ方それぞれの値（σ または Δ_block）があるので、それを24次元のベクトルとみて PCA を行い、7つのコーパス（沙川のコーパス5つ、私たちのコーパス、ChatGPT のコーパス）の文章がどう配置されるかを見る。
+
+- σ と Δ_block は別々の PCA。測定したモデルごと、設定（①、②-A、②-B）ごとにも別々の PCA（`sources.tsv` の1行が1つの PCA）。
+- ベクトルはそのまま使う（並べ方ごとの平均を引くだけ。尺度はそろえない。文章ごとの中心化もしない）。
+- Δ_block は Δ(π) = −Δ(π̄) なので、各文章の24個の和は0で、分散のある主成分は12個まで。
+- 主成分の符号：書かれた順 ABCD の負荷量が正になる向き（その負荷量の絶対値が 1e-8 未満なら、絶対値最大の負荷量が正になる向き）。
+- 図：色は文章を作った LLM（会社ごとに同じ系統の色：Anthropic は橙、OpenAI は緑、Google は青。沙川の Opus46 と Fable5、GPT54 と GPT56 は濃淡で区別）、記号はコーパス（丸：沙川のコーパス、三角：私たちのコーパス、四角：ChatGPT のコーパス）。PCA は全文章で1回。
+- 因果の文章と非因果の文章をもっともよく分ける主成分の組（下）の図を各 PDF の1ページめに置く：1枚の図で、因果の文章を塗りつぶしの記号、非因果の文章を白抜きの記号で描き、各 LLM の因果の文章の平均（塗りつぶしの大きな記号）と非因果の文章の平均（白抜きの大きな記号）を線で結ぶ。2ページめ以降の PC1–PC2 などの図は、因果の文章と非因果の文章を左右の2枚に分ける。縁取りの大きな記号は、その LLM の文章の平均。
+- 「もっともよく分ける組」：分散のある主成分（Δ_block は12個、σ は24個）のすべての組について、その2次元での因果の文章の平均と非因果の文章の平均のマハラノビス距離 D（因果・非因果それぞれの中の共分散をまとめたものを使う。線形判別と同じ基準）を求め、D が最大の組。あわせて、その2次元の判別得点で因果の文章が非因果の文章より大きい確率（AUC、同点は半分）を示す。組は結果を見て選んでいるので、D と AUC は同じデータで選んだ分だけ大きめに出る。図の中の文字は英語（correction/CLAIMS.md の英語の言い回し）。
+
+## sources.tsv の行と入力
+
+| 行 | 量 | モデル | 設定 | 入力 | コーパス |
+|---|---|---|---|---|---|
+| sigma_LLaDA | σ | LLaDA-8B-Base | ① | correction/data/runpod_prefix/results_sigma | 7つ |
+| sigma_iLLaDA | σ | iLLaDA-8B-Base | ① | correction/data/runpod_illada/results_sigma | 7つ |
+| sigma_bert-base | σ | bert-base-uncased | （WordPiece、どの作り方でも同じ） | correction/data/bert_sigfb、order-intervention/results_sigfb | 7つ |
+| delta_l2r_LLaDA ほか2行 | Δ_block（log P = log P_l2r、ステップ 52 と同じ） | LLaDA、iLLaDA、bert-base | ① | σ と同じファイル | 7つ |
+| delta1_gpt2 ほか4行 | Δ_block | gpt2 系4つ、Qwen3-4B-Base | ① | pca24/delta1/results（下の再計算で作る） | 7つ |
+| delta2A_* 5行 | Δ_block | 同上 | ②-A | correction/data/runpod_ab/results_delta_2a | 私たち・ChatGPT のコーパスのみ |
+| delta2B_* 5行 | Δ_block | 同上 | ②-B | correction/data/runpod_ab/results_delta_2b | gpt2 系は私たち・ChatGPT のコーパスのみ、Qwen3-4B は7つ |
+
+自己回帰モデルの ① の Δ_block は、24通りの値が残っていない（引き継ぎメモの 9：化研・GitHub の block_order_pll.py は "perms" を保存しない）。そのため、"perms" を保存する1行のパッチ `blkord_perms.patch` を当てて、化研の CPU で計算し直す（下の 2）。②-A・②-B の沙川のコーパスの値（化研の results_blkord、results_blkord_retok）も24通りが残っていないが、今回は計算し直さない。
+
+## 化研での手順
+
+置き場所：`~/LLM/sigma-order/pca24`（`tar xzf pca24.tgz -C ~/LLM/sigma-order`）。R は `$HOME/miniconda3/envs/r_env/bin/Rscript`（別の場所なら `RSCRIPT=...` を付ける）。
+
+### 1. 既存の値の PCA（すぐ投げられる）
+
+    cd ~/LLM/sigma-order
+    bash pca24/submit_pca24.sh
+
+12コアのジョブ1本。PCA は1行あたり数秒で、全行でも1分かからない（手元の試験では2コアで約10秒）。delta1_* の行は入力がまだないので SKIPPED になる。
+
+### 2. 設定①の Δ_block の再計算
+
+第一案は RunPod（RTX 4090 ×4 か A100 SXM ×4、約45分）。借りられなければ化研の96コア（下の 2b）。
+
+#### 2a. RunPod
+
+送る一式は `bash pca24/runpod/make_bundle.sh <出力先>` で作る。できるのは3つ：`runpod_delta1.tgz`（パッチを当てた block_order_pll.py、pll_sigma.py ほか、7コーパス、実行用のスクリプト、MD5SUMS.txt）、`send_delta1.sh`（手元の WSL2 用。tgz の md5 を確かめてから runpodctl で送る）、`pod_setup_delta1.sh`（ポッド用）。中身は 2026-11-26 の設定①の計算（runpod_prefix.tgz）と同じコード・設定・精度（float32）で、違いは "perms" を書くことだけ。手順（一式の中の README_runpod.txt と同じ）：
+
+    # 手元の WSL2（3つのファイルは ~/RESEARCH/LLM2 の下か Windows のダウンロードフォルダに置く）
+    cd ~/RESEARCH/LLM2
+    bash $(find ~/RESEARCH/LLM2 /mnt/c/Users/*/Downloads -maxdepth 3 -name send_delta1.sh 2>/dev/null | head -1)
+    # ポッド
+    cd /workspace
+    runpodctl receive (表示されたコード)
+    bash delta1_send/pod_setup_delta1.sh            # 展開、照合、起動（裏で動く）
+    cd /workspace/delta1_send/runpod_delta1 && bash status_delta1.sh
+    # 終わったら、ポッドで送って手元で受け取る
+    runpodctl send delta1_results.tgz                # ポッド
+    runpodctl receive (表示されたコード)             # 手元の WSL2（~/RESEARCH/LLM2）
+    tar tzf delta1_results.tgz | grep -c "results/blkord"   # 37 ならそろっている
+
+`rented_run_delta1.sh` は本番の前に、一式の md5、transformers が Qwen3 を読めるか（4.51 以上を入れる）、GPU の速さ（bf16 の行列積で 40 TFLOPS 未満の GPU があれば止まる）、自己テスト、gpt2 と Qwen3 の1件ずつの試し計算を確かめる。本番は GPU 1枚に作業者1人で、作業を待ち行列から取る。終わると、モデル×コーパスごとの件数がそろっているかを確かめて `delta1_results.tgz` にまとめる（結果、ログ、使ったモデルの版、結果の md5）。
+
+化研で：
+
+    tar xzf delta1_results.tgz -C ~/LLM/sigma-order/pca24/     # pca24/delta1/results/ ができる
+    cd ~/LLM/sigma-order && bash pca24/submit_delta1.sh final   # 照合（check_delta1.txt）+ delta1_* の PCA
+
+#### 2b. 化研の96コア
+
+先に Qwen3-4B-Base の CPU での速さを測れる（12コアのジョブ1本、10〜20分）：
+
+    bash pca24/submit_delta1.sh smoke
+    cat pca24/delta1/smoke/d1smoke.o*
+
+私たちのコーパスの6件について、Qwen3-4B-Base と gpt2-xl の1件あたりの秒数（読み込みを除く）と、96コアで全件にかかる時間の見込みを出す。Qwen3-4B-Base は d1big の作業者12人で分けるので、全件の時間はおよそ 1847 × (1件の秒数) ÷ 12。1件60秒なら約2.6時間、200秒なら約8.6時間で、ジョブの上限12時間を超える場合は、終わらなかった作業を `requeue` → `submit` で続きから回す。
+
+    cd ~/LLM/sigma-order
+    git apply pca24/blkord_perms.patch          # block_order_pll.py が "perms" を保存するようになる
+    md5sum order-intervention/block_order_pll.py   # 0db9277438580cd2dac79f11bffff9d2 になる
+    bash pca24/submit_delta1.sh check           # ログインノードで確認（下を参照）
+    bash pca24/submit_delta1.sh plan            # 作業の一覧（106件）を作る
+    bash pca24/submit_delta1.sh submit          # 12コア×8本 + 最後のジョブ1本
+    bash pca24/submit_delta1.sh status          # 進み具合
+
+RunPod の 2A・2B で使った block_order_pll.py（md5 0f50f4e4710773808a14e64eb1635d3e、runpod_ab.tgz の中）が見つかれば、パッチの代わりにそれを置いてもよい。ジョブはこの2つの md5 のどちらかでないと動かない。
+
+`check` で確かめること：
+
+- **Qwen3-4B-Base を読める transformers か**（4.51 以上が必要）。`Qwen3 supported ... False` なら、Qwen3-4B-Base の作業は全部失敗する。新しい transformers の入った環境を `PYENV=venv`（`VENV=...`）か `PYENV=conda`（`CONDA_ENV=...`）で指定して `check` からやり直す。
+- **モデルがキャッシュにあるか**。`MISSING` のものは、ログインノードで取ってくる（計算ノードからはネットにつながらない）：
+
+      cd ~/LLM/sigma-order/order-intervention
+      HF_HOME=<キャッシュの場所> MODELS="Qwen/Qwen3-4B-Base" sh icr_prefetch_pll_models.sh
+
+  キャッシュの場所の既定は `$HOME/.cache/huggingface`（icr_job_blkord.sh と同じ）。別の場所（例 `/aptmp/$USER/hf`）なら、`check`・`plan`・`submit` のすべてに `HF_HOME=...` を付ける。Qwen3-4B-Base は約8 GB。
+
+ジョブの組み方：作業（モデル、コーパス、分割番号）を1件1ファイルにして共有の待ち行列に置き、各ジョブの作業者が空いたら次の1件を取る（ファイルの名前の付け替えで取るので、同じ作業を2人が取ることはない）。モデルの読み込み時間が速い・遅いの見込みが外れても、ジョブの間で自然に釣り合う。
+
+- `d1big` ×6本：作業者2人×6スレッド。Qwen3-4B-Base（float32 で約16 GB）を先に、なくなれば gpt2 系も取る。
+- `d1small` ×2本：作業者4人×3スレッド。gpt2 系だけ。
+- 1つのジョブの中では、モデルの読み込みは一度に1つ（読み込みの間は一時的にモデルの約2倍のメモリを使うので、46 GB の上限を超えないように）。
+- 本数は `NBIG=6 NSMALL=2`（合計8本×12コア＝96コア）。SMALL キューは1ジョブ12コア・48 GB・12時間まで、1人96コアまで（化研の講習会資料 2024 年度版のキュー一覧）。
+
+時間の目安：gpt2 系4つは、化研の results_blkord_sagawa の実績（8スレッドで沙川の200件に gpt2 155秒、medium 440秒、large 870秒、xl 1530秒）から、1847件で合わせて約60コア時間。Qwen3-4B-Base は CPU での実績がなく、gpt2 の27倍と仮定して約90コア時間。合わせて約150コア時間で、96コアなら2〜3時間（Qwen3 の速さ次第）。途中で止まっても、出来た分は残る（各作業の結果は終わった時に一度に書く）。
+
+最後のジョブ（`d1final`、全ジョブが終わってから動く）：
+
+1. 待ち行列が空かを確かめる。
+2. `R/pca24_check_delta1.R`：計算し直した ① の値を、保存してある ① の値（runpod_prefix/results_delta、results_blkord_sagawa）と文章ごとに比べ、`pca24/out/check_delta1.txt` に書く。違うのは "perms" を保存するかどうかだけなので、書かれた順の Δ_block、トークン数 L、書かれた順の中央順位が一致するはず（CPU と A100 の float32 の差で 1e-5 程度）。全行 `ok` なら `ALL ROWS ok`。
+3. 全作業が終わっていれば、delta1_* の5行の PCA。
+
+失敗した作業があれば：`bash pca24/submit_delta1.sh status` で確かめ、`requeue`（実行中のジョブがなければ、取られたまま終わっていない作業も戻す）→ `submit`。
+
+## 出力（pca24/out/）
+
+| ファイル | 中身 |
+|---|---|
+| `<行>/pca_<行>.pdf` | 1ページ：因果の文章と非因果の文章をもっともよく分ける主成分の組（塗りつぶし＝因果、白抜き＝非因果）。2〜4ページ：PC1–PC2、PC1–PC3、PC2–PC3（左が因果の文章、右が非因果の文章、同じ目盛り）。5ページ：生成した LLM ごとの小さな図（灰色は全文章）。6ページ：寄与率と PC1〜PC3 の負荷量（24通り、先頭の文で4つに区切る） |
+| `<行>/separation.tsv` | 主成分のすべての組の D と AUC（D の大きい順） |
+| `<行>/scores.tsv` | 各文章の主成分得点（PC1〜PC10） |
+| `<行>/loadings.tsv` | 24通りの並べ方の負荷量 |
+| `<行>/variance.tsv` | 分散、寄与率、累積寄与率 |
+| `<行>/centroids.tsv` | コーパス×生成した LLM×因果/非因果ごとの PC1〜PC3 の平均と標準偏差 |
+| `<行>/vectors.tsv.gz` | PCA に入れた24次元ベクトルそのもの（文章の id、コーパス、生成した LLM 付き） |
+| `<行>/log.txt` | 入力ファイルと md5、件数、読み込みの確認、書かれた順の中央順位と値の中央値 |
+| `summary.tsv` | 全行の件数、PC1〜PC5 の寄与率、もっともよく分ける組と D、AUC |
+| `check_delta1.txt` | 再計算の確認（上の 2） |
+| `logs/` | ジョブのログ |
+
+## 確かめたこと（手元、2026-12-06）
+
+- `Rscript R/pca24_run.R --selftest`：並べ方の名前（"2,0,1,3" → CABD）と逆順の対応、3種類の読み込み、Δ の反対称性、仕込んだ型を PC1 が取り出すこと、図の出力、分散の小さい主成分にだけ仕込んだ群の差を「もっともよく分ける組」が拾うこと（D も仕込んだ値に近い）。ALL CHECKS PASS。
+- GitHub の d00276d のデータで全行を実行：σ・Δ_block の3つの MLM は各1847件、②-A・②-B は847件（Qwen3-4B の②-B は1847件）。log.txt の書かれた順の中央順位と値の中央値は、correction/logs の 45_sigma_midrank.log と 52_mlm_delta_l2r.log の数値と一致。
+- 再計算の流れ（待ち行列、作業者、出力の確認、最後のジョブ）は、モデルの代わりに決まった点数を返す仮の採点器で、7コーパス106件を通した（実際のモデルの値の一致は化研で `check_delta1.txt` を見る）。
+- RunPod の一式：MD5SUMS.txt の照合、パッチを当てた block_order_pll.py の md5（0db92774…）、7コーパスの md5（RunPod の 2A・2B と論文で使ったものと同じ）を確かめた。実行用スクリプトの待ち行列・出力の確認・件数の確認・まとめの部分を仮の採点器で通し、できた `delta1_results.tgz` を pca24/ に展開して `submit_delta1.sh final`（照合と PCA）まで通した。GPU、pip、重みのダウンロード、実際のモデルでの試し計算の部分は、手元では動かしていない（ポッドで最初に確かめる）。
+
+## σ の判別成分の規則性：pca24_sigma_direction.R（2026-12-06）
+
+PCA の出力（各行の vectors.tsv.gz）を読み、因果と非因果を分ける成分がどこにあるかを調べる。計算は1コアで約20秒なので、qsub は不要（化研のログインノードでも手元でも動く）。
+
+    Rscript R/pca24_sigma_direction.R --selftest
+    Rscript R/pca24_sigma_direction.R --in out --out out/sigma_direction
+
+やっていること：
+
+1. 24次元を対称群 S_4 の5つの成分に分ける（Diaconis 1988）。[4] 全体の水準（24通りの平均）、[3,1] 一次（どの文がどの位置か）、[2,2]・[2,1,1] 二次（文の組と位置の組）、[1,1,1,1] 偶奇。各成分だけ、各成分を抜いたもので LDA（D と10分割×5回の交差検証 AUC）。Δ は逆順で符号が変わるので [3,1] と [2,1,1] にしか成分がない（巡回の型は [2,1,1] の中にある）。
+2. 一次の部分を「文（書かれた位置 A–D）の一次・二次・三次の対比」×「並べた位置の一次・二次・三次の対比」の9個の正規直交基底で書く。文の一次×位置の一次は書かれた順とのスピアマン相関、位置の二次は「両端か真ん中か」で、逆順に対して対称。
+3. 逆順に対して対称な半分と反対称な半分（各12次元）に分ける。σ(π) − σ(逆順 π) = Δ_l2r(π) − Δ_r2l(π) が厳密に成り立つので、σ の反対称な半分は (Δ_l2r − Δ_r2l)/2、対称な半分はどの Δ からも決まらない。
+4. 一つのコーパス群（沙川の5コーパス、または我々の Claude/Gemini コーパス）で LDA を当てはめ、他のコーパス群で AUC を出す（一方向の Wilcoxon）。
+5. 文ごとの「両端（先頭か末尾）に置いたときの平均 − 真ん中に置いたときの平均」を各文章で求め、因果と非因果を比べる（4文の値の和は各文章で0）。コーパス群別、生成 LLM 別。文 A の長さ（語数）とコーパス群を入れた回帰でも確かめる。
+
+出力（out/sigma_direction/）：isotypic.tsv、poly_coef.tsv、sym_anti.tsv、holdout.tsv、sentence_effects.tsv、length_control.tsv、sentence_words.tsv、first_order_tables.tsv/.pdf、sentence_edge_effects.pdf、log.txt（入力の md5 つき）。
+
+結果（化研の out/ に対して実行、log.txt）：
+
+- σ の因果・非因果の差は [4]（全体の水準）と [3,1]（一次）にあり、二次の成分にはほとんどない。Δ は逆に [2,1,1] が主（Qwen3-4B ①：[2,1,1] だけで交差検証 AUC 0.746、全体 0.759）。
+- 全体の水準：bert で最も強い（それだけで AUC 0.657）が、因果のほうが低いのは沙川のコーパスと我々の Claude/Gemini コーパスで、ChatGPT コーパスでは逆。沙川で当てはめた向きを ChatGPT コーパスに当てると AUC 0.344。コーパス間で持ち越せない。
+- 反対称な半分（= (Δ_l2r − Δ_r2l)/2）もコーパス間で持ち越せない（iLLaDA 0.475–0.525、bert 0.506–0.603）。
+- 対称な半分から水準を除いた11次元はコーパス間で持ち越せる：沙川 → 我々 AUC 0.573 / 0.582 / 0.556、我々 → 沙川 0.564 / 0.581 / 0.541（LLaDA / iLLaDA / bert、p ≤ 0.013）。
+- その一次の中身は「両端か真ん中か」で、文 A（書かれた最初の文）について一貫している：因果の文章では A を両端に置くと真ん中に置くより σ が低く、非因果ではそうならない。差（因果 − 非因果、σ/トークン）と t：LLaDA −0.011（t −4.0）、iLLaDA −0.015（−5.8）、bert −0.027（−5.6）。3モデル × 3コーパス群の9通りすべてで負（沙川 t −2.7〜−3.9、我々 −2.7〜−4.1、ChatGPT −1.6〜−2.3）。生成 LLM 別では24通り中22通りが負（例外は GPT54 の LLaDA と bert）。A の相対的な長さとコーパス群を入れても因果の係数は t −4.0 / −5.7 / −5.6。
+- 先頭か末尾か（一次の位置の対比）の向きはコーパス群やモデルで変わる。
+- 注意：この「A を両端に置く効果」は、全データの表を見てから選んだもの。コーパス間の持ち越しで確かめたのは対称な半分（11次元）と位置の二次の列（3次元）の LDA まで。A の効果だけを事前に決めた検定は、新しいデータで行う必要がある。
+
+## A の両端の効果は l2r と r2l のどちらから来るか：pca24_sigma_l2r_r2l.R（2026-12-06）
+
+block_sigma_fb.py の結果に並べ方ごとに保存してある ll_l2r と ll_r2l を読み（sources.tsv の σ の行と同じファイル）、トークンあたりの log P_l2r、log P_r2l、σ（= 差）、平均（= 和/2）のそれぞれで、文ごとに「先頭 − 真ん中」「末尾 − 真ん中」「両端 = (先頭 + 末尾)/2」「先頭 − 末尾」を求め、因果と非因果を比べる（Welch、コーパス群別、生成 LLM 別）。新しいモデル計算はない。1コアで約7秒。
+
+    Rscript R/pca24_sigma_l2r_r2l.R --selftest
+    Rscript R/pca24_sigma_l2r_r2l.R --vectors out --out out/sigma_l2r_r2l
+
+確認：(ll_l2r − ll_r2l)/T と保存してある sigma_fb の差 0、本文がコーパスのファイルと一致、PCA の入力（out/<行>/vectors.tsv.gz）と同じ1847件で σ の差 ≤ 5e-11。出力：direction_effects.tsv、direction_effects_A.pdf、log.txt。
+
+理想的なモデルなら log P_l2r = log P_r2l（同じ同時分布の2通りの分解）なので、σ は2つの組み立て順の食い違いだけを測る。両方向に共通する好みは σ で消える。
+
+結果（文 A、因果 − 非因果、トークンあたり、全コーパス）：
+
+| | 先頭 | 末尾 | 両端 | 先頭 − 末尾 |
+|---|---|---|---|---|
+| LLaDA l2r | +0.020 | −0.018 | +0.001 (t 0.6) | +0.038 (t 8.6) |
+| LLaDA r2l | +0.031 | −0.007 | +0.012 (t 5.4) | +0.038 (t 7.5) |
+| LLaDA σ | −0.011 | −0.011 | −0.011 (t −4.0) | −0.000 (t −0.1) |
+| iLLaDA l2r | +0.015 | −0.009 | +0.003 (t 1.5) | +0.024 (t 5.8) |
+| iLLaDA r2l | +0.034 | +0.000 | +0.017 (t 8.6) | +0.034 (t 8.0) |
+| iLLaDA σ | −0.020 | −0.009 | −0.015 (t −5.8) | −0.010 (t −1.6) |
+| bert l2r | −0.000 | −0.018 | −0.009 (t −2.6) | +0.018 (t 2.5) |
+| bert r2l | +0.012 | +0.024 | +0.018 (t 4.8) | −0.012 (t −1.6) |
+
+- LLaDA と iLLaDA：因果の文章で A を末尾より先頭に置くほうを好む度合い（先頭 − 末尾）は、l2r と r2l でほぼ同じ（LLaDA 0.038 と 0.038）で、σ では消える。σ に残る両端の効果は r2l から来る：r2l の両端はどのコーパス群でも正（LLaDA t 3.3 / 3.5 / 4.2、iLLaDA 6.4 / 5.5 / 2.9）、l2r の両端はどのコーパス群でもほぼ0。
+- bert：l2r（負）と r2l（正）の両方が効き、先頭 − 末尾は2方向で符号が逆。
+- 3モデル共通なのは「r2l の両端が正」で、3モデル × 3コーパス群の9通りすべて（t 2.9〜6.4）。生成 LLM 別では iLLaDA 8/8、LLaDA と bert 7/8 が正（例外は GPT54）。
+- 仕組みは未解明。保存してあるのは並べ方ごとの合計だけで、文ごとの寄与は分けられない。
+
+## ファイル
+
+    pca24/
+      README.md            この説明
+      sources.tsv          PCA の行の一覧
+      blkord_perms.patch   block_order_pll.py に "perms" を保存させる1行のパッチ
+      submit_pca24.sh      PCA のジョブを投げる
+      submit_delta1.sh     ① の再計算（check / smoke / plan / submit / status / requeue / final）
+      pbs/pca24_job.sh     PCA のジョブ（final では照合のあと PCA）
+      pbs/delta1_job.sh    化研での再計算の作業者のジョブ
+      pbs/delta1_smoke.sh  化研の CPU での速さの測定
+      runpod/              RunPod での再計算（make_bundle.sh、rented_run_delta1.sh、
+                           start_delta1.sh、status_delta1.sh、README_runpod.txt、
+                           send_delta1.sh.in、pod_setup_delta1.sh）
+      R/pca24_run.R        読み込み、PCA、図、表（--selftest、--summary）
+      R/pca24_check_delta1.R  再計算した ① と保存してある ① の比較
+      R/pca24_sigma_direction.R  因果・非因果を分ける成分の分解（S_4 の成分、対称・反対称、
+                           コーパス間の持ち越し、文ごとの両端の効果）
+      R/pca24_sigma_l2r_r2l.R  文ごとの位置の効果を log P_l2r と log P_r2l に分ける

@@ -1,0 +1,26 @@
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:01<00:03,  1.97s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:03<00:01,  1.96s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:03<00:00,  1.32s/it]
+# model=Qwen/Qwen3-4B-Base (causal)  corpus=fixed_text_Opus46.json  max_perms=24  shard=0/1  rearrange=text  prefix_space=True
+# done causal: 1 texts
+# done noncausal: 1 texts
+
+============================================================================================
+Written block order among all block orders: Qwen/Qwen3-4B-Base (causal), fixed_text_Opus46.json
+  2/2 texts enumerated exactly
+  percentile: 0.50 = indistinguishable from an arbitrary order, 1.00 = the most forward-costly of them all
+============================================================================================
+group          n   med pct  mean pct    med z  strict max  med sigma   med max
+causal         1    0.9792    0.9792    2.061      100.0%    0.29698   0.29698
+noncausal      1    0.8958    0.8958    1.432        0.0%    0.19333   0.24316
+
+measure                med causal  med noncaus        r           p
+percentile_written         0.9792       0.8958      nan         nan
+z_written                  2.0614       1.4323      nan         nan
+sigma_written              0.2970       0.1933      nan         nan
+
+============================================================================================
+Reading
+============================================================================================
+  Non-causal texts rank HIGHER, which fits neither reading
+  and must be explained before anything is claimed.
+
+# wrote /workspace/delta1_send/runpod_delta1/logs/smoke_Qwen_Qwen3-4B-Base.json  (11s)

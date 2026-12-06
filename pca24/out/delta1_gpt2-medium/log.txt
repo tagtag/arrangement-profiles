@@ -1,0 +1,32 @@
+== delta1_gpt2-medium   (Delta_block, gpt2-medium, setting 1 (leading space), recomputed)
+   reader blkord_perms;  7 input files
+  pca24/delta1/results/blkord_gpt2-medium__Fable5__0-1.json  md5 147e75d63ed7d4ee81e667aca3bcc97a  records 200  prefix_space TRUE  rearrange text
+  pca24/delta1/results/blkord_gpt2-medium__Gemini31__0-1.json  md5 6cdf048a34cabad4cf17889c100af5c1  records 200  prefix_space TRUE  rearrange text
+  pca24/delta1/results/blkord_gpt2-medium__GPT54__0-1.json  md5 c3291be6baba6a785daa68ea02e02cea  records 200  prefix_space TRUE  rearrange text
+  pca24/delta1/results/blkord_gpt2-medium__GPT56__0-1.json  md5 1f5f2ca533e8297a0910ba9930093538  records 200  prefix_space TRUE  rearrange text
+  pca24/delta1/results/blkord_gpt2-medium__graphcorpus__0-1.json  md5 6f31c2a59ce1ed83c1721626a71919e2  records 688  prefix_space TRUE  rearrange text
+  pca24/delta1/results/blkord_gpt2-medium__graphcorpus_gpt__0-1.json  md5 6e080e8f22421963839c9301f8f0ca48  records 159  prefix_space TRUE  rearrange text
+  pca24/delta1/results/blkord_gpt2-medium__Opus46__0-1.json  md5 3832a7fd9ff83703f4961a3332534506  records 200  prefix_space TRUE  rearrange text
+  check: max |Delta(ABCD) - sigma_written| 0.00e+00;  max |midrank recomputed - percentile_written| 0.00e+00
+  check: max |Delta(pi) + Delta(pibar)| 0.00e+00 (antisymmetry)
+   texts used (corpus x category):
+              
+               causal noncausal
+       sagawa     500       500
+       ours       338       350
+       chatgpt     79        80
+   written arrangement ABCD, medians (compare with correction/logs 45, 52):
+      corpus_set  category midrank_ABCD value_ABCD
+         chatgpt    causal       0.8125   0.122500
+            ours    causal       0.6875   0.049549
+          sagawa    causal       0.7708   0.098596
+         chatgpt noncausal       0.5208   0.005981
+            ours noncausal       0.5625   0.015322
+          sagawa noncausal       0.5625   0.014627
+   causal vs non-causal: best pair PC1-PC4 of 12 components (D 0.740, AUC 0.702); next: PC4-PC9 0.603, PC4-PC6 0.602, PC3-PC4 0.589
+   the same plane within each corpus set (own pooled covariance):
+      corpus_set n_causal n_noncausal     D   AUC
+          sagawa      500         500 0.764 0.708
+            ours      338         350 0.616 0.668
+         chatgpt       79          80 1.260 0.812
+   rank 12;  % variance PC1..PC5: 30.29 28.47 25.34 4.02 3.30

@@ -1,0 +1,28 @@
+# model=gpt2-xl (causal)  corpus=fixed_text_graphcorpus.json  max_perms=24  shard=0/2  rearrange=text  prefix_space=True
+# done causal: 169 texts
+# done noncausal: 175 texts
+
+============================================================================================
+Written block order among all block orders: gpt2-xl (causal), fixed_text_graphcorpus.json
+  344/344 texts enumerated exactly
+  percentile: 0.50 = indistinguishable from an arbitrary order, 1.00 = the most forward-costly of them all
+============================================================================================
+group          n   med pct  mean pct    med z  strict max  med sigma   med max
+causal       169    0.7292    0.6626    0.601       14.8%    0.06487   0.20035
+noncausal    175    0.5625    0.5268    0.119        4.6%    0.00881   0.17081
+
+measure                med causal  med noncaus        r           p
+percentile_written         0.7292       0.5625   0.2664   1.887e-05
+z_written                  0.6013       0.1194   0.2550   4.322e-05
+sigma_written              0.0649       0.0088   0.2941   2.401e-06
+
+============================================================================================
+Reading
+============================================================================================
+  The authored order ranks HIGHER among arbitrary block
+  orders for causal texts than for non-causal ones.  Within
+  a text, with length and vocabulary held fixed, sigma
+  responds to causal order specifically.
+
+# wrote /workspace/delta1_send/runpod_delta1/results_delta1/blkord_gpt2-xl__graphcorpus__0-2.json.tmp.0  (237s)
+output check ok: 344 records with 24 values

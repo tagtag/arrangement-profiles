@@ -1,0 +1,43 @@
+# model=gpt2 (causal)  corpus=fixed_text_graphcorpus_gpt.json  max_perms=24  shard=0/1  rearrange=text  prefix_space=True
+#   causal 10/79  (3s)
+#   causal 20/79  (5s)
+#   causal 30/79  (6s)
+#   causal 40/79  (8s)
+#   causal 50/79  (10s)
+#   causal 60/79  (11s)
+#   causal 70/79  (13s)
+# done causal: 79 texts
+#   noncausal 10/80  (16s)
+#   noncausal 20/80  (18s)
+#   noncausal 30/80  (20s)
+#   noncausal 40/80  (21s)
+#   noncausal 50/80  (23s)
+#   noncausal 60/80  (25s)
+#   noncausal 70/80  (26s)
+#   noncausal 80/80  (28s)
+# done noncausal: 80 texts
+
+============================================================================================
+Written block order among all block orders: gpt2 (causal), fixed_text_graphcorpus_gpt.json
+  159/159 texts enumerated exactly
+  percentile: 0.50 = indistinguishable from an arbitrary order, 1.00 = the most forward-costly of them all
+============================================================================================
+group          n   med pct  mean pct    med z  strict max  med sigma   med max
+causal        79    0.7292    0.6332    0.731        8.9%    0.05850   0.20404
+noncausal     80    0.4375    0.4703   -0.113        3.8%   -0.01423   0.17062
+
+measure                med causal  med noncaus        r           p
+percentile_written         0.7292       0.4375   0.3263   3.790e-04
+z_written                  0.7310      -0.1129   0.3127   6.694e-04
+sigma_written              0.0585      -0.0142   0.3082   7.977e-04
+
+============================================================================================
+Reading
+============================================================================================
+  The authored order ranks HIGHER among arbitrary block
+  orders for causal texts than for non-causal ones.  Within
+  a text, with length and vocabulary held fixed, sigma
+  responds to causal order specifically.
+
+# wrote /workspace/delta1_send/runpod_delta1/results_delta1/blkord_gpt2__graphcorpus_gpt__0-1.json.tmp.2  (28s)
+output check ok: 159 records with 24 values
