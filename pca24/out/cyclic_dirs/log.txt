@@ -1,0 +1,135 @@
+pca24_cyclic_dirs.R   2026-12-07 08:43:10   B 2000 
+repository: /user1/scl9/tag/LLM/sigma-order-pca24 
+
+contrast_antisym     shared_found cancels_in_sigma      mean_better 
+            TRUE             TRUE             TRUE             TRUE 
+     ci_brackets 
+            TRUE 
+selftest OK
+
+== sigma_LLaDA 
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Fable5__0-4.json  md5 ba2ab01b987afb520cb039ab8db07c7a  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Fable5__1-4.json  md5 c52cef2bdf7b09e3b2d9b1b0f40d3006  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Fable5__2-4.json  md5 a0760d30e9f3078817f5b76f96877334  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Fable5__3-4.json  md5 9b36189daf0303b4642c1130b59af2a6  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Gemini31__0-4.json  md5 1558812448c38c8ddfc818c869df461a  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Gemini31__1-4.json  md5 4b7d03c94799313a2423c179e884cb95  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Gemini31__2-4.json  md5 748ff35e15be6a3901b6443e7e97a7a0  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Gemini31__3-4.json  md5 2cedc16c6b813a7240d26939b3ceae57  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT54__0-4.json  md5 9ea3da6ef6ee5d27c1dcb70fb5d23594  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT54__1-4.json  md5 95958fc70494fa50d06963d5655256ba  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT54__2-4.json  md5 b4b80a82171ed6d1028f0c05d4dc8b41  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT54__3-4.json  md5 8f2222a77f99e9d636b6318c2bd1a1bc  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT56__0-4.json  md5 7cffc810d4e6db7dd70e0eac935eb75d  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT56__1-4.json  md5 05b63ab806a57016784dad2f9048d75d  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT56__2-4.json  md5 9a2842f1c6c89afcd714574d034ed682  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__GPT56__3-4.json  md5 53aeff645e1a1d774135f97ea769b0b4  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus__0-4.json  md5 370d2d6fad0575c49a45210016a4c2ef  records 172  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus__1-4.json  md5 f22d40b1aaab07fb9309a92730a1b2f9  records 172  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus__2-4.json  md5 0e95654d78f106653a5b4aa2fe19f230  records 172  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus__3-4.json  md5 603772fa1bbd92fd6244c3c5d7f0ec05  records 172  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus_gpt__0-4.json  md5 0b388d09163f5f0b5b3d3674704ef3ef  records 40  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus_gpt__1-4.json  md5 ba6fa3aa2e70330bfa5c35cc6fe198da  records 40  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus_gpt__2-4.json  md5 8ae7afb6d9aceefffff44156148c7cbb  records 40  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus_gpt__3-4.json  md5 70ed2a91390281242fd961b0054b9bdb  records 39  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Opus46__0-4.json  md5 8a0421fe5c893419661b3c39e910a8d9  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Opus46__1-4.json  md5 daae4794b4ce0103e765eac1cbeb1355  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Opus46__2-4.json  md5 67e1704440aff1c51d01135e8235a6fc  records 50  prefix_space TRUE
+  correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__Opus46__3-4.json  md5 ef371bb6471d3a883c10cde7f511a10c  records 50  prefix_space TRUE
+  check: max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00;  text of 1847 records identical to the corpus files
+
+== sigma_iLLaDA 
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Fable5__0-2.json  md5 05e3d5362f4e17dceda54e95d767ea3c  records 100  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Fable5__1-2.json  md5 ddddc8744c064af37b24538fa61e65aa  records 100  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Gemini31__0-2.json  md5 6831ac1ebad55fc11413124881d62d61  records 100  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Gemini31__1-2.json  md5 b0fdb8829af191a123fe614888024831  records 100  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__GPT54__0-2.json  md5 0f76a305d7c882055550e94caf78630b  records 100  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__GPT54__1-2.json  md5 c8948f4e2ed7a9ab34ec329e8e96e808  records 100  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__GPT56__0-2.json  md5 c0081cfbdf73541ad43bb6c8ba63b4be  records 100  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__GPT56__1-2.json  md5 f64e2d051993db1792431c0314351828  records 100  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__graphcorpus__0-2.json  md5 e27e8e17083c0e5ca74acac693c6431c  records 344  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__graphcorpus__1-2.json  md5 12308fd9a5ffa5a6ab9079425a49e88a  records 344  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__graphcorpus_gpt__0-2.json  md5 c2ecedc7bd2f885fcb520f080a30064d  records 80  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__graphcorpus_gpt__1-2.json  md5 aa168645219f620ffce46f7d5e8a5e0f  records 79  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Opus46__0-2.json  md5 f3a5e00fd10eaabb7ab4f8e0b111b133  records 100  prefix_space TRUE
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Opus46__1-2.json  md5 b2a1f70793af7e63f316433b17a6a683  records 100  prefix_space TRUE
+  check: max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00;  text of 1847 records identical to the corpus files
+
+== sigma_bert-base 
+  correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__graphcorpus_gpt__0-4.json  md5 b35f87bd5070b32f8132bcfc1be69b80  records 40  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__graphcorpus_gpt__1-4.json  md5 e79d71cf803ab8bafd66a53b7b029077  records 40  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__graphcorpus_gpt__2-4.json  md5 410ebe0392dc1a1c6be37be052eee1ce  records 40  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__graphcorpus_gpt__3-4.json  md5 12444a99d007a5413e49b226367b8500  records 39  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__0-12.json  md5 3e07cef375f92ba9b5a5d69997759ae9  records 58  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__1-12.json  md5 8529d976c1dfd97791cabaa4feeb278f  records 58  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__10-12.json  md5 a0ab6e72757e11ac98106f1fb4588681  records 57  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__11-12.json  md5 23ecb3491e098c4d541a8b2db3242e4a  records 57  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__2-12.json  md5 54fbdaee4193b4c3605d8364110ba1cb  records 58  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__3-12.json  md5 5fd9769cba4a952e15e3dd1757ff6990  records 58  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__4-12.json  md5 42c1e1c6a24eb840ea566738db0f67c5  records 57  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__5-12.json  md5 8ed7c6ee86d4f71988c3ab2c210f7f38  records 57  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__6-12.json  md5 4a2564f210003344e27289e2432794a1  records 57  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__7-12.json  md5 dff60f48f318f1fc21401d00458ad636  records 57  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__8-12.json  md5 f0eeec7a8f269d90a412264b977e808f  records 57  prefix_space NA
+  correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__9-12.json  md5 c832d01334d2e4d2a692f3ff16c62ddc  records 57  prefix_space NA
+  order-intervention/results_sigfb/sigfb_bert-base-uncased__Fable5__0-1.json  md5 21f7741c529f05dcb076ebb57e49c382  records 200  prefix_space NA
+  order-intervention/results_sigfb/sigfb_bert-base-uncased__Gemini31__0-1.json  md5 9a23a56062a260902e7d1d2cade657d0  records 200  prefix_space NA
+  order-intervention/results_sigfb/sigfb_bert-base-uncased__GPT54__0-1.json  md5 ed0ef9c21f8f5aa7b70b1d4b695eb912  records 200  prefix_space NA
+  order-intervention/results_sigfb/sigfb_bert-base-uncased__GPT56__0-1.json  md5 b6a43f4f09648d9ecf338d3b0027d725  records 200  prefix_space NA
+  order-intervention/results_sigfb/sigfb_bert-base-uncased__Opus46__0-1.json  md5 e3adfeb20b9fe87790d5dddee72241c2  records 200  prefix_space NA
+  check: max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00;  text of 1847 records identical to the corpus files
+
+== cyclic contrast, causal vs non-causal: AUC [95% CI]
+
+ sigma_LLaDA 
+      all                  sagawa               ours                 chatgpt             
+l2r   0.734 [0.710, 0.757] 0.723 [0.691, 0.753] 0.728 [0.690, 0.764] 0.840 [0.779, 0.900]
+r2l   0.697 [0.672, 0.721] 0.697 [0.665, 0.729] 0.672 [0.633, 0.714] 0.823 [0.751, 0.885]
+sigma 0.519 [0.493, 0.547] 0.510 [0.475, 0.545] 0.537 [0.496, 0.580] 0.507 [0.415, 0.600]
+mean  0.774 [0.752, 0.794] 0.766 [0.736, 0.793] 0.760 [0.725, 0.797] 0.916 [0.868, 0.956]
+
+ sigma_iLLaDA 
+      all                  sagawa               ours                 chatgpt             
+l2r   0.736 [0.712, 0.759] 0.727 [0.697, 0.757] 0.738 [0.699, 0.774] 0.826 [0.757, 0.887]
+r2l   0.724 [0.702, 0.747] 0.705 [0.675, 0.737] 0.737 [0.702, 0.775] 0.819 [0.752, 0.877]
+sigma 0.501 [0.476, 0.527] 0.510 [0.473, 0.544] 0.486 [0.442, 0.528] 0.493 [0.404, 0.587]
+mean  0.798 [0.778, 0.817] 0.776 [0.747, 0.804] 0.816 [0.785, 0.848] 0.912 [0.862, 0.951]
+
+ sigma_bert-base 
+      all                  sagawa               ours                 chatgpt             
+l2r   0.535 [0.510, 0.561] 0.541 [0.504, 0.577] 0.521 [0.478, 0.564] 0.546 [0.462, 0.635]
+r2l   0.500 [0.473, 0.526] 0.472 [0.437, 0.509] 0.520 [0.477, 0.562] 0.587 [0.497, 0.672]
+sigma 0.527 [0.501, 0.554] 0.547 [0.511, 0.582] 0.512 [0.468, 0.556] 0.476 [0.387, 0.570]
+mean  0.520 [0.494, 0.546] 0.503 [0.468, 0.538] 0.522 [0.478, 0.565] 0.600 [0.512, 0.687]
+
+== mean of the cyclic contrast (per token), causal / non-causal, all corpora
+          source quantity   mean_causal mean_noncausal             p
+     sigma_LLaDA      l2r  0.1808929739   -0.006695231  3.827047e-68
+     sigma_LLaDA      r2l  0.1823768255    0.009188231  1.659034e-48
+     sigma_LLaDA    sigma -0.0014838516   -0.015883462  1.474378e-01
+     sigma_LLaDA     mean  0.1816348997    0.001246500  1.778353e-92
+    sigma_iLLaDA      l2r  0.1596999626   -0.005292694  2.937740e-69
+    sigma_iLLaDA      r2l  0.1813325973    0.013843446  2.713787e-62
+    sigma_iLLaDA    sigma -0.0216326346   -0.019136140  9.183013e-01
+    sigma_iLLaDA     mean  0.1705162799    0.004275376 4.340156e-109
+ sigma_bert-base      l2r  0.0147268660   -0.008855210  1.001675e-02
+ sigma_bert-base      r2l  0.0149197279    0.015344868  9.849971e-01
+ sigma_bert-base    sigma -0.0001928618   -0.024200078  4.332730e-02
+ sigma_bert-base     mean  0.0148232970    0.003244829  1.431704e-01
+
+== AUC(mean of the two directions) - AUC(l2r), paired bootstrap 95% CI
+          source   group  AUC_mean   AUC_l2r         diff        ci_lo        ci_hi
+     sigma_LLaDA     all 0.7740951 0.7344121  0.039682931  0.020900992  0.059058905
+     sigma_LLaDA  sagawa 0.7656080 0.7225680  0.043040000  0.017223300  0.068435300
+     sigma_LLaDA    ours 0.7600338 0.7279966  0.032037194  0.001972316  0.063467244
+     sigma_LLaDA chatgpt 0.9162975 0.8403481  0.075949367  0.026107595  0.128326741
+    sigma_iLLaDA     all 0.7981825 0.7363750  0.061807437  0.043257906  0.079835866
+    sigma_iLLaDA  sagawa 0.7760320 0.7271640  0.048868000  0.024063900  0.074742200
+    sigma_iLLaDA    ours 0.8164497 0.7375740  0.078875740  0.047920752  0.109714074
+    sigma_iLLaDA chatgpt 0.9118671 0.8261076  0.085759494  0.033694620  0.141621835
+ sigma_bert-base     all 0.5196750 0.5346068 -0.014931814 -0.038517900  0.008015619
+ sigma_bert-base  sagawa 0.5029200 0.5405800 -0.037660000 -0.069449600 -0.005634900
+ sigma_bert-base    ours 0.5221555 0.5210989  0.001056636 -0.037008242  0.035717033
+ sigma_bert-base chatgpt 0.5998418 0.5458861  0.053955696 -0.032448576  0.131819620
+
+written: cyclic_by_direction.tsv, mean_vs_l2r.tsv, log.txt
