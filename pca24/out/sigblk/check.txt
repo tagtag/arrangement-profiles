@@ -1,0 +1,151 @@
+pca24_sigblk_check.R   2026-12-06 20:59:57   host fe1 
+repository: /user1/scl9/tag/LLM/sigma-order-pca24 
+results: /user1/scl9/tag/LLM/sigma-order-pca24/pca24/sigblk_run 
+
+parts_add_up     parts_n5     parts_n4     parts_n2    read_sums   seam_found 
+        TRUE         TRUE         TRUE         TRUE         TRUE         TRUE 
+        ntok          pos      parts_C     sum_rows    per_token 
+        TRUE         TRUE         TRUE         TRUE         TRUE 
+selftest OK
+
+MD5SUMS_results.txt: 37 files, 37 match
+
+== LLaDA-8B-Base: 15 files
+  sigfb_LLaDA-8B-Base__Fable5__0-2.json  md5 3805a7971de99fbf265680bed2cbe05b  records 100
+  sigfb_LLaDA-8B-Base__Fable5__1-2.json  md5 9d75c241f100fbe5b5533516337a59cd  records 100
+  sigfb_LLaDA-8B-Base__GPT54__0-2.json  md5 8a91d8cb9c6ad38f0194be7e1b419213  records 100
+  sigfb_LLaDA-8B-Base__GPT54__1-2.json  md5 d1d800db74b65be4fbe1a3493632ce37  records 100
+  sigfb_LLaDA-8B-Base__GPT56__0-2.json  md5 dd43a24bd2c9cb33e7d188d0f7b4672c  records 100
+  sigfb_LLaDA-8B-Base__GPT56__1-2.json  md5 ba2e319be018aab603904739c5d66a36  records 100
+  sigfb_LLaDA-8B-Base__Gemini31__0-2.json  md5 9c30e58e12f5967e6312ff47be37612a  records 100
+  sigfb_LLaDA-8B-Base__Gemini31__1-2.json  md5 f1fa4d8f7dbb46df2fe1510a4809a119  records 100
+  sigfb_LLaDA-8B-Base__Opus46__0-2.json  md5 d68a4919c11a972ae00bbbb3cef02ff9  records 100
+  sigfb_LLaDA-8B-Base__Opus46__1-2.json  md5 90d52e5379f05cc1a39dce54a3169103  records 100
+  sigfb_LLaDA-8B-Base__graphcorpus__0-4.json  md5 5d1be5b1958076401d80a583e1b0a85a  records 172
+  sigfb_LLaDA-8B-Base__graphcorpus__1-4.json  md5 b4154c0360435e2b848d24f64ded0fb2  records 172
+  sigfb_LLaDA-8B-Base__graphcorpus__2-4.json  md5 a0e31cd1ac3429ff2d87a050b1d99bb2  records 172
+  sigfb_LLaDA-8B-Base__graphcorpus__3-4.json  md5 b057d655b88d03ea9df97937ac158637  records 172
+  sigfb_LLaDA-8B-Base__graphcorpus_gpt__0-1.json  md5 e1482e08832ed9502b021632b8a6ca2c  records 159
+  1. texts 1847 (expected 1847), twice 0, text differs from the corpus file 0, wrong setting 0
+                 category
+corpus            causal noncausal
+  graphcorpus        338       350
+  graphcorpus_gpt     79        80
+  Opus46             100       100
+  Fable5             100       100
+  GPT54              100       100
+  GPT56              100       100
+  Gemini31           100       100
+  2. max |sum of token values - ll| 9.31e-06;  max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00
+  3. arrangements not split into 4 blocks: 0 texts;  4 blocks but a sentence's token count depends on the order: 0 texts;
+     in blocks.tsv.gz: 1847 texts.  Left out of the A-at-ends comparison as in the stored run (n_blocks != 4 or degenerate): 0
+  4. stored run (sigma_LLaDA): 28 files
+  check: max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00;  text of 1847 records identical to the corpus files
+     matched 1847 of 1847 / 1847;  T differs 0
+     per token: |l2r new - stored| max 1.02e-01 median 5.82e-03 q99 2.80e-02
+                |r2l new - stored| max 7.27e-02 median 5.39e-03 q99 2.68e-02
+                |sigma new - stored| max 1.11e-01 median 8.10e-03 q99 3.84e-02
+     verdict ok
+  5. sentence A at either end rather than in the middle, causal - non-causal, all corpora:
+ quantity  new_diff new_t stored_diff stored_t
+      l2r  0.000707  0.38      0.0011    0.588
+      r2l  0.011954  5.28      0.0121    5.352
+    sigma -0.011247 -4.06     -0.0110   -3.963
+     correlation of the per-text r2l effect, new vs stored: 0.9963
+     by corpus set (r2l):
+   group diff_new t_new diff_stored t_stored
+ chatgpt   0.0221  4.15     0.02241     4.22
+    ours   0.0103  3.68     0.00985     3.54
+  sagawa   0.0116  3.21     0.01202     3.34
+
+== iLLaDA-8B-Base: 15 files
+  sigfb_iLLaDA-8B-Base__Fable5__0-2.json  md5 dab1661ae7444302e57ebb084078712a  records 100
+  sigfb_iLLaDA-8B-Base__Fable5__1-2.json  md5 c4545a2c01161c5123194ae84e6779fb  records 100
+  sigfb_iLLaDA-8B-Base__GPT54__0-2.json  md5 2a2906905515ed7987c1c9fa7561ca85  records 100
+  sigfb_iLLaDA-8B-Base__GPT54__1-2.json  md5 1991e848b10458af8b199a41e4664edc  records 100
+  sigfb_iLLaDA-8B-Base__GPT56__0-2.json  md5 3643224c4f404dc4125d3a3f70b42f54  records 100
+  sigfb_iLLaDA-8B-Base__GPT56__1-2.json  md5 902776bfab0e20c67ada768b61c3e4f4  records 100
+  sigfb_iLLaDA-8B-Base__Gemini31__0-2.json  md5 030a93ae2df0a8fb2ecb54fddbc11374  records 100
+  sigfb_iLLaDA-8B-Base__Gemini31__1-2.json  md5 e221f8064e23d01c6372f352ce7b4bd6  records 100
+  sigfb_iLLaDA-8B-Base__Opus46__0-2.json  md5 ea31a3ea8fa079ed551c55f36bfb460e  records 100
+  sigfb_iLLaDA-8B-Base__Opus46__1-2.json  md5 f4fe6668c0c9d2db5b410beffedc2ab9  records 100
+  sigfb_iLLaDA-8B-Base__graphcorpus__0-4.json  md5 3dedf390a28efb9ffa978c5f247a125b  records 172
+  sigfb_iLLaDA-8B-Base__graphcorpus__1-4.json  md5 0c4601ec0dd613ce6aa56acd3c5ac410  records 172
+  sigfb_iLLaDA-8B-Base__graphcorpus__2-4.json  md5 c75c05e66489c646e8d6cb772299655b  records 172
+  sigfb_iLLaDA-8B-Base__graphcorpus__3-4.json  md5 c8b6f43b6dd88f42a3f47a716df79bb4  records 172
+  sigfb_iLLaDA-8B-Base__graphcorpus_gpt__0-1.json  md5 84afde81fae7d0ef77a9632409b16f93  records 159
+  1. texts 1847 (expected 1847), twice 0, text differs from the corpus file 0, wrong setting 0
+                 category
+corpus            causal noncausal
+  graphcorpus        338       350
+  graphcorpus_gpt     79        80
+  Opus46             100       100
+  Fable5             100       100
+  GPT54              100       100
+  GPT56              100       100
+  Gemini31           100       100
+  2. max |sum of token values - ll| 9.45e-06;  max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00
+  3. arrangements not split into 4 blocks: 0 texts;  4 blocks but a sentence's token count depends on the order: 0 texts;
+     in blocks.tsv.gz: 1847 texts.  Left out of the A-at-ends comparison as in the stored run (n_blocks != 4 or degenerate): 0
+  4. stored run (sigma_iLLaDA): 14 files
+  check: max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00;  text of 1847 records identical to the corpus files
+     matched 1847 of 1847 / 1847;  T differs 0
+     per token: |l2r new - stored| max 4.71e-02 median 5.13e-04 q99 1.16e-02
+                |r2l new - stored| max 3.75e-02 median 6.37e-04 q99 1.27e-02
+                |sigma new - stored| max 4.64e-02 median 1.02e-03 q99 1.69e-02
+     verdict ok
+  5. sentence A at either end rather than in the middle, causal - non-causal, all corpora:
+ quantity new_diff new_t stored_diff stored_t
+      l2r  0.00266  1.47     0.00268     1.49
+      r2l  0.01732  8.69     0.01721     8.62
+    sigma -0.01466 -5.81    -0.01453    -5.75
+     correlation of the per-text r2l effect, new vs stored: 0.9993
+     by corpus set (r2l):
+   group diff_new t_new diff_stored t_stored
+ chatgpt   0.0147  3.02      0.0141     2.90
+    ours   0.0135  5.48      0.0135     5.45
+  sagawa   0.0204  6.43      0.0203     6.40
+
+== bert-base-uncased: 7 files
+  sigfb_bert-base-uncased__Fable5__0-1.json  md5 59f17c87da625c26898cd337f77994f9  records 200
+  sigfb_bert-base-uncased__GPT54__0-1.json  md5 b60eb06b2b9ae627cadcf6715356c2af  records 200
+  sigfb_bert-base-uncased__GPT56__0-1.json  md5 14570869fec990eba4e6e843f42c0269  records 200
+  sigfb_bert-base-uncased__Gemini31__0-1.json  md5 52bea619a1a87ac7b71ec419c100ff10  records 200
+  sigfb_bert-base-uncased__Opus46__0-1.json  md5 324c7b3abda983c3661c626157769a3d  records 200
+  sigfb_bert-base-uncased__graphcorpus__0-1.json  md5 2d45388d61a7d8f4cb89519c22055d14  records 688
+  sigfb_bert-base-uncased__graphcorpus_gpt__0-1.json  md5 f898372ed84138c497abd01091afd903  records 159
+  1. texts 1847 (expected 1847), twice 0, text differs from the corpus file 0, wrong setting 0
+                 category
+corpus            causal noncausal
+  graphcorpus        338       350
+  graphcorpus_gpt     79        80
+  Opus46             100       100
+  Fable5             100       100
+  GPT54              100       100
+  GPT56              100       100
+  Gemini31           100       100
+  2. max |sum of token values - ll| 9.81e-06;  max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00
+  3. arrangements not split into 4 blocks: 0 texts;  4 blocks but a sentence's token count depends on the order: 0 texts;
+     in blocks.tsv.gz: 1847 texts.  Left out of the A-at-ends comparison as in the stored run (n_blocks != 4 or degenerate): 0
+  4. stored run (sigma_bert-base): 21 files
+  check: max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00;  text of 1847 records identical to the corpus files
+     matched 1847 of 1847 / 1847;  T differs 0
+     per token: |l2r new - stored| max 1.88e-05 median 1.70e-06 q99 4.62e-06
+                |r2l new - stored| max 1.71e-05 median 8.75e-07 q99 3.38e-06
+                |sigma new - stored| max 1.70e-05 median 1.09e-06 q99 4.64e-06
+     verdict ok
+  5. sentence A at either end rather than in the middle, causal - non-causal, all corpora:
+ quantity new_diff new_t stored_diff stored_t
+      l2r -0.00929 -2.59    -0.00929    -2.59
+      r2l  0.01809  4.77     0.01809     4.77
+    sigma -0.02739 -5.64    -0.02739    -5.64
+     correlation of the per-text r2l effect, new vs stored: 1.0000
+     by corpus set (r2l):
+   group diff_new t_new diff_stored t_stored
+ chatgpt   0.0366  3.10      0.0366     3.10
+    ours   0.0179  3.04      0.0179     3.04
+  sagawa   0.0154  2.86      0.0154     2.86
+
+ ALL MODELS COMPLETE 
+ALL ROWS ok 
+written: blocks.tsv.gz, check.txt, compare.tsv 

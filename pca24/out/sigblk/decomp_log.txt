@@ -1,0 +1,313 @@
+pca24_sigblk_decomp.R   2026-12-06 21:00:47 
+blocks: /user1/scl9/tag/LLM/sigma-order-pca24/pca24/out/sigblk/blocks.tsv.gz  md5 778205c11223bd3295eef9975511f795 
+
+      add_up  planted_own planted_part  others_zero   sigma_sign   first_last 
+        TRUE         TRUE         TRUE         TRUE         TRUE         TRUE 
+        ntok 
+        TRUE 
+selftest OK
+
+== LLaDA-8B-Base: 1847 texts (causal 917, non-causal 930); components add up to the total within 1.2e-15
+  r2l total from the token values +0.01195 (t +5.28); in check.txt +0.01195 (t +5.28)
+
+== iLLaDA-8B-Base: 1847 texts (causal 917, non-causal 930); components add up to the total within 1.1e-15
+  r2l total from the token values +0.01732 (t +8.69); in check.txt +0.01732 (t +8.69)
+
+== bert-base-uncased: 1847 texts (causal 917, non-causal 930); components add up to the total within 1.8e-15
+  r2l total from the token values +0.01809 (t +4.77); in check.txt +0.01809 (t +4.77)
+
+== 1. ends of A, causal - non-causal, all corpora: direction x component ==
+
+ LLaDA-8B-Base 
+      A                 B                 C                 D                 others            total            
+l2r   +0.0024 (t  +0.9) -0.0060 (t  -6.2) +0.0015 (t  +1.5) +0.0028 (t  +2.7) -0.0017 (t  -0.7) +0.0007 (t  +0.4)
+r2l   -0.0083 (t  -2.9) +0.0060 (t  +5.6) +0.0101 (t  +9.8) +0.0041 (t  +4.0) +0.0202 (t  +7.9) +0.0120 (t  +5.3)
+sigma +0.0107 (t  +4.4) -0.0121 (t -11.3) -0.0086 (t  -8.3) -0.0013 (t  -1.2) -0.0219 (t -10.0) -0.0112 (t  -4.1)
+
+ iLLaDA-8B-Base 
+      A                 B                 C                 D                 others            total            
+l2r   +0.0084 (t  +3.0) -0.0076 (t  -7.2) -0.0003 (t  -0.3) +0.0022 (t  +2.0) -0.0057 (t  -2.1) +0.0027 (t  +1.5)
+r2l   -0.0016 (t  -0.5) +0.0077 (t  +6.9) +0.0085 (t  +8.0) +0.0027 (t  +2.5) +0.0189 (t  +6.8) +0.0173 (t  +8.7)
+sigma +0.0100 (t  +4.6) -0.0153 (t -15.0) -0.0088 (t  -9.4) -0.0005 (t  -0.6) -0.0246 (t -13.2) -0.0147 (t  -5.8)
+
+ bert-base-uncased 
+      A                 B                 C                 D                 others            total            
+l2r   +0.0209 (t  +6.3) -0.0105 (t  -7.6) -0.0099 (t  -7.1) -0.0098 (t  -7.2) -0.0302 (t  -9.1) -0.0093 (t  -2.6)
+r2l   -0.0267 (t  -7.0) +0.0158 (t +11.0) +0.0152 (t +10.7) +0.0138 (t  +9.9) +0.0448 (t +14.3) +0.0181 (t  +4.8)
+sigma +0.0476 (t +10.7) -0.0262 (t -14.4) -0.0251 (t -13.5) -0.0236 (t -13.1) -0.0750 (t -17.9) -0.0274 (t  -5.6)
+
+== 1b. the same by corpus set (r2l and l2r; components A, others, total) ==
+             model direction component   group mean_causal mean_noncausal      diff       t        p
+     LLaDA-8B-Base       l2r         A  sagawa   -0.231574      -0.219090 -0.012484 -3.4086 6.79e-04
+     LLaDA-8B-Base       l2r         A    ours   -0.192575      -0.216710  0.024135  6.4744 1.81e-10
+     LLaDA-8B-Base       l2r         A chatgpt   -0.198044      -0.201970  0.003925  0.5303 5.97e-01
+     LLaDA-8B-Base       l2r    others  sagawa    0.237813       0.225131  0.012682  3.5670 3.78e-04
+     LLaDA-8B-Base       l2r    others    ours    0.191623       0.216398 -0.024776 -6.8677 1.47e-11
+     LLaDA-8B-Base       l2r    others chatgpt    0.207364       0.202162  0.005202  0.8269 4.10e-01
+     LLaDA-8B-Base       l2r     total  sagawa    0.006239       0.006041  0.000198  0.0723 9.42e-01
+     LLaDA-8B-Base       l2r     total    ours   -0.000952      -0.000311 -0.000641 -0.2405 8.10e-01
+     LLaDA-8B-Base       l2r     total chatgpt    0.009320       0.000192  0.009127  1.5297 1.28e-01
+     LLaDA-8B-Base       r2l         A  sagawa   -0.238533      -0.206969 -0.031564 -7.6366 5.21e-14
+     LLaDA-8B-Base       r2l         A    ours   -0.190167      -0.214171  0.024003  6.5258 1.32e-10
+     LLaDA-8B-Base       r2l         A chatgpt   -0.208447      -0.209100  0.000653  0.0916 9.27e-01
+     LLaDA-8B-Base       r2l    others  sagawa    0.244455       0.201321  0.043135 11.5316 5.96e-29
+     LLaDA-8B-Base       r2l    others    ours    0.200815       0.214540 -0.013725 -3.9848 7.48e-05
+     LLaDA-8B-Base       r2l    others chatgpt    0.224464       0.203028  0.021436  3.4795 6.52e-04
+     LLaDA-8B-Base       r2l     total  sagawa    0.005923      -0.005648  0.011571  3.2075 1.38e-03
+     LLaDA-8B-Base       r2l     total    ours    0.010648       0.000370  0.010278  3.6822 2.50e-04
+     LLaDA-8B-Base       r2l     total chatgpt    0.016017      -0.006072  0.022089  4.1508 5.44e-05
+    iLLaDA-8B-Base       l2r         A  sagawa   -0.254418      -0.257095  0.002677  0.7057 4.81e-01
+    iLLaDA-8B-Base       l2r         A    ours   -0.191479      -0.212119  0.020640  6.1241 1.54e-09
+    iLLaDA-8B-Base       l2r         A chatgpt   -0.203428      -0.199367 -0.004061 -0.5805 5.62e-01
+    iLLaDA-8B-Base       l2r    others  sagawa    0.261004       0.258448  0.002556  0.7021 4.83e-01
+    iLLaDA-8B-Base       l2r    others    ours    0.191176       0.212451 -0.021275 -6.3030 5.25e-10
+    iLLaDA-8B-Base       l2r    others chatgpt    0.204637       0.200220  0.004417  0.6790 4.98e-01
+    iLLaDA-8B-Base       l2r     total  sagawa    0.006586       0.001353  0.005233  1.9567 5.07e-02
+    iLLaDA-8B-Base       l2r     total    ours   -0.000303       0.000331 -0.000635 -0.2524 8.01e-01
+    iLLaDA-8B-Base       l2r     total chatgpt    0.001209       0.000853  0.000356  0.0584 9.54e-01
+    iLLaDA-8B-Base       r2l         A  sagawa   -0.282512      -0.266441 -0.016071 -3.8842 1.09e-04
+    iLLaDA-8B-Base       r2l         A    ours   -0.205907      -0.227478  0.021571  5.9710 3.80e-09
+    iLLaDA-8B-Base       r2l         A chatgpt   -0.219426      -0.213775 -0.005651 -0.9634 3.37e-01
+    iLLaDA-8B-Base       r2l    others  sagawa    0.296505       0.260022  0.036483  9.9076 3.99e-22
+    iLLaDA-8B-Base       r2l    others    ours    0.218189       0.226298 -0.008109 -2.3712 1.80e-02
+    iLLaDA-8B-Base       r2l    others chatgpt    0.234890       0.214521  0.020369  3.4036 8.45e-04
+    iLLaDA-8B-Base       r2l     total  sagawa    0.013993      -0.006419  0.020413  6.4294 2.00e-10
+    iLLaDA-8B-Base       r2l     total    ours    0.012281      -0.001181  0.013462  5.4783 6.12e-08
+    iLLaDA-8B-Base       r2l     total chatgpt    0.015464       0.000745  0.014718  3.0233 2.93e-03
+ bert-base-uncased       l2r         A  sagawa   -0.118816      -0.144214  0.025398  5.2941 1.48e-07
+ bert-base-uncased       l2r         A    ours   -0.137339      -0.149800  0.012461  2.4931 1.29e-02
+ bert-base-uncased       l2r         A chatgpt   -0.096369      -0.124725  0.028356  3.0601 2.60e-03
+ bert-base-uncased       l2r    others  sagawa    0.100924       0.137452 -0.036528 -7.3968 2.96e-13
+ bert-base-uncased       l2r    others    ours    0.126068       0.147740 -0.021672 -4.6305 4.42e-06
+ bert-base-uncased       l2r    others chatgpt    0.093340       0.119281 -0.025941 -2.7061 7.56e-03
+ bert-base-uncased       l2r     total  sagawa   -0.017892      -0.006762 -0.011130 -2.1694 3.03e-02
+ bert-base-uncased       l2r     total    ours   -0.011272      -0.002060 -0.009211 -1.6900 9.15e-02
+ bert-base-uncased       l2r     total chatgpt   -0.003029      -0.005444  0.002415  0.2009 8.41e-01
+ bert-base-uncased       r2l         A  sagawa   -0.206647      -0.167525 -0.039122 -7.1332 1.90e-12
+ bert-base-uncased       r2l         A    ours   -0.177054      -0.157413 -0.019641 -3.4200 6.63e-04
+ bert-base-uncased       r2l         A chatgpt   -0.138782      -0.161204  0.022422  2.1533 3.28e-02
+ bert-base-uncased       r2l    others  sagawa    0.208693       0.154209  0.054483 12.5673 9.94e-34
+ bert-base-uncased       r2l    others    ours    0.187933       0.150361  0.037572  7.5579 1.34e-13
+ bert-base-uncased       r2l    others chatgpt    0.167903       0.153685  0.014217  1.5325 1.27e-01
+ bert-base-uncased       r2l     total  sagawa    0.002045      -0.013316  0.015361  2.8563 4.38e-03
+ bert-base-uncased       r2l     total    ours    0.010879      -0.007051  0.017931  3.0418 2.44e-03
+ bert-base-uncased       r2l     total chatgpt    0.029120      -0.007519  0.036639  3.0969 2.33e-03
+
+== 2. first, last, first_minus_last of A, all corpora: component (rows) for l2r and r2l ==
+
+ LLaDA-8B-Base l2r 
+       ends              first             last              first_minus_last 
+A      +0.0024 (t  +0.9) +0.0284 (t  +5.1) -0.0236 (t -11.1) +0.0519 (t  +7.9)
+B      -0.0060 (t  -6.2) +0.0036 (t  +1.6) -0.0157 (t -12.0) +0.0193 (t  +6.3)
+C      +0.0015 (t  +1.5) -0.0050 (t  -2.3) +0.0081 (t  +7.0) -0.0131 (t  -4.6)
+D      +0.0028 (t  +2.7) -0.0076 (t  -3.3) +0.0132 (t +10.5) -0.0208 (t  -6.8)
+others -0.0017 (t  -0.7) -0.0090 (t  -1.6) +0.0056 (t  +2.4) -0.0146 (t  -2.1)
+total  +0.0007 (t  +0.4) +0.0194 (t  +5.4) -0.0180 (t  -9.0) +0.0373 (t  +8.4)
+
+ LLaDA-8B-Base r2l 
+       ends              first             last              first_minus_last 
+A      -0.0083 (t  -2.9) -0.0181 (t  -7.1) +0.0016 (t  +0.3) -0.0196 (t  -2.7)
+B      +0.0060 (t  +5.6) +0.0070 (t  +4.9) +0.0051 (t  +2.2) +0.0019 (t  +0.6)
+C      +0.0101 (t  +9.8) +0.0230 (t +17.9) -0.0028 (t  -1.3) +0.0259 (t  +9.0)
+D      +0.0041 (t  +4.0) +0.0191 (t +13.9) -0.0109 (t  -4.9) +0.0301 (t  +9.6)
+others +0.0202 (t  +7.9) +0.0491 (t +17.3) -0.0087 (t  -1.6) +0.0578 (t  +8.4)
+total  +0.0120 (t  +5.3) +0.0310 (t +12.9) -0.0071 (t  -1.7) +0.0382 (t  +7.4)
+
+ iLLaDA-8B-Base l2r 
+       ends              first             last              first_minus_last 
+A      +0.0084 (t  +3.0) +0.0305 (t  +5.1) -0.0138 (t  -6.9) +0.0443 (t  +6.4)
+B      -0.0076 (t  -7.2) +0.0011 (t  +0.5) -0.0163 (t -13.3) +0.0175 (t  +5.6)
+C      -0.0003 (t  -0.3) -0.0082 (t  -3.5) +0.0077 (t  +6.7) -0.0159 (t  -5.2)
+D      +0.0022 (t  +2.0) -0.0087 (t  -3.6) +0.0131 (t +11.0) -0.0218 (t  -6.9)
+others -0.0057 (t  -2.1) -0.0158 (t  -2.6) +0.0044 (t  +2.1) -0.0202 (t  -2.7)
+total  +0.0027 (t  +1.5) +0.0147 (t  +4.3) -0.0094 (t  -5.2) +0.0240 (t  +5.8)
+
+ iLLaDA-8B-Base r2l 
+       ends              first             last              first_minus_last 
+A      -0.0016 (t  -0.5) -0.0118 (t  -5.4) +0.0086 (t  +1.3) -0.0203 (t  -2.8)
+B      +0.0077 (t  +6.9) +0.0076 (t  +6.0) +0.0079 (t  +3.4) -0.0003 (t  -0.1)
+C      +0.0085 (t  +8.0) +0.0224 (t +20.1) -0.0054 (t  -2.4) +0.0278 (t  +9.8)
+D      +0.0027 (t  +2.5) +0.0161 (t +13.0) -0.0108 (t  -4.6) +0.0269 (t  +8.8)
+others +0.0189 (t  +6.8) +0.0461 (t +20.3) -0.0083 (t  -1.4) +0.0544 (t  +7.9)
+total  +0.0173 (t  +8.7) +0.0344 (t +16.2) +0.0003 (t  +0.1) +0.0341 (t  +7.9)
+
+ bert-base-uncased l2r 
+       ends              first             last              first_minus_last 
+A      +0.0209 (t  +6.3) +0.0191 (t  +3.4) +0.0228 (t  +5.7) -0.0037 (t  -0.5)
+B      -0.0105 (t  -7.6) -0.0018 (t  -0.8) -0.0192 (t -11.2) +0.0174 (t  +5.7)
+C      -0.0099 (t  -7.1) -0.0084 (t  -3.6) -0.0114 (t  -6.5) +0.0029 (t  +1.0)
+D      -0.0098 (t  -7.2) -0.0092 (t  -4.1) -0.0104 (t  -5.7) +0.0012 (t  +0.4)
+others -0.0302 (t  -9.1) -0.0195 (t  -3.5) -0.0410 (t  -9.8) +0.0215 (t  +2.9)
+total  -0.0093 (t  -2.6) -0.0004 (t  -0.1) -0.0182 (t  -4.2) +0.0179 (t  +2.5)
+
+ bert-base-uncased r2l 
+       ends              first             last              first_minus_last 
+A      -0.0267 (t  -7.0) -0.0145 (t  -3.2) -0.0390 (t  -7.4) +0.0245 (t  +3.9)
+B      +0.0158 (t +11.0) +0.0042 (t  +2.2) +0.0273 (t +12.5) -0.0230 (t  -7.8)
+C      +0.0152 (t +10.7) +0.0106 (t  +5.7) +0.0199 (t  +9.3) -0.0093 (t  -3.3)
+D      +0.0138 (t  +9.9) +0.0115 (t  +6.2) +0.0161 (t  +7.3) -0.0046 (t  -1.5)
+others +0.0448 (t +14.3) +0.0264 (t  +6.3) +0.0632 (t +13.2) -0.0368 (t  -5.7)
+total  +0.0181 (t  +4.8) +0.0119 (t  +2.5) +0.0243 (t  +4.0) -0.0124 (t  -1.6)
+
+== 3. A's own tokens by part, all corpora: ends / first / last ==
+
+ LLaDA-8B-Base l2r 
+      ends              first             last              first_minus_last 
+first -0.0014 (t  -1.5) +0.0032 (t  +1.4) -0.0061 (t  -9.4) +0.0093 (t  +3.3)
+early -0.0305 (t -13.3) -0.0519 (t  -9.8) -0.0092 (t  -5.7) -0.0427 (t  -6.7)
+late  +0.0280 (t +11.2) +0.0670 (t +12.0) -0.0110 (t  -6.8) +0.0781 (t +11.9)
+last  +0.0064 (t +11.5) +0.0100 (t  +8.4) +0.0027 (t  +7.5) +0.0073 (t  +5.3)
+all   +0.0024 (t  +0.9) +0.0284 (t  +5.1) -0.0236 (t -11.1) +0.0519 (t  +7.9)
+
+ LLaDA-8B-Base r2l 
+      ends              first             last              first_minus_last 
+first +0.0132 (t +13.3) +0.0075 (t  +9.9) +0.0189 (t  +8.9) -0.0114 (t  -4.5)
+early -0.0159 (t  -6.6) -0.0089 (t  -4.7) -0.0230 (t  -4.2) +0.0141 (t  +2.1)
+late  -0.0031 (t  -1.3) -0.0149 (t  -9.1) +0.0086 (t  +1.6) -0.0235 (t  -3.8)
+last  -0.0024 (t  -3.6) -0.0018 (t  -3.4) -0.0030 (t  -2.7) +0.0012 (t  +1.1)
+all   -0.0083 (t  -2.9) -0.0181 (t  -7.1) +0.0016 (t  +0.3) -0.0196 (t  -2.7)
+
+ iLLaDA-8B-Base l2r 
+      ends              first             last              first_minus_last 
+first -0.0000 (t  -0.0) +0.0041 (t  +1.6) -0.0042 (t  -8.4) +0.0083 (t  +2.8)
+early -0.0244 (t  -9.1) -0.0424 (t  -7.2) -0.0064 (t  -4.4) -0.0360 (t  -5.3)
+late  +0.0262 (t +11.2) +0.0581 (t +11.0) -0.0058 (t  -3.7) +0.0639 (t +10.3)
+last  +0.0066 (t +11.5) +0.0107 (t  +8.3) +0.0026 (t  +7.3) +0.0081 (t  +5.5)
+all   +0.0084 (t  +3.0) +0.0305 (t  +5.1) -0.0138 (t  -6.9) +0.0443 (t  +6.4)
+
+ iLLaDA-8B-Base r2l 
+      ends              first             last              first_minus_last 
+first +0.0033 (t  +2.9) -0.0073 (t  -7.2) +0.0138 (t  +5.9) -0.0211 (t  -7.4)
+early -0.0040 (t  -1.5) +0.0045 (t  +2.6) -0.0124 (t  -2.2) +0.0169 (t  +2.5)
+late  -0.0008 (t  -0.4) -0.0089 (t  -5.3) +0.0072 (t  +1.4) -0.0161 (t  -2.7)
+last  -0.0001 (t  -0.2) -0.0001 (t  -0.6) -0.0001 (t  -0.1) -0.0001 (t  -0.1)
+all   -0.0016 (t  -0.5) -0.0118 (t  -5.4) +0.0086 (t  +1.3) -0.0203 (t  -2.8)
+
+ bert-base-uncased l2r 
+      ends              first             last              first_minus_last 
+first +0.0084 (t +14.8) +0.0073 (t  +7.8) +0.0094 (t +10.2) -0.0022 (t  -1.5)
+early -0.0074 (t  -3.1) -0.0104 (t  -2.2) -0.0045 (t  -1.8) -0.0059 (t  -1.0)
+late  +0.0208 (t  +8.8) +0.0322 (t  +8.0) +0.0093 (t  +3.6) +0.0229 (t  +4.7)
+last  -0.0008 (t  -1.2) -0.0100 (t -10.5) +0.0085 (t +10.3) -0.0186 (t -14.9)
+all   +0.0209 (t  +6.3) +0.0191 (t  +3.4) +0.0228 (t  +5.7) -0.0037 (t  -0.5)
+
+ bert-base-uncased r2l 
+      ends              first             last              first_minus_last 
+first -0.0067 (t  -4.3) -0.0104 (t  -5.4) -0.0030 (t  -1.5) -0.0074 (t  -3.2)
+early -0.0307 (t -11.4) -0.0127 (t  -3.9) -0.0487 (t -11.8) +0.0360 (t  +7.0)
+late  -0.0011 (t  -0.4) -0.0001 (t  -0.0) -0.0022 (t  -0.5) +0.0021 (t  +0.5)
+last  +0.0118 (t +21.2) +0.0086 (t +13.4) +0.0149 (t +16.1) -0.0063 (t  -5.5)
+all   -0.0267 (t  -7.0) -0.0145 (t  -3.2) -0.0390 (t  -7.4) +0.0245 (t  +3.9)
+
+== 4. r2l ends of A by generator: own tokens (A), the others, total ==
+             model        group component n_causal n_noncausal      diff       t        p
+     LLaDA-8B-Base  gen:chatgpt         A       79          80  0.000653  0.0916 9.27e-01
+     LLaDA-8B-Base   gen:claude         A      175         171  0.012020  2.7129 7.02e-03
+     LLaDA-8B-Base   gen:Fable5         A      100         100 -0.004562 -0.5090 6.11e-01
+     LLaDA-8B-Base   gen:gemini         A      163         179  0.034196  6.4528 3.95e-10
+     LLaDA-8B-Base gen:Gemini31         A      100         100 -0.013908 -1.7697 7.83e-02
+     LLaDA-8B-Base    gen:GPT54         A      100         100 -0.014165 -1.5869 1.14e-01
+     LLaDA-8B-Base    gen:GPT56         A      100         100 -0.058940 -6.9109 6.47e-11
+     LLaDA-8B-Base   gen:Opus46         A      100         100 -0.066244 -8.5276 4.11e-15
+     LLaDA-8B-Base  gen:chatgpt    others       79          80  0.021436  3.4795 6.52e-04
+     LLaDA-8B-Base   gen:claude    others      175         171 -0.007050 -1.7030 8.95e-02
+     LLaDA-8B-Base   gen:Fable5    others      100         100  0.028631  3.7444 2.46e-04
+     LLaDA-8B-Base   gen:gemini    others      163         179 -0.018758 -3.7136 2.39e-04
+     LLaDA-8B-Base gen:Gemini31    others      100         100  0.022349  3.0260 2.82e-03
+     LLaDA-8B-Base    gen:GPT54    others      100         100  0.008213  1.0329 3.03e-01
+     LLaDA-8B-Base    gen:GPT56    others      100         100  0.081474 10.1449 1.25e-19
+     LLaDA-8B-Base   gen:Opus46    others      100         100  0.075006 10.3041 7.31e-20
+     LLaDA-8B-Base  gen:chatgpt     total       79          80  0.022089  4.1508 5.44e-05
+     LLaDA-8B-Base   gen:claude     total      175         171  0.004970  1.3404 1.81e-01
+     LLaDA-8B-Base   gen:Fable5     total      100         100  0.024069  2.9015 4.13e-03
+     LLaDA-8B-Base   gen:gemini     total      163         179  0.015438  3.6586 3.04e-04
+     LLaDA-8B-Base gen:Gemini31     total      100         100  0.008441  1.0663 2.88e-01
+     LLaDA-8B-Base    gen:GPT54     total      100         100 -0.005952 -0.6523 5.15e-01
+     LLaDA-8B-Base    gen:GPT56     total      100         100  0.022534  3.0208 2.85e-03
+     LLaDA-8B-Base   gen:Opus46     total      100         100  0.008762  1.2181 2.25e-01
+    iLLaDA-8B-Base  gen:chatgpt         A       79          80 -0.005651 -0.9634 3.37e-01
+    iLLaDA-8B-Base   gen:claude         A      175         171  0.012583  2.9813 3.08e-03
+    iLLaDA-8B-Base   gen:Fable5         A      100         100  0.003176  0.3836 7.02e-01
+    iLLaDA-8B-Base   gen:gemini         A      163         179  0.028478  5.5514 5.73e-08
+    iLLaDA-8B-Base gen:Gemini31         A      100         100 -0.003532 -0.4944 6.22e-01
+    iLLaDA-8B-Base    gen:GPT54         A      100         100 -0.001016 -0.1179 9.06e-01
+    iLLaDA-8B-Base    gen:GPT56         A      100         100 -0.020680 -2.5425 1.18e-02
+    iLLaDA-8B-Base   gen:Opus46         A      100         100 -0.058302 -7.8119 3.70e-13
+    iLLaDA-8B-Base  gen:chatgpt    others       79          80  0.020369  3.4036 8.45e-04
+    iLLaDA-8B-Base   gen:claude    others      175         171 -0.002067 -0.5072 6.12e-01
+    iLLaDA-8B-Base   gen:Fable5    others      100         100  0.010633  1.5836 1.15e-01
+    iLLaDA-8B-Base   gen:gemini    others      163         179 -0.012146 -2.5285 1.19e-02
+    iLLaDA-8B-Base gen:Gemini31    others      100         100  0.029686  4.5884 8.33e-06
+    iLLaDA-8B-Base    gen:GPT54    others      100         100  0.010108  1.3561 1.77e-01
+    iLLaDA-8B-Base    gen:GPT56    others      100         100  0.046957  6.1392 4.72e-09
+    iLLaDA-8B-Base   gen:Opus46    others      100         100  0.085034 11.1499 2.28e-21
+    iLLaDA-8B-Base  gen:chatgpt     total       79          80  0.014718  3.0233 2.93e-03
+    iLLaDA-8B-Base   gen:claude     total      175         171  0.010516  3.1267 1.92e-03
+    iLLaDA-8B-Base   gen:Fable5     total      100         100  0.013809  2.0523 4.15e-02
+    iLLaDA-8B-Base   gen:gemini     total      163         179  0.016331  4.5545 7.47e-06
+    iLLaDA-8B-Base gen:Gemini31     total      100         100  0.026153  3.6458 3.42e-04
+    iLLaDA-8B-Base    gen:GPT54     total      100         100  0.009091  1.1479 2.52e-01
+    iLLaDA-8B-Base    gen:GPT56     total      100         100  0.026277  3.7570 2.26e-04
+    iLLaDA-8B-Base   gen:Opus46     total      100         100  0.026732  4.2780 3.00e-05
+ bert-base-uncased  gen:chatgpt         A       79          80  0.022422  2.1533 3.28e-02
+ bert-base-uncased   gen:claude         A      175         171 -0.037610 -5.2160 3.16e-07
+ bert-base-uncased   gen:Fable5         A      100         100 -0.041409 -3.6170 3.83e-04
+ bert-base-uncased   gen:gemini         A      163         179 -0.001205 -0.1356 8.92e-01
+ bert-base-uncased gen:Gemini31         A      100         100 -0.039941 -3.3893 8.46e-04
+ bert-base-uncased    gen:GPT54         A      100         100 -0.035100 -2.9435 3.64e-03
+ bert-base-uncased    gen:GPT56         A      100         100 -0.033875 -2.7179 7.17e-03
+ bert-base-uncased   gen:Opus46         A      100         100 -0.045284 -3.7787 2.11e-04
+ bert-base-uncased  gen:chatgpt    others       79          80  0.014217  1.5325 1.27e-01
+ bert-base-uncased   gen:claude    others      175         171  0.053515  8.1680 6.37e-15
+ bert-base-uncased   gen:Fable5    others      100         100  0.061302  6.9148 6.31e-11
+ bert-base-uncased   gen:gemini    others      163         179  0.021075  2.8613 4.48e-03
+ bert-base-uncased gen:Gemini31    others      100         100  0.049677  5.4930 1.21e-07
+ bert-base-uncased    gen:GPT54    others      100         100  0.022680  2.4539 1.50e-02
+ bert-base-uncased    gen:GPT56    others      100         100  0.072567  7.0991 2.26e-11
+ bert-base-uncased   gen:Opus46    others      100         100  0.066191  6.8440 1.25e-10
+ bert-base-uncased  gen:chatgpt     total       79          80  0.036639  3.0969 2.33e-03
+ bert-base-uncased   gen:claude     total      175         171  0.015905  1.9486 5.22e-02
+ bert-base-uncased   gen:Fable5     total      100         100  0.019893  1.7039 9.00e-02
+ bert-base-uncased   gen:gemini     total      163         179  0.019870  2.3228 2.08e-02
+ bert-base-uncased gen:Gemini31     total      100         100  0.009736  0.8313 4.07e-01
+ bert-base-uncased    gen:GPT54     total      100         100 -0.012421 -1.0907 2.77e-01
+ bert-base-uncased    gen:GPT56     total      100         100  0.038692  3.1898 1.66e-03
+ bert-base-uncased   gen:Opus46     total      100         100  0.020907  1.6353 1.04e-01
+  LLaDA-8B-Base A      positive in 3 of 8 generators
+  LLaDA-8B-Base others positive in 6 of 8 generators
+  LLaDA-8B-Base total  positive in 7 of 8 generators
+  iLLaDA-8B-Base A      positive in 3 of 8 generators
+  iLLaDA-8B-Base others positive in 6 of 8 generators
+  iLLaDA-8B-Base total  positive in 8 of 8 generators
+  bert-base-uncased A      positive in 1 of 8 generators
+  bert-base-uncased others positive in 8 of 8 generators
+  bert-base-uncased total  positive in 7 of 8 generators
+
+== 5. tokens per sentence (written order) and T ==
+             model   group     class     A     B     C     D    T
+     LLaDA-8B-Base     all    causal 11.51 11.53 11.60 11.94 46.6
+     LLaDA-8B-Base     all noncausal 11.60 11.51 11.53 11.72 46.4
+     LLaDA-8B-Base  sagawa    causal  8.94  8.91  8.95  9.25 36.0
+     LLaDA-8B-Base  sagawa noncausal  8.97  8.94  8.90  9.24 36.0
+     LLaDA-8B-Base    ours    causal 14.70 14.57 14.64 15.10 59.0
+     LLaDA-8B-Base    ours noncausal 14.90 14.65 14.67 14.67 58.9
+     LLaDA-8B-Base chatgpt    causal 14.20 15.14 15.37 15.51 60.2
+     LLaDA-8B-Base chatgpt noncausal 13.60 13.81 14.21 14.34 56.0
+    iLLaDA-8B-Base     all    causal 11.66 11.68 11.74 12.12 47.2
+    iLLaDA-8B-Base     all noncausal 11.82 11.69 11.75 11.90 47.2
+    iLLaDA-8B-Base  sagawa    causal  9.00  8.98  9.02  9.35 36.3
+    iLLaDA-8B-Base  sagawa noncausal  9.11  9.05  9.04  9.35 36.6
+    iLLaDA-8B-Base    ours    causal 14.98 14.81 14.88 15.39 60.1
+    iLLaDA-8B-Base    ours noncausal 15.23 14.93 15.00 14.95 60.1
+    iLLaDA-8B-Base chatgpt    causal 14.30 15.34 15.51 15.68 60.8
+    iLLaDA-8B-Base chatgpt noncausal 13.80 14.04 14.55 14.50 56.9
+ bert-base-uncased     all    causal 11.49 11.45 11.51 11.87 46.3
+ bert-base-uncased     all noncausal 11.53 11.47 11.46 11.69 46.1
+ bert-base-uncased  sagawa    causal  8.94  8.88  8.94  9.30 36.0
+ bert-base-uncased  sagawa noncausal  8.99  8.98  8.96  9.31 36.2
+ bert-base-uncased    ours    causal 14.66 14.40 14.41 14.84 58.3
+ bert-base-uncased    ours noncausal 14.73 14.53 14.51 14.54 58.3
+ bert-base-uncased chatgpt    causal 14.06 15.08 15.37 15.51 60.0
+ bert-base-uncased chatgpt noncausal 13.36 13.60 13.80 14.10 54.9
+
+written: decomp.tsv, decomp_log.txt, decomp_A.pdf 

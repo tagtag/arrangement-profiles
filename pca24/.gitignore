@@ -3,3 +3,5 @@ delta1/logs/
 delta1/results/*.tmp.*
 out/logs/
 *.tgz
+sigblk_run/
+out/sigblk/blocks.tsv.gz
