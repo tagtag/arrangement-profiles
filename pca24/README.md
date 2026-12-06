@@ -132,6 +132,25 @@ RunPod の 2A・2B で使った block_order_pll.py（md5 0f50f4e4710773808a14e64
 - 再計算の流れ（待ち行列、作業者、出力の確認、最後のジョブ）は、モデルの代わりに決まった点数を返す仮の採点器で、7コーパス106件を通した（実際のモデルの値の一致は化研で `check_delta1.txt` を見る）。
 - RunPod の一式：MD5SUMS.txt の照合、パッチを当てた block_order_pll.py の md5（0db92774…）、7コーパスの md5（RunPod の 2A・2B と論文で使ったものと同じ）を確かめた。実行用スクリプトの待ち行列・出力の確認・件数の確認・まとめの部分を仮の採点器で通し、できた `delta1_results.tgz` を pca24/ に展開して `submit_delta1.sh final`（照合と PCA）まで通した。GPU、pip、重みのダウンロード、実際のモデルでの試し計算の部分は、手元では動かしていない（ポッドで最初に確かめる）。
 
+## Δ の巡回の型：pca24_cyclic.R（2026-12-06）
+
+PCA の出力（各行の vectors.tsv.gz）から、Δ の PC4（巡回の型）と、巡回の型を固定した対比の判別力を出す。対比 c = （ABCD・BCDA・CDAB・DABC の和）−（その逆順 DCBA・ADCB・BADC・CBAD の和）。4つの巡回では各文が各位置にちょうど1回ずつ来る（ラテン方陣）ので、どの文がどこにあるかの効果は打ち消され、隣り合う組 AB・BC・CD・DA とその逆向きの差だけが残る。Δ では c は巡回4つの和の2倍。1コアで約30秒。
+
+    Rscript R/pca24_cyclic.R --selftest
+    Rscript R/pca24_cyclic.R --in out --out out/cyclic
+
+出すもの：(1) 全行の PC4 の分散の割合、PC4 の負荷と巡回の型の相関、PC4 の得点の AUC（コーパス群別）、巡回の型にいちばん近い主成分とその AUC；(2) 全行の対比 c の AUC、層別ブートストラップの95%区間（2000回、seed 1）、Wilcoxon の p；(3) 自己回帰モデルの設定①・②-A・②-B を同じ847件（我々のコーパスと ChatGPT コーパス）で比べた対比の AUC、設定間の最大の差、比較として書かれた順の中央順位（前の論文の統計量）の AUC と非因果の中央値 − 0.5。セルフテストは、ラテン方陣であること、位置の効果が消えること、仕込んだ巡回の型を見つけること、効果なしで AUC が0.5付近になることを確かめる。
+
+出力（out/cyclic/）：pc4.tsv、cyclic_contrast.tsv、settings.tsv、settings_spread.tsv、log.txt（入力の md5 つき）。
+
+結果（log.txt）：
+
+- PC4 は Δ の多くの行で巡回の型と一致する（相関 0.82〜0.99）。例外は bert-base の Δ_l2r（0.02）と、②-B の gpt2・gpt2-medium・gpt2-large（0.24〜0.60。巡回の型は PC5 に出る）。
+- PC4 だけの AUC（全コーパス、①）：gpt2 0.585、medium 0.664、large 0.661、xl 0.665、Qwen3-4B 0.711；LLaDA Δ_l2r 0.691、iLLaDA 0.716。
+- 対比 c の AUC（全コーパス、①）：gpt2 0.609、medium 0.677、large 0.686、xl 0.685、Qwen3-4B 0.736；LLaDA Δ_l2r 0.734、iLLaDA 0.736；bert-base Δ_l2r 0.535。σ では 0.50〜0.53（LLaDA 0.519、iLLaDA 0.501、bert 0.527）。
+- 設定①・②-A・②-B の対比 c の AUC の差は、5モデル × 2コーパスで最大 0.040（Qwen3-4B、ChatGPT コーパス）。各 AUC の95%区間の幅（ChatGPT コーパスで ±0.06〜0.09、我々のコーパスで約 ±0.04）より小さい。
+- 書かれた順の中央順位は、非因果の文章の中央値 − 0.5 が②-A だけ +0.31〜+0.40（①は −0.06〜+0.10、②-B は −0.02〜+0.06）。トークンの継ぎ目が A で始まる並べ方を押し上げるため。
+
 ## σ の判別成分の規則性：pca24_sigma_direction.R（2026-12-06）
 
 PCA の出力（各行の vectors.tsv.gz）を読み、因果と非因果を分ける成分がどこにあるかを調べる。計算は1コアで約20秒なので、qsub は不要（化研のログインノードでも手元でも動く）。
@@ -204,6 +223,7 @@ block_sigma_fb.py の結果に並べ方ごとに保存してある ll_l2r と ll
                            send_delta1.sh.in、pod_setup_delta1.sh）
       R/pca24_run.R        読み込み、PCA、図、表（--selftest、--summary）
       R/pca24_check_delta1.R  再計算した ① と保存してある ① の比較
+      R/pca24_cyclic.R     Δ の PC4 と巡回の型の対比（設定①・②-A・②-B の比較を含む）
       R/pca24_sigma_direction.R  因果・非因果を分ける成分の分解（S_4 の成分、対称・反対称、
                            コーパス間の持ち越し、文ごとの両端の効果）
       R/pca24_sigma_l2r_r2l.R  文ごとの位置の効果を log P_l2r と log P_r2l に分ける
