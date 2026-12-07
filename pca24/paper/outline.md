@@ -2,7 +2,7 @@
 
 下書き 2026-12-07。言葉は paper/glossary.md に従う。
 
-- 「値」の列は作業メモ（各スクリプトの log.txt、pca24/README.md）の値で、確認のために書いている。本文では値を打ち込まず、「根拠」の列の出力の表から paper/make_numbers.R でマクロにする。
+- 「値」の列は数の名前 `\V{名前}` で書く（paper/numbers_spec.tsv に、読む表・行・列・桁数・成り立つべき条件・主張の番号）。今の値を入れたものは paper/outline_values.md（paper/make_numbers.R が作る。手で直さない）。本文の LaTeX でも同じ `\V{名前}` を使う。
 - 「事前/探索」の列：事前 = 結果を見る前に手順と対比を決めた解析。探索 = 結果を見てから選んだ解析。照合 = 再計算と保存値の一致の確認。数学 = 式で決まること。文献 = 引用で支えること。
 - 根拠のファイル名は pca24/ からの相対パス。スクリプトはすべて pca24/R/。
 - 本文の英語の段落には `% claim: C3` の形で主張の番号を付ける。
@@ -32,10 +32,10 @@
 | C2 | Δ_ω = 2 ℓ_ω^a。したがって m^a = (Δ_l2r + Δ_r2l)/4、σ^a = (Δ_l2r − Δ_r2l)/2 で、m^s と σ^s はどの Δ_ω からも決まらない。MLM の Δ_block は Δ_l2r | 式。乱数で確かめた（2026-12-07、一時スクリプト。要：検査スクリプトに入れる） | — | 数学 | 検査を作る |
 | C3 | 自己回帰モデルでは、ℓ の24次元が ℓ^s と ℓ^a = Δ_block/2 に分かれ、沙川のブロック単位のエントロピー生成（書かれた順の L Δ_block）は ℓ^a だけを使う | 式。前の論文の Δ_block の定義 | — | 数学 | |
 | C4 | 経路の重みを時間反転で反対称と対称に分けるのは確率熱力学の標準的な分け方で、反対称な部分がエントロピー生成、対称な部分が frenesy にあたる。対応は定義の上の分け方までで、揺らぎの定理などは主張しない | Maes, Phys. Rep. 2020（arXiv:1904.10485）；Maes, Front. Phys. 2020；Basu & Maes 2015 | — | 文献 | 文献の確認 |
-| M1 | コーパスは前の論文と同じ1847件（沙川のコーパス1000件、私たちのコーパス688件、ChatGPT のコーパス159件） | 前の論文；`pca24_run.R` の読み込みの log（`out/*/log.txt` の件数） | 1847 | 照合 | |
-| M2 | 自己回帰モデル5つの ℓ は ① で計算し直した（`block_order_pll.py` に Δ と log P を保存するパッチ） | `pca24/blkord_perms.patch`、`pca24/arlogp/blkord_logp.patch`；`pca24_arlogp.R` → `out/arlogp/compare.tsv` | 1847件 × 5 | 照合 | |
+| M1 | コーパスは前の論文と同じ1847件（沙川のコーパス1000件、私たちのコーパス688件、ChatGPT のコーパス159件） | 前の論文；`pca24_run.R` の読み込みの log（`out/*/log.txt` の件数） | \V{n.texts}（沙川 \V{n.sagawa}、私たち \V{n.ours}、ChatGPT \V{n.chatgpt}；因果 \V{n.causal}、非因果 \V{n.noncausal}） | 照合 |  |
+| M2 | 自己回帰モデル5つの ℓ は ① で計算し直した（`block_order_pll.py` に Δ と log P を保存するパッチ） | `pca24/blkord_perms.patch`、`pca24/arlogp/blkord_logp.patch`；`pca24_arlogp.R` → `out/arlogp/compare.tsv` | \V{n.texts}件 × \V{ar.n.models} | 照合 |  |
 | M3 | MLM 3つの ℓ_l2r、ℓ_r2l は、前の論文の σ の計算（`block_sigma_fb.py`、① と同じく先頭空白を付ける、2-S）で保存した値を使う | `sources.tsv` の sigma_* の行；`pca24_sigma_l2r_r2l.R` の照合（σ との差 ≤ 5e-11） | — | 照合 | |
-| M4 | 文ごとの寄与は、トークンの対数確率を保存させて計算し直した（`block_sigma_fb.py` に --save-tokens のパッチ） | `pca24/sigblk/sigfb_tokens.patch`；`pca24_sigblk_check.R` → `out/sigblk/check.txt` | 1847件 × 3 | 照合 | |
+| M4 | 文ごとの寄与は、トークンの対数確率を保存させて計算し直した（`block_sigma_fb.py` に --save-tokens のパッチ） | `pca24/sigblk/sigfb_tokens.patch`；`pca24_sigblk_check.R` → `out/sigblk/check.txt` | \V{n.texts}件 × \V{blk.n.models} | 照合 |  |
 | M5 | 統計：LDA の交差検証の AUC（10分割 × 5回）、コーパス群をまたぐ当てはめ（片側 Wilcoxon）、Welch の t 検定、層別ブートストラップ（2000回）。AUC と前の論文の r の関係 r = 2 AUC − 1 | `pca24_sigma_direction.R`（lda_cv_auc、detail_rows）、`pca24_cyclic_dirs.R`（boot_auc） | — | — | |
 | M6 | 事前に決めた解析と探索の区別（各主張の「事前/探索」の列のとおり） | 各スクリプトの冒頭の記述と作業の日付 | — | — | 本文の書き方を決める |
 
@@ -45,66 +45,66 @@
 
 | 番号 | 主張 | 根拠 | 値 | 事前/探索 | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| C5 | Δ_block の PCA で、第4主成分の負荷量は巡回の型になる。例外は bert-base の Δ_l2r と、②-B の gpt2、gpt2-medium、gpt2-large（巡回の型は第5主成分に出る） | `pca24_run.R` → out/<行>/；`pca24_cyclic.R` → `out/cyclic/pc4.tsv` | 相関 0.82〜0.99；例外 0.02、0.24〜0.60 | 探索 | |
-| C6 | 巡回の対比は因果の文章と非因果の文章を分ける（① の全コーパス） | `pca24_cyclic.R` → `out/cyclic/cyclic_contrast.tsv` | AUC gpt2 0.609、gpt2-medium 0.677、gpt2-large 0.686、gpt2-xl 0.685、Qwen3-4B 0.736、LLaDA 0.734、iLLaDA 0.736、bert-base 0.535 | 探索（PCA から見つけ、形を固定してから全モデルで求めた） | |
-| C7 | 巡回の対比の AUC は、トークン化の設定 ①、②-A、②-B でほとんど変わらない（95% 区間の幅より小さい）。前の論文の書かれた順の中央順位は ②-A で大きく変わる | `pca24_cyclic.R` → `out/cyclic/settings.tsv`、`settings_spread.tsv` | 差の最大 0.040（Qwen3-4B、ChatGPT のコーパス）；中央順位の非因果の中央値 − 0.5：②-A +0.31〜+0.40、① −0.06〜+0.10 | 探索 | |
+| C5 | Δ_block の PCA で、第4主成分の負荷量は巡回の型になる。例外は bert-base の Δ_l2r と、②-B の gpt2、gpt2-medium、gpt2-large（巡回の型は第5主成分に出る） | `pca24_run.R` → out/<行>/；`pca24_cyclic.R` → `out/cyclic/pc4.tsv` | 相関 \V{pc4.cor.min}〜\V{pc4.cor.max}；例外 \V{pc4.cor.bert}、\V{pc4.cor.2B.min}〜\V{pc4.cor.2B.max} | 探索 |  |
+| C6 | 巡回の対比は因果の文章と非因果の文章を分ける（① の全コーパス） | `pca24_cyclic.R` → `out/cyclic/cyclic_contrast.tsv` | AUC gpt2 \V{cyc.auc.gpt2}、gpt2-medium \V{cyc.auc.gpt2-medium}、gpt2-large \V{cyc.auc.gpt2-large}、gpt2-xl \V{cyc.auc.gpt2-xl}、Qwen3-4B \V{cyc.auc.Qwen3-4B}、LLaDA \V{cyc.auc.LLaDA}、iLLaDA \V{cyc.auc.iLLaDA}、bert-base \V{cyc.auc.bert} | 探索（PCA から見つけ、形を固定してから全モデルで求めた） |  |
+| C7 | 巡回の対比の AUC は、トークン化の設定 ①、②-A、②-B でほとんど変わらない（95% 区間の幅より小さい）。前の論文の書かれた順の中央順位は ②-A で大きく変わる | `pca24_cyclic.R` → `out/cyclic/settings.tsv`、`settings_spread.tsv` | 差の最大 \V{set.spread.max}（Qwen3-4B、ChatGPT のコーパス）；差 ÷ 95% 区間の半分の幅（モデル・コーパス群ごと、最大）\V{set.spread.over.halfwidth}；中央順位の非因果の中央値 − 0.5：②-A \V{set.mid.2A.min}〜\V{set.mid.2A.max}、① \V{set.mid.1.min}〜\V{set.mid.1.max} | 探索 |  |
 
 ### 3.2 S_4 の成分
 
 | 番号 | 主張 | 根拠 | 値 | 事前/探索 | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| C8 | Δ_block の因果と非因果の差は主に二次の成分 [2,1,1] にあり、σ の差は24通りの平均 [4] と一次の成分 [3,1] にある | `pca24_sigma_direction.R` → `out/sigma_direction/isotypic.tsv` | Qwen3-4B ①：[2,1,1] だけで交差検証の AUC 0.746、全体 0.758 | 探索 | |
+| C8 | Δ_block の因果と非因果の差は主に二次の成分 [2,1,1] にあり、σ の差は24通りの平均 [4] と一次の成分 [3,1] にある | `pca24_sigma_direction.R` → `out/sigma_direction/isotypic.tsv` | Qwen3-4B ①：[2,1,1] だけで交差検証の AUC \V{iso.211.cv.Qwen3-4B}、[3,1] だけで \V{iso.31.cv.Qwen3-4B}、全体 \V{iso.full.cv.Qwen3-4B}；σ の平均の差のうち [4] と [3,1] にある割合（3モデルの最小）\V{iso.sigma.dshare.4.31.min} | 探索 | 主張の書き方を決める（下の「未決」） |
 
 ### 3.3 巡回の対比と2つのマスクを外す順序
 
 | 番号 | 主張 | 根拠 | 値 | 事前/探索 | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| C9 | 巡回の対比は ℓ_l2r と ℓ_r2l の両方にほぼ同じ大きさであり、σ では打ち消し合う | `pca24_cyclic_dirs.R` → `out/cyclic_dirs/cyclic_by_direction.tsv` | AUC（ℓ_l2r、ℓ_r2l、σ、m）LLaDA 0.734、0.697、0.519、0.774；iLLaDA 0.736、0.724、0.501、0.798；因果の文章の平均 LLaDA ℓ_l2r +0.181、ℓ_r2l +0.182 | 事前（対比は固定済み） | |
-| C10 | m の巡回の対比は ℓ_l2r だけより因果の文章と非因果の文章を分ける（3つのコーパス群すべてで区間が正） | `pca24_cyclic_dirs.R` → `out/cyclic_dirs/mean_vs_l2r.tsv` | AUC の差 LLaDA +0.040 [0.021, 0.059]、iLLaDA +0.062 [0.043, 0.080] | 事前 | |
+| C9 | 巡回の対比は ℓ_l2r と ℓ_r2l の両方にほぼ同じ大きさであり、σ では打ち消し合う | `pca24_cyclic_dirs.R` → `out/cyclic_dirs/cyclic_by_direction.tsv` | AUC（ℓ_l2r、ℓ_r2l、σ、m）LLaDA \V{cbd.auc.llada.l2r}、\V{cbd.auc.llada.r2l}、\V{cbd.auc.llada.sigma}、\V{cbd.auc.llada.mean}；iLLaDA \V{cbd.auc.illada.l2r}、\V{cbd.auc.illada.r2l}、\V{cbd.auc.illada.sigma}、\V{cbd.auc.illada.mean}；因果の文章の平均 LLaDA ℓ_l2r \V{cbd.meancausal.llada.l2r}、ℓ_r2l \V{cbd.meancausal.llada.r2l} | 事前（対比は固定済み） |  |
+| C10 | m の巡回の対比は ℓ_l2r だけより因果の文章と非因果の文章を分ける（3つのコーパス群すべてで区間が正） | `pca24_cyclic_dirs.R` → `out/cyclic_dirs/mean_vs_l2r.tsv` | AUC の差 LLaDA \V{mvl.diff.llada} [\V{mvl.ci_lo.llada}, \V{mvl.ci_hi.llada}]、iLLaDA \V{mvl.diff.illada} [\V{mvl.ci_lo.illada}, \V{mvl.ci_hi.illada}]；コーパス群ごとの区間の下端の最小 \V{mvl.ci_lo.sets.min} | 事前 |  |
 
 ### 3.4 σ の対称な部分：A を両端に置く効果
 
 | 番号 | 主張 | 根拠 | 値 | 事前/探索 | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| C11 | σ^s から24通りの平均を除いた11次元は、コーパス群をまたぐ当てはめでも分ける。24通りの平均と σ^a はコーパス群をまたげない | `pca24_sigma_direction.R` → `out/sigma_direction/holdout.tsv` | 11次元：沙川 → 私たち 0.573、0.582、0.556、私たち → 沙川 0.564、0.581、0.541（LLaDA、iLLaDA、bert-base、p ≤ 0.013）；24通りの平均：沙川 → ChatGPT 0.344；σ^a：iLLaDA 0.475〜0.525 | 探索 | |
-| C12 | σ^s の中身は A を両端に置く効果で、因果の文章で負、非因果の文章ではほぼ0。A の長さを入れた回帰でも残る | `pca24_sigma_direction.R` → `out/sigma_direction/sentence_effects.tsv`、`length_control.tsv` | 因果 − 非因果の差 LLaDA −0.011（t −4.0）、iLLaDA −0.015（−5.8）、bert-base −0.027（−5.6）；3モデル × 3コーパス群の9通りすべて負；文章を生成した大規模言語モデル別 22/24 負（例外 GPT54 の LLaDA と bert-base） | 探索 | |
-| C13 | A を両端に置く効果は ℓ_r2l から来る（ℓ_r2l で正、ℓ_l2r でほぼ0） | `pca24_sigma_l2r_r2l.R` → `out/sigma_l2r_r2l/direction_effects.tsv` | ℓ_r2l：LLaDA +0.012（t 5.4）、iLLaDA +0.017（8.6）、bert-base +0.018（4.8）、9通りすべて正（t 2.9〜6.4）；ℓ_l2r：LLaDA +0.001（0.6）、iLLaDA +0.003（1.5）、bert-base −0.009（−2.6） | 探索 | |
-| C14 | σ の A を両端に置く効果は、A 自身のトークンではなく、ほかの文のトークンが担う | `pca24_sigblk_decomp.R` → `out/sigblk/decomp.tsv` | ほかの文のトークン：LLaDA −0.022（t −10.0）、iLLaDA −0.025（−13.2）、bert-base −0.075（−17.9）；9通りすべて負（t −2.8〜−15.0）；A 自身は0か正 | 事前（分解の仕方は結果を見る前に決めた。効果そのものは探索） | |
-| C14a | トークンごとに計算し直した値は保存値と一致し、A を両端に置く効果も再現する | `pca24_sigblk_check.R` → `out/sigblk/check.txt`、`compare.tsv` | 差の中央値 bert-base 1.7e-6、iLLaDA 5e-4、LLaDA 6e-3；文章ごとの相関 0.996〜1.000 | 照合 | |
+| C11 | σ^s から24通りの平均を除いた11次元は、コーパス群をまたぐ当てはめでも分ける。24通りの平均と σ^a はコーパス群をまたげない | `pca24_sigma_direction.R` → `out/sigma_direction/holdout.tsv` | 11次元：沙川 → 私たち \V{ho.11.sag2ours.llada}、\V{ho.11.sag2ours.illada}、\V{ho.11.sag2ours.bert}、私たち → 沙川 \V{ho.11.ours2sag.llada}、\V{ho.11.ours2sag.illada}、\V{ho.11.ours2sag.bert}（LLaDA、iLLaDA、bert-base、p ≤ \V{ho.11.p.max}）；24通りの平均：bert-base で沙川 → ChatGPT \V{ho.level.bert.sag2chatgpt}；σ^a：iLLaDA \V{ho.anti.illada.min}〜\V{ho.anti.illada.max} | 探索 |  |
+| C12 | σ^s の中身は A を両端に置く効果で、因果の文章で負、非因果の文章ではほぼ0。A の長さを入れた回帰でも残る | `pca24_sigma_direction.R` → `out/sigma_direction/sentence_effects.tsv`、`length_control.tsv` | 因果 − 非因果の差 LLaDA \V{se.A.diff.llada}（t \V{se.A.t.llada}）、iLLaDA \V{se.A.diff.illada}（\V{se.A.t.illada}）、bert-base \V{se.A.diff.bert}（\V{se.A.t.bert}）；3モデル × 3コーパス群の \V{se.A.sets.n} 通り中 \V{se.A.sets.nneg} 通りが負；文章を生成した大規模言語モデル別 \V{se.A.gen.nneg}/\V{se.A.gen.n} が負（例外 GPT54 の LLaDA と bert-base）；A の長さとコーパス群を入れた回帰の因果の係数の t \V{lc.causal.t.llada}、\V{lc.causal.t.illada}、\V{lc.causal.t.bert} | 探索 |  |
+| C13 | A を両端に置く効果は ℓ_r2l から来る（ℓ_r2l で正、ℓ_l2r でほぼ0） | `pca24_sigma_l2r_r2l.R` → `out/sigma_l2r_r2l/direction_effects.tsv` | ℓ_r2l：LLaDA \V{de.r2l.diff.llada}（t \V{de.r2l.t.llada}）、iLLaDA \V{de.r2l.diff.illada}（\V{de.r2l.t.illada}）、bert-base \V{de.r2l.diff.bert}（\V{de.r2l.t.bert}）、\V{de.r2l.sets.npos} 通りすべて正（t \V{de.r2l.sets.tmin}〜\V{de.r2l.sets.tmax}）；ℓ_l2r：LLaDA \V{de.l2r.diff.llada}（\V{de.l2r.t.llada}）、iLLaDA \V{de.l2r.diff.illada}（\V{de.l2r.t.illada}）、bert-base \V{de.l2r.diff.bert}（\V{de.l2r.t.bert}） | 探索 |  |
+| C14 | σ の A を両端に置く効果は、A 自身のトークンではなく、ほかの文のトークンが担う | `pca24_sigblk_decomp.R` → `out/sigblk/decomp.tsv` | ほかの文のトークン：LLaDA \V{dc.others.diff.llada}（t \V{dc.others.t.llada}）、iLLaDA \V{dc.others.diff.illada}（\V{dc.others.t.illada}）、bert-base \V{dc.others.diff.bert}（\V{dc.others.t.bert}）；\V{dc.others.sets.nneg} 通りすべて負（t \V{dc.others.sets.tweak}〜\V{dc.others.sets.tstrong}）；A 自身は0か正（全体と3コーパス群で t の最小 \V{dc.A.tmin}） | 事前（分解の仕方は結果を見る前に決めた。効果そのものは探索） |  |
+| C14a | トークンごとに計算し直した値は保存値と一致し、A を両端に置く効果も再現する | `pca24_sigblk_check.R` → `out/sigblk/check.txt`、`compare.tsv` | ℓ_l2r の差の中央値 bert-base \V{blk.l2r.median.bert}、iLLaDA \V{blk.l2r.median.illada}、LLaDA \V{blk.l2r.median.llada}；文章ごとの相関 \V{blk.endsA.cor.min}〜\V{blk.endsA.cor.max} | 照合 |  |
 
 ### 3.5 m の対称な部分：向きを問わない隣り合い
 
 | 番号 | 主張 | 根拠 | 値 | 事前/探索 | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| C15 | m^s から24通りの平均を除いた11次元は LDA で因果の文章と非因果の文章を分け、コーパス群をまたぐ当てはめでも分ける | `pca24_meanlogp.R` → `out/meanlogp/sym_anti.tsv`、`holdout.tsv` | 交差検証の AUC：m 全体 0.851、0.875；11次元 0.748、0.826；m^a 0.813、0.827（LLaDA、iLLaDA）；またぐ当てはめ 0.730〜0.901 | 事前 | |
-| C16 | m^s の中身は向きを問わない隣り合い：続く組の対比が因果の文章で大きい。3つのコーパス群すべて、文章を生成した大規模言語モデル別でもすべて正。二次の部分でも残る | `pca24_meanlogp.R` → `out/meanlogp/adjacency.tsv` | 因果 − 非因果の差 +0.020（t 18.3）、+0.024（t 23.9）；生成した大規模言語モデル別 8/8；二次の部分 +0.014（t 15.5）、+0.016（t 20.2）；この量だけの AUC 0.734、0.795 | 事前 | |
-| C17 | m の一次の対比では、端の文が両端に、中の文が真ん中に来る並べ方が因果の文章で好まれる | `pca24_meanlogp.R` → `out/meanlogp/poly_coef.tsv` | 文の二次 × 番目の二次 t 10.5、14.0 | 事前（表は事前、この係数を取り上げるのは結果を見てから） | |
-| C18 | 続く組の対比は σ には出ず、ℓ_l2r だけだと m より弱い | `pca24_meanlogp.R` → `out/meanlogp/adjacency.tsv`（σ、ℓ_l2r の行） | AUC：σ 0.48；ℓ_l2r 0.684、0.728 | 探索 | |
+| C15 | m^s から24通りの平均を除いた11次元は LDA で因果の文章と非因果の文章を分け、コーパス群をまたぐ当てはめでも分ける | `pca24_meanlogp.R` → `out/meanlogp/sym_anti.tsv`、`holdout.tsv` | 交差検証の AUC：m 全体 \V{msa.full.cv.llada}、\V{msa.full.cv.illada}；11次元 \V{msa.sym_no_level.cv.llada}、\V{msa.sym_no_level.cv.illada}；m^a \V{msa.antisymmetric.cv.llada}、\V{msa.antisymmetric.cv.illada}（LLaDA、iLLaDA）；またぐ当てはめ \V{mho.11.min}〜\V{mho.11.max} | 事前 |  |
+| C16 | m^s の中身は向きを問わない隣り合い：続く組の対比が因果の文章で大きい。3つのコーパス群すべて、文章を生成した大規模言語モデル別でもすべて正。二次の部分でも残る | `pca24_meanlogp.R` → `out/meanlogp/adjacency.tsv` | 因果 − 非因果の差 \V{madj.diff.llada}（t \V{madj.t.llada}）、\V{madj.diff.illada}（t \V{madj.t.illada}）；3コーパス群 × 2モデルの \V{madj.sets.npos} 通りすべて正；生成した大規模言語モデル別 \V{madj.gen.npos.llada}/\V{madj.gen.n.llada}、\V{madj.gen.npos.illada}/\V{madj.gen.n.illada}；二次の部分 \V{madj.so.diff.llada}（t \V{madj.so.t.llada}）、\V{madj.so.diff.illada}（t \V{madj.so.t.illada}）；この量だけの AUC \V{madj.auc.llada}、\V{madj.auc.illada} | 事前 |  |
+| C17 | m の一次の対比では、端の文が両端に、中の文が真ん中に来る並べ方が因果の文章で好まれる | `pca24_meanlogp.R` → `out/meanlogp/poly_coef.tsv` | 文の二次 × 番目の二次 t \V{mpc.quadquad.t.llada}、\V{mpc.quadquad.t.illada} | 事前（表は事前、この係数を取り上げるのは結果を見てから） |  |
+| C18 | 続く組の対比は σ には出ず、ℓ_l2r だけだと m より弱い | `pca24_meanlogp.R` → `out/meanlogp/adjacency.tsv`（σ、ℓ_l2r の行） | AUC：σ \V{madj.sigma.auc.llada}、\V{madj.sigma.auc.illada}；ℓ_l2r \V{madj.l2r.auc.llada}、\V{madj.l2r.auc.illada}（m は \V{madj.auc.llada}、\V{madj.auc.illada}） | 探索 |  |
 
 ### 3.6 自己回帰モデルの ℓ の対称な部分
 
 | 番号 | 主張 | 根拠 | 値 | 事前/探索 | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| C19 | 自己回帰モデルでも ℓ^s から24通りの平均を除いた11次元が分け、コーパス群をまたぐ当てはめでも分ける | `pca24_arlogp.R` → `out/arlogp/sym_anti.tsv`、`holdout.tsv` | 11次元 0.616〜0.705；またぐ当てはめ 0.56〜0.73（すべて p < 0.05） | 事前 | |
-| C20 | 自己回帰モデルでも続く組の対比が因果の文章で大きい（5モデル × 3コーパス群の15通りすべて、二次の部分でも15通り、生成した大規模言語モデル別 40/40 で正） | `pca24_arlogp.R` → `out/arlogp/adjacency.tsv` | 因果 − 非因果の差 +0.008〜+0.017（t 8.7〜12.3）；この量だけの AUC 0.61〜0.66 | 事前 | |
-| C21 | 自己回帰モデルの ℓ 全体の LDA は、ℓ^a（Δ_block と同じ情報）だけより分ける | `pca24_arlogp.R` → `out/arlogp/sym_anti.tsv` | 全体 0.719〜0.832；ℓ^a だけ 0.626〜0.758 | 事前 | |
-| C22 | 計算し直した Δ_block は前の論文の計算の値と一致する | `pca24_arlogp.R` → `out/arlogp/compare.tsv`；`pca24_check_delta1.R` → `out/check_delta1.txt` | トークンあたりの差の中央値 5e-7〜3e-6；巡回の対比の AUC は小数3桁まで同じ | 照合 | |
+| C19 | 自己回帰モデルでも ℓ^s から24通りの平均を除いた11次元が分け、コーパス群をまたぐ当てはめでも分ける | `pca24_arlogp.R` → `out/arlogp/sym_anti.tsv`、`holdout.tsv` | 11次元 \V{asa.11.cv.min}〜\V{asa.11.cv.max}；またぐ当てはめ \V{aho.11.min}〜\V{aho.11.max}（すべて p < 0.05） | 事前 |  |
+| C20 | 自己回帰モデルでも続く組の対比が因果の文章で大きい（5モデル × 3コーパス群の15通りすべて、二次の部分でも15通り、生成した大規模言語モデル別 40/40 で正） | `pca24_arlogp.R` → `out/arlogp/adjacency.tsv` | 因果 − 非因果の差 \V{aadj.diff.min}〜\V{aadj.diff.max}（t \V{aadj.t.min}〜\V{aadj.t.max}）；正の数：\V{aadj.sets.npos} 通り、二次の部分 \V{aadj.so.sets.npos} 通り、生成した大規模言語モデル別 \V{aadj.gen.npos}/\V{aadj.gen.n}；この量だけの AUC \V{aadj.auc.min}〜\V{aadj.auc.max} | 事前 |  |
+| C21 | 自己回帰モデルの ℓ 全体の LDA は、ℓ^a（Δ_block と同じ情報）だけより分ける | `pca24_arlogp.R` → `out/arlogp/sym_anti.tsv` | 全体 \V{asa.full.cv.min}〜\V{asa.full.cv.max}；ℓ^a だけ \V{asa.anti.cv.min}〜\V{asa.anti.cv.max} | 事前 |  |
+| C22 | 計算し直した Δ_block は前の論文の計算の値と一致する | `pca24_arlogp.R` → `out/arlogp/compare.tsv`；`pca24_check_delta1.R` → `out/check_delta1.txt` | トークンあたりの差の中央値 \V{acmp.median.min}〜\V{acmp.median.max}；巡回の対比の AUC は小数3桁まで同じ（差の最大 \V{acmp.cyc.maxdiff}） | 照合 |  |
 
 ### 3.7 bert-base
 
 | 番号 | 主張 | 根拠 | 値 | 事前/探索 | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| C23 | bert-base は巡回の対比と m^s ではほとんど分けないが、σ の A を両端に置く効果は3つの MLM で最も大きい | `out/cyclic_dirs/cyclic_by_direction.tsv`、`out/meanlogp/sym_anti.tsv`、`adjacency.tsv`、`out/sigma_direction/sentence_effects.tsv` | 巡回の対比の AUC 0.50〜0.54；m^s 11次元 0.549；続く組の対比 +0.005（t 3.5）；A を両端に置く効果 −0.027（t −5.6） | 探索 | 前の論文で bert-base を MLM の議論から外した理由との関係を本文で書く |
+| C23 | bert-base は巡回の対比と m^s ではほとんど分けないが、σ の A を両端に置く効果は3つの MLM で最も大きい | `out/cyclic_dirs/cyclic_by_direction.tsv`、`out/meanlogp/sym_anti.tsv`、`adjacency.tsv`、`out/sigma_direction/sentence_effects.tsv` | 巡回の対比の AUC（ℓ_l2r、ℓ_r2l、σ、m）\V{cbd.auc.bert.min}〜\V{cbd.auc.bert.max}；m^s 11次元 \V{msa.sym_no_level.cv.bert}；続く組の対比 \V{madj.diff.bert}（t \V{madj.t.bert}）；A を両端に置く効果 \V{se.A.diff.bert}（t \V{se.A.t.bert}） | 探索 | 前の論文で bert-base を MLM の議論から外した理由との関係を本文で書く |
 
 ### 3.8 単語の重なりとの比較
 
 | 番号 | 主張 | 根拠 | 値 | 事前/探索 | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| C24 | 言語モデルを使わない単語の重なりの対比も因果の文章と非因果の文章を分けるが、その強さはコーパス群と文章を生成した大規模言語モデルで大きく違う | `pca24_overlap.R` → `out/overlap/overlap_effect.tsv` | AUC 全体 0.657；沙川 0.579、私たち 0.687、ChatGPT 0.987；生成元別 ChatGPT 0.987、Claude 0.794、Gemini 0.572、GPT54 0.505 | 探索 | |
-| C25 | 言語モデルの続く組の対比は、単語の重なりの対比と、文章の種類の中ではほとんど相関せず、重なりを除いても分ける | `pca24_overlap.R` → `out/overlap/versus_lm.tsv` | マスク言語モデル（m）：相関（因果、非因果）LLaDA 0.08、0.00；iLLaDA 0.08、−0.06；除いた後の AUC 0.696、0.759；z（言語モデル、重なり）14.6、9.3；17.7、8.9。自己回帰モデル（ℓ）：相関 −0.12〜0.06；除いた後の AUC 0.594〜0.645（除く前 0.613〜0.660）；z（言語モデル）7.6〜10.7 | 探索 | |
-| C26 | 単語の重なりがほとんど分けない生成元でも、言語モデルの続く組の対比は分ける | `pca24_overlap.R` → `out/overlap/versus_lm.tsv`（生成元別の行） | 重なりの AUC が GPT54 0.505、Gemini31 0.576、私たちのコーパスの Gemini 0.572 の生成元で、言語モデルの AUC は LLaDA 0.712、0.729、0.691；iLLaDA 0.741、0.748、0.793；自己回帰モデル 0.625〜0.689、0.625〜0.699、0.534〜0.633 | 探索 | |
-| C27 | ChatGPT のコーパスでは単語の重なりがほぼ完全に分けるので、言語モデルの対比が別に持つ分は小さい | `pca24_overlap.R` → `out/overlap/versus_lm.tsv`（chatgpt の行） | マスク言語モデル：除いた後の AUC 0.591、0.626；z 2.9、2.5。自己回帰モデル：除いた後の AUC 0.499〜0.550；z −1.0〜1.2（重なりのほかに持つ分はない） | 探索 | 限界にも書く |
-| C28 | 巡回の対比も単語の重なりでは説明されない | `pca24_overlap.R` → `out/overlap/versus_lm.tsv`（cyclic の行） | 除いた後の AUC：LLaDA の m 0.723、iLLaDA の m 0.748、自己回帰モデル 0.588〜0.700 | 探索 | |
+| C24 | 言語モデルを使わない単語の重なりの対比も因果の文章と非因果の文章を分けるが、その強さはコーパス群と文章を生成した大規模言語モデルで大きく違う | `pca24_overlap.R` → `out/overlap/overlap_effect.tsv` | AUC 全体 \V{ov.auc.all}；沙川 \V{ov.auc.sagawa}、私たち \V{ov.auc.ours}、ChatGPT \V{ov.auc.chatgpt}；生成元別 ChatGPT \V{ov.auc.gen.chatgpt}、Claude \V{ov.auc.gen.claude}、Gemini \V{ov.auc.gen.gemini}、GPT54 \V{ov.auc.gen.GPT54} | 探索 |  |
+| C25 | 言語モデルの続く組の対比は、単語の重なりの対比と、文章の種類の中ではほとんど相関せず、重なりを除いても分ける | `pca24_overlap.R` → `out/overlap/versus_lm.tsv` | マスク言語モデル（m）：相関（因果、非因果）LLaDA \V{vl.cor.causal.llada}、\V{vl.cor.noncausal.llada}；iLLaDA \V{vl.cor.causal.illada}、\V{vl.cor.noncausal.illada}；除いた後の AUC \V{vl.removed.llada}、\V{vl.removed.illada}；z（言語モデル、重なり）\V{vl.z_lm.llada}、\V{vl.z_overlap.llada}；\V{vl.z_lm.illada}、\V{vl.z_overlap.illada}。自己回帰モデル（ℓ）：相関 \V{vl.ar.cor.min}〜\V{vl.ar.cor.max}；除いた後の AUC \V{vl.ar.removed.min}〜\V{vl.ar.removed.max}（除く前 \V{vl.ar.auc.min}〜\V{vl.ar.auc.max}）；z（言語モデル）\V{vl.ar.z_lm.min}〜\V{vl.ar.z_lm.max} | 探索 |  |
+| C26 | 単語の重なりがほとんど分けない生成元でも、言語モデルの続く組の対比は分ける | `pca24_overlap.R` → `out/overlap/versus_lm.tsv`（生成元別の行） | 重なりの AUC が GPT54 \V{ov.auc.gen.GPT54}、Gemini31 \V{ov.auc.gen.Gemini31}、私たちのコーパスの Gemini \V{ov.auc.gen.gemini} の生成元で、言語モデルの AUC は LLaDA \V{vl.auc.GPT54.llada}、\V{vl.auc.Gemini31.llada}、\V{vl.auc.gemini.llada}；iLLaDA \V{vl.auc.GPT54.illada}、\V{vl.auc.Gemini31.illada}、\V{vl.auc.gemini.illada}；自己回帰モデル \V{vl.ar.auc.GPT54.min}〜\V{vl.ar.auc.GPT54.max}、\V{vl.ar.auc.Gemini31.min}〜\V{vl.ar.auc.Gemini31.max}、\V{vl.ar.auc.gemini.min}〜\V{vl.ar.auc.gemini.max} | 探索 |  |
+| C27 | ChatGPT のコーパスでは単語の重なりがほぼ完全に分けるので、言語モデルの対比が別に持つ分は小さい | `pca24_overlap.R` → `out/overlap/versus_lm.tsv`（chatgpt の行） | マスク言語モデル：除いた後の AUC \V{vl.chatgpt.removed.llada}、\V{vl.chatgpt.removed.illada}；z \V{vl.chatgpt.z_lm.llada}、\V{vl.chatgpt.z_lm.illada}。自己回帰モデル：除いた後の AUC \V{vl.ar.chatgpt.removed.min}〜\V{vl.ar.chatgpt.removed.max}；z \V{vl.ar.chatgpt.z_lm.min}〜\V{vl.ar.chatgpt.z_lm.max}（重なりのほかに持つ分はない） | 探索 | 限界にも書く |
+| C28 | 巡回の対比も単語の重なりでは説明されない | `pca24_overlap.R` → `out/overlap/versus_lm.tsv`（cyclic の行） | 除いた後の AUC：LLaDA の m \V{vl.cyc.removed.llada}、iLLaDA の m \V{vl.cyc.removed.illada}、自己回帰モデル \V{vl.ar.cyc.removed.min}〜\V{vl.ar.cyc.removed.max} | 探索 |  |
 
 ## 4. 議論
 
@@ -131,4 +131,5 @@
 ## 未決
 
 - 要旨に載せる主張と数値。
+- C8 の書き方：Δ_block では、平均の差の割合は [3,1] のほうが大きい（0.52〜0.98）が、判別（D と交差検証の AUC）は bert-base を除いて [2,1,1] のほうが強い（[3,1] は分散の約9割を持つが、その多くは因果と非因果の違いと関係しない）。σ では平均の差も判別も [4] と [3,1] が主（ただし iLLaDA は [2,1,1] だけの AUC が [3,1] だけとほぼ同じ）。主張をどちらの量で書くか。
 - C1、C2 の数値の恒等式の検査スクリプト（既存の自己テストを集めるか新しく作るか）。

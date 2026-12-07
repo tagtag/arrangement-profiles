@@ -341,7 +341,7 @@ block_sigma_fb.py の結果に並べ方ごとに保存してある ll_l2r と ll
 - 続く組の対比と重なりの対比の文章の種類の中の相関は小さい（因果 0.06 / 0.05 / 0.03 / 0.01 / −0.12、非因果 −0.03〜0.02）。重なりを除いても AUC 0.613 → 0.594、0.658 → 0.634、0.638 → 0.616、0.660 → 0.645、0.633 → 0.633。z（言語モデル）7.6〜10.7。
 - 重なりがほとんど分けない生成元でも分ける：GPT54 0.625〜0.689、Gemini31 0.625〜0.699、私たちのコーパスの Gemini 0.534〜0.633。
 - ChatGPT のコーパスでは、重なりのほかに持つ分はない（除いた後の AUC 0.499〜0.550、z −1.0〜1.2）。
-- 巡回の対比は重なりを除いても AUC 0.588〜0.700（z 6.6〜14.7）。
+- 巡回の対比は重なりを除いても AUC 0.587〜0.702（z 6.6〜14.8）。（2026-12-07 訂正：前は語尾を削った版の行を引いて 0.588〜0.700 と書いていた。修正表 R2）
 
 ## 古い表を残さない仕組み：paper/run_step.R、paper/check_fresh.R（2026-12-07）
 
@@ -358,8 +358,25 @@ block_sigma_fb.py の結果に並べ方ごとに保存してある ll_l2r と ll
 
 - steps.tsv の pca の出力を `out/sigma_*/` と書いたため out/sigma_direction/ と out/sigma_l2r_r2l/ まで pca の出力に数え、sigma_direction の実行で pca が STALE になった。pca の出力は sources.tsv の行の名前のフォルダだけ（`@pca_rows`）にし、2つの手順が同じファイルを出力にしたら check_fresh.R が止まるようにした。
 - sigma_direction の表が、前に計算ノード（cs08）で作ったものとログインノード（fe1）で作ったもので、15桁目と生成元の行の順だけ違った（行列の計算の最後の桁と、ロケールの並べ方の違い）。全スクリプト共通の write_tsv（pca24_sigma_direction.R）で数値を有効数字10桁に丸め、生成元と入力ファイルの並べ方をバイト順に固定した（pca24_run.R の source_files、pca24_sigma_direction.R、pca24_sigma_l2r_r2l.R、pca24_sigblk_decomp.R。round_df は pca24_sigma_direction.R に移した）。meanlogp の表9つと単語の重なりの表は手元で md5 が変わらないことを確かめた。cyclic_dirs の表は丸めで md5 が変わる（手元 cyclic_by_direction.tsv 1f9deaa3456ba3551b2535b737bb8844、mean_vs_l2r.tsv ac302fc5ed29c16947756b5b9878c9e6）。
+- pca24_cyclic.R だけは自分の write_tsv で書いていて丸めていなかったので、同じ丸めを入れた（2026-12-07、数値のマクロを作るときに全部の表の桁を調べて見つけた）。
 - 作り直した表が前のコミットと数値で同じかは `Rscript paper/compare_tables.R [--show] <表…>` で確かめる（SAME、ORDER = 並び順だけ、DIGITS = 差が列の最大の大きさの 1e-8 倍以内、CHANGED。行は数値でない列で対応させる）。差を列の最大の大きさで測るのは、0 になるべき値（Δ の対称な成分の分散、中心化した量の平均）は 1e-32 程度の丸めの雑音しか持たず、その値どうしの相対差は意味がないため（最初は値ごとの相対差で測り、delta の variance.tsv を CHANGED と出していた）。`--show` は基準を超えた数値を、行・列・前の値・新しい値で全部出す（引用した古い値を探して直すため）。
 - 丸めと並べ方を直して全部を走らせ直すと（化研 fe1）、交差検証の AUC（pca24_sigma_direction.R の isotypic.tsv と sym_anti.tsv、最大 0.006）とブートストラップの区間（pca24_cyclic.R の cyclic_contrast.tsv、最大 0.004）だけが本当に変わった。原因は、分割と再標本が行の位置で決まり（seed は固定）、行の順が入力ファイルの並べ方で変わっていたこと。2つのスクリプトとも、読み込んだ直後に文章を「コーパス|種類|番号」のバイト順に並べるようにした（pca24_cyclic_dirs.R と pca24_meanlogp.R はもともとそうしていた）。手元で、pca24_run.R で3行（sigma_LLaDA、delta_l2r_LLaDA、delta2A_gpt2）の出力を作り、vectors.tsv.gz の行をかき混ぜた写しと元とで2つのスクリプトの表12個がすべてバイト単位で一致することを確かめた（直す前の pca24_cyclic.R では cyclic_contrast.tsv が違った）。
+
+## 数値のマクロ：paper/make_numbers.R（2026-12-07）
+
+論文の数は打ち込まず、出力の表から名前で読む。paper/numbers_spec.tsv に1つの数につき1行（名前、表、行の選び方（R の式）、列、まとめ方（なし＝ちょうど1行、または min(x)、sum(x < 0) などの式）、書式（%.3f、%+.3f、%d、sciN）、成り立つべき条件、その数を使う主張の番号）。本文の LaTeX とあらすじ（paper/outline.md）では `\V{名前}` と書く。
+
+    Rscript paper/make_numbers.R --selftest
+    Rscript paper/make_numbers.R              # → paper/numbers.tex、numbers_values.tsv、claims_fp.tsv、outline_values.md
+    Rscript paper/make_numbers.R --check      # 書いてあるものが今の表と仕様から作るものと同じか（違えば終了コード 1）
+
+- 書く前に全部の行を確かめる：表と列があるか、選んだ行の数（まとめ方がなければちょうど1行）、NA でないか、書式、名前の重複。条件（例「9通りすべて負」は `v == length(x)`、ほかの数との比較は `V("名前")`）が崩れたら何も書かずに止まる。
+- 読む表を出力に持つ手順が check_fresh.R で STALE か NO STAMP なら止まる（--allow-stale で書くが numbers.tex の \numbersstatus が STALE になる。ページの下に出す予定）。
+- あらすじの検査：使われている名前がすべて定義されているか、主張 Cn の行で使う名前の仕様に Cn が書いてあるか、仕様にある主張の番号があらすじにあるか。
+- claims_fp.tsv は主張ごとに、その主張の数を表示する桁で並べたものの md5 の先頭8文字（指紋）。表示する桁が変わったときだけ変わる。本文の段落の `% claim: C16 @指紋` と比べる検査をこれから作る。
+- outline_values.md は outline.md の `\V{名前}` を今の値に置き換えたもの（手で直さない）。
+
+最初の仕様は 207 個（あらすじの値の列の数すべてと、言葉を支える条件の数）。作るときに見つかった引用の誤り2つは修正表 R2。
 
 ## ファイル
 
@@ -394,7 +411,7 @@ block_sigma_fb.py の結果に並べ方ごとに保存してある ll_l2r と ll
       R/pca24_sigblk_check.R   再計算の照合と、文ごとの和の表 blocks.tsv.gz
       R/pca24_sigblk_decomp.R  A の両端の効果を文ごと・部分ごとの寄与に分ける
       R/pca24_overlap.R    文どうしの単語の重なり（言語モデルを使わない対照）と、言語モデルの対比との比較
-      paper/               論文の準備：glossary.md（用語集）、outline.md（あらすじ：主張と根拠の対応表）、revisions.md（修正表：再計算ごとに変わった数値と引用の直し）、compare_tables.R（作り直した表と前のコミットの表の比較）、
+      paper/               論文の準備：glossary.md（用語集）、outline.md（あらすじ：主張と根拠の対応表）、revisions.md（修正表：再計算ごとに変わった数値と引用の直し）、numbers_spec.tsv・make_numbers.R（数値のマクロ。作るもの numbers.tex、numbers_values.tsv、claims_fp.tsv、outline_values.md）、compare_tables.R（作り直した表と前のコミットの表の比較）、
                            check_glossary.R（用語集そのものの検査）、check_terms.R（使わない言い方の検査）、
                            steps.tsv・fresh_lib.R・run_step.R・check_fresh.R（古い表を残さない仕組み）
       out/STAMPS/          run_step.R が書く、手順ごとの実行の記録

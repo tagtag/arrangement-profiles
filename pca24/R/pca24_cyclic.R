@@ -121,7 +121,10 @@ selftest <- function() {
   print(ok); if (!all(ok)) quit(status = 1); cat("selftest OK\n")
 }
 
-write_tsv <- function(x, f) write.table(x, f, sep = "\t", quote = FALSE, row.names = FALSE)
+write_tsv <- function(x, f) {                    # doubles to 10 significant digits, as in pca24_sigma_direction.R (the same table on every machine)
+  x[] <- lapply(x, function(v) if (is.double(v)) signif(v, 10) else v)
+  write.table(x, f, sep = "\t", quote = FALSE, row.names = FALSE)
+}
 
 main_cyc <- function() {
   a <- commandArgs(trailingOnly = TRUE)

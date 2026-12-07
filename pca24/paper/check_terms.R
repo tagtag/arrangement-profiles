@@ -41,13 +41,15 @@ mask <- function(s, fixed) {
 # names in code spans (`out/meanlogp/holdout.tsv`) are not prose
 strip_code_spans <- function(s) gsub("`[^`]*`", "``", s)
 strip_tex_comment <- function(s) sub("(^|[^\\\\])%.*$", "\\1", s)
+# number names (\V{cbd.auc.llada.l2r}, paper/numbers_spec.tsv) are identifiers, not prose
+strip_number_names <- function(s) gsub("\\\\V\\{[^}]*\\}", "\\\\V{}", s)
 
 check_file <- function(f, gl, lines = readLines(f, encoding = "UTF-8", warn = FALSE)) {
   lang <- if (grepl("\\.tex$", f)) "en" else "ja"
   ban <- gl$ban[gl$ban$lang == lang, ]
   out <- character()
   for (i in seq_along(lines)) {
-    s <- lines[i]; s <- if (lang == "en") strip_tex_comment(s) else strip_code_spans(s)
+    s <- lines[i]; s <- strip_number_names(if (lang == "en") strip_tex_comment(s) else strip_code_spans(s))
     s <- mask(s, if (lang == "en") gl$fixed_en else gl$fixed_ja)
     for (k in seq_len(nrow(ban))) {
       x <- ban$item[k]
@@ -66,12 +68,13 @@ selftest_terms <- function() {
     "| 1番目 | | the first place | x | y | 先頭、位置（文について）；slot |",
     "| L | L | L | x | y | |", "| 平均 | m | the mean | x | y | M；average |"))
   gl <- glossary_lists(g)
-  a <- check_file("x.md", gl, c("A を先頭に置く。", "先頭空白を付ける計算。", "水準が高い。", "位置の効果", "MLM の値", "M の値", "`out/先頭.tsv`"))
-  b <- check_file("x.tex", gl, c("the block-level entropy production", "the baseline is", "% the baseline in a comment", "a slot", "50\\% baseline"))
+  a <- check_file("x.md", gl, c("A を先頭に置く。", "先頭空白を付ける計算。", "水準が高い。", "位置の効果", "MLM の値", "M の値", "`out/先頭.tsv`", "AUC \\V{auc.level.l2r}"))
+  b <- check_file("x.tex", gl, c("the block-level entropy production", "the baseline is", "% the baseline in a comment", "a slot", "50\\% baseline", "AUC \\V{x.baseline} and a slot"))
   r <- c(ja_hit = any(grepl("x.md:1: '先頭'", a)), ja_masked = !any(grepl("x.md:2:", a)), ja_plain = any(grepl("x.md:3: '水準'", a)),
          ja_context_skipped = !any(grepl("x.md:4:", a)), latin_mask_whole_word = !any(grepl("x.md:5:", a)),
          latin_hit = any(grepl("x.md:6: 'M'", a)), code_span = !any(grepl("x.md:7:", a)), en_masked = !any(grepl("x.tex:1:", b)), en_hit = any(grepl("x.tex:2: 'baseline'", b)),
-         en_comment = !any(grepl("x.tex:3:", b)), en_slot = any(grepl("x.tex:4: 'slot'", b)), escaped_percent = any(grepl("x.tex:5: 'baseline'", b)))
+         en_comment = !any(grepl("x.tex:3:", b)), en_slot = any(grepl("x.tex:4: 'slot'", b)), escaped_percent = any(grepl("x.tex:5: 'baseline'", b)),
+         number_name_ja = !any(grepl("x.md:8:", a)), number_name_en = !any(grepl("x.tex:6: 'baseline'", b)) && any(grepl("x.tex:6: 'slot'", b)))
   print(r); if (!all(r)) quit(status = 1); cat("selftest OK\n")
 }
 
