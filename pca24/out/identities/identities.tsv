@@ -1,0 +1,32 @@
+check	part	source	n	value	limit	ok
+dimension	m_s	-	NA	12	12	TRUE
+symmetric and idempotent	m_s	-	NA	0	1e-12	TRUE
+dimension	m_a	-	NA	12	12	TRUE
+symmetric and idempotent	m_a	-	NA	0	1e-12	TRUE
+dimension	sigma_s	-	NA	12	12	TRUE
+symmetric and idempotent	sigma_s	-	NA	0	1e-12	TRUE
+dimension	sigma_a	-	NA	12	12	TRUE
+symmetric and idempotent	sigma_a	-	NA	0	1e-12	TRUE
+products of two different parts	all	-	NA	0	1e-12	TRUE
+sum of the four parts minus the identity	all	-	NA	0	1e-12	TRUE
+rank of the map to (Delta_l2r, Delta_r2l)	all	-	NA	24	24	TRUE
+map to (Delta_l2r, Delta_r2l) on the symmetric parts	m_s+sigma_s	-	NA	0	1e-12	TRUE
+map to (Delta_l2r, Delta_r2l) on the antisymmetric parts minus the map	m_a+sigma_a	-	NA	0	1e-12	TRUE
+48 values rebuilt from the four parts	all	sigma_LLaDA	1847	1.33226763e-15	1e-10	TRUE
+inner products of the four parts of a text (48-dimensional)	all	sigma_LLaDA	1847	5.963111949e-19	1e-10	TRUE
+Delta_l2r minus 2 l_l2r^a	Delta_l2r	sigma_LLaDA	1847	0	1e-10	TRUE
+m^a minus (Delta_l2r + Delta_r2l)/4	m_a	sigma_LLaDA	1847	4.440892099e-16	1e-10	TRUE
+sigma^a minus (Delta_l2r - Delta_r2l)/2	sigma_a	sigma_LLaDA	1847	0	1e-10	TRUE
+Delta_l2r minus the MLM Delta_block of the previous paper (PCA input)	Delta_l2r	sigma_LLaDA	1847	4.999561876e-11	1e-08	TRUE
+48 values rebuilt from the four parts	all	sigma_iLLaDA	1847	1.33226763e-15	1e-10	TRUE
+inner products of the four parts of a text (48-dimensional)	all	sigma_iLLaDA	1847	4.33680869e-19	1e-10	TRUE
+Delta_l2r minus 2 l_l2r^a	Delta_l2r	sigma_iLLaDA	1847	0	1e-10	TRUE
+m^a minus (Delta_l2r + Delta_r2l)/4	m_a	sigma_iLLaDA	1847	4.440892099e-16	1e-10	TRUE
+sigma^a minus (Delta_l2r - Delta_r2l)/2	sigma_a	sigma_iLLaDA	1847	0	1e-10	TRUE
+Delta_l2r minus the MLM Delta_block of the previous paper (PCA input)	Delta_l2r	sigma_iLLaDA	1847	4.999869962e-11	1e-08	TRUE
+48 values rebuilt from the four parts	all	sigma_bert-base	1847	8.881784197e-16	1e-10	TRUE
+inner products of the four parts of a text (48-dimensional)	all	sigma_bert-base	1847	1.734723476e-18	1e-10	TRUE
+Delta_l2r minus 2 l_l2r^a	Delta_l2r	sigma_bert-base	1847	0	1e-10	TRUE
+m^a minus (Delta_l2r + Delta_r2l)/4	m_a	sigma_bert-base	1847	4.440892099e-16	1e-10	TRUE
+sigma^a minus (Delta_l2r - Delta_r2l)/2	sigma_a	sigma_bert-base	1847	0	1e-10	TRUE
+Delta_l2r minus the MLM Delta_block of the previous paper (PCA input)	Delta_l2r	sigma_bert-base	1847	4.999723378e-11	1e-08	TRUE

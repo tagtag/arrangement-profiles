@@ -9,6 +9,16 @@ n.causal	out/sigma_direction/isotypic.tsv	grepl("^(sigma_|delta1_|delta_l2r_)", 
 n.noncausal	out/sigma_direction/isotypic.tsv	grepl("^(sigma_|delta1_|delta_l2r_)", source)	n	x[1] - sel$n_causal[1]	%d	all(x - sel$n_causal == v) && v + V("n.causal") == V("n.texts")	M1	
 ar.n.models	out/arlogp/compare.tsv		n_matched	length(x)	%d	all(x == V("n.texts")) && all(sel$n_new == V("n.texts"))	M2	every text recomputed for every autoregressive model
 blk.n.models	out/sigblk/compare.tsv		n_matched	length(x)	%d	all(x == V("n.texts"))	M4	every text recomputed token by token for every MLM
+id.dim	out/identities/identities.tsv	check == "dimension"	value	min(x)	%d	all(x == 12) && length(x) == 4 && all(sel$ok)	C1	each of the four parts is 12-dimensional
+id.algebra.dev	out/identities/identities.tsv	source == "-" & check %in% c("symmetric and idempotent", "products of two different parts", "sum of the four parts minus the identity")	value	max(x)	sci1	v < 1e-12 && all(sel$ok)	C1	projectors: symmetric, idempotent, mutually orthogonal, complete
+id.n.texts	out/identities/identities.tsv	check == "48 values rebuilt from the four parts"	n	x[1]	%d	all(x == V("n.texts")) && length(x) == 3	C1,C2	
+id.recon.max	out/identities/identities.tsv	check == "48 values rebuilt from the four parts"	value	max(x)	sci1	v < 1e-10 && all(sel$ok)	C1	
+id.inner.max	out/identities/identities.tsv	check == "inner products of the four parts of a text (48-dimensional)"	value	max(x)	sci1	v < 1e-10 && all(sel$ok)	C1	
+id.rank	out/identities/identities.tsv	check == "rank of the map to (Delta_l2r, Delta_r2l)"	value		%d	v == 24	C2	
+id.kernel.dev	out/identities/identities.tsv	check == "map to (Delta_l2r, Delta_r2l) on the symmetric parts"	value		sci1	v < 1e-12	C2	no Delta sees m^s or sigma^s
+id.ma.max	out/identities/identities.tsv	check == "m^a minus (Delta_l2r + Delta_r2l)/4"	value	max(x)	sci1	v < 1e-10 && all(sel$ok)	C2	
+id.sa.max	out/identities/identities.tsv	check == "sigma^a minus (Delta_l2r - Delta_r2l)/2"	value	max(x)	sci1	v < 1e-10 && all(sel$ok)	C2	
+id.delta.pca.max	out/identities/identities.tsv	check == "Delta_l2r minus the MLM Delta_block of the previous paper (PCA input)"	value	max(x)	sci1	v < 1e-8 && all(sel$ok) && length(x) == 3	C2	the PCA input is written to 10 significant digits
 pc4.cor.min	out/cyclic/pc4.tsv	group == "all" & grepl("^delta", source) & !source %in% c("delta_l2r_bert-base", "delta2B_gpt2", "delta2B_gpt2-medium", "delta2B_gpt2-large")	cor_PC4_cyclic	min(abs(x))	%.2f	all(sel$best_PC == 4)	C5	Delta rows other than the exceptions: PC4 is the PC closest to the cyclic pattern
 pc4.cor.max	out/cyclic/pc4.tsv	group == "all" & grepl("^delta", source) & !source %in% c("delta_l2r_bert-base", "delta2B_gpt2", "delta2B_gpt2-medium", "delta2B_gpt2-large")	cor_PC4_cyclic	max(abs(x))	%.2f		C5	
 pc4.cor.bert	out/cyclic/pc4.tsv	group == "all" & source == "delta_l2r_bert-base"	cor_PC4_cyclic	abs(x)	%.2f	sel$best_PC != 4	C5	

@@ -378,6 +378,18 @@ block_sigma_fb.py の結果に並べ方ごとに保存してある ll_l2r と ll
 
 最初の仕様は 207 個（あらすじの値の列の数すべてと、言葉を支える条件の数）。作るときに見つかった引用の誤り2つは修正表 R2。
 
+## 分け方の恒等式（主張 C1、C2）：pca24_identities.R（2026-12-07）
+
+    Rscript R/pca24_identities.R --selftest
+    Rscript paper/run_step.R identities       # → out/identities/（identities.tsv、log.txt）。前提は pca の手順（delta_l2r の PCA の入力を読む）
+
+1. 代数（データなし）：反転の行列 R、S = (I + R)/2、A = (I − R)/2、48次元 (ℓ_l2r, ℓ_r2l) の2つの半分を入れ替える E から、4つの部分の射影 (I+E)/2·S、(I+E)/2·A、(I−E)/2·S、(I−E)/2·A を作り、跡が12、対称、2乗しても同じ、互いの積が0、和が単位行列であることを確かめる。(ℓ_l2r, ℓ_r2l) → (Δ_l2r, Δ_r2l) の写像（両方の半分に 2A）は階数24で、2つの対称な部分の上で0（どの Δ からも m^s、σ^s は決まらない）。
+2. データ：3つの MLM の各1847件（sources.tsv の σ の行と同じ保存値、extract_dirs で読む、トークンあたり）で、48個の値を4つの部分から組み直した誤差、4つの部分の48次元での内積、Δ_l2r − 2ℓ_l2r^a、m^a − (Δ_l2r + Δ_r2l)/4、σ^a − (Δ_l2r − Δ_r2l)/2、Δ_l2r と delta_l2r の行の PCA の入力（pca24_run.R が前の論文のやり方で同じファイルから計算した MLM の Δ_block）の差を、文章ごとに比べる。
+
+自己テスト：代数がすべて成り立つこと、作りものの値で全部通ること、PCA の入力に 1e-6 の誤りを入れると見つかること、文章が欠けると止まること、反転の対応を一か所入れ替えると射影が成り立たなくなること（式が実装の言い換えではないことの確認）。
+
+手元での結果（31項目すべて成り立つ）：組み直しの誤差の最大 1e-15、内積の最大 2e-18、m^a と σ^a の差の最大 4e-16、Δ_l2r と PCA の入力の差の最大 5e-11（PCA の入力は有効数字10桁）。数値のマクロは id.* の10個（主張 C1、C2）。
+
 ## 論文の検査と組版：check_paper.R、stamp.R、build.R（2026-12-07）
 
 本文は paper/main.tex と節ごとの paper/sec_*.tex（abstract、intro、methods、results、discussion、limitations）。今はひな形（節の見出しと、あらすじの主張の番号のコメントだけ）。
@@ -448,6 +460,7 @@ send が止まるとき：pca24/paper に未コミットの変更がある、数
       R/pca24_sigblk_check.R   再計算の照合と、文ごとの和の表 blocks.tsv.gz
       R/pca24_sigblk_decomp.R  A の両端の効果を文ごと・部分ごとの寄与に分ける
       R/pca24_overlap.R    文どうしの単語の重なり（言語モデルを使わない対照）と、言語モデルの対比との比較
+      R/pca24_identities.R 分け方の恒等式（主張 C1、C2）を代数と保存値で確かめる
       paper/               論文の準備：glossary.md（用語集）、outline.md（あらすじ：主張と根拠の対応表）、revisions.md（修正表：再計算ごとに変わった数値と引用の直し）、numbers_spec.tsv・make_numbers.R（数値のマクロ。作るもの numbers.tex、numbers_values.tsv、claims_fp.tsv、outline_values.md）、main.tex・sec_*.tex（本文のひな形）、allowed_numbers.tsv（打ち込んでよい数の型と理由）、paper_lib.R・check_paper.R・stamp.R・build.R（段落の印、検査、印の付け替え、組版）、sync_overleaf.sh（Overleaf との同期）、compare_tables.R（作り直した表と前のコミットの表の比較）、
                            check_glossary.R（用語集そのものの検査）、check_terms.R（使わない言い方の検査）、
                            steps.tsv・fresh_lib.R・run_step.R・check_fresh.R（古い表を残さない仕組み）

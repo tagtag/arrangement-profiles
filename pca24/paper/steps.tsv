@@ -26,3 +26,4 @@ arlogp	R/pca24_arlogp.R		arlogp_run/;@sources:delta1_*;@meta	out/arlogp/	-
 sigblk_check	R/pca24_sigblk_check.R		sigblk_run/;@sources:sigma_*;@meta	out/sigblk/check.txt;out/sigblk/compare.tsv;out/sigblk/blocks.tsv.gz	-
 sigblk_decomp	R/pca24_sigblk_decomp.R		out/sigblk/blocks.tsv.gz	out/sigblk/decomp.tsv;out/sigblk/decomp_log.txt;out/sigblk/decomp_A.pdf	sigblk_check
 overlap	R/pca24_overlap.R		@sources:sigma_*;arlogp_run/;@meta	out/overlap/	-
+identities	R/pca24_identities.R		@sources:sigma_*;@meta;out/delta_l2r_LLaDA/vectors.tsv.gz;out/delta_l2r_iLLaDA/vectors.tsv.gz;out/delta_l2r_bert-base/vectors.tsv.gz	out/identities/	pca

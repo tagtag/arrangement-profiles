@@ -1,4 +1,6 @@
 claim	fingerprint	keys
+C1	238770ac	id.algebra.dev,id.dim,id.inner.max,id.n.texts,id.recon.max
+C2	031b1767	id.delta.pca.max,id.kernel.dev,id.ma.max,id.n.texts,id.rank,id.sa.max
 C5	fdceaaee	pc4.cor.2B.max,pc4.cor.2B.min,pc4.cor.bert,pc4.cor.max,pc4.cor.min
 C6	a3b37c59	cyc.auc.LLaDA,cyc.auc.Qwen3-4B,cyc.auc.bert,cyc.auc.gpt2,cyc.auc.gpt2-large,cyc.auc.gpt2-medium,cyc.auc.gpt2-xl,cyc.auc.iLLaDA
 C7	83ae427b	set.mid.1.max,set.mid.1.min,set.mid.2A.max,set.mid.2A.min,set.spread.max,set.spread.over.halfwidth
