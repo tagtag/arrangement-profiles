@@ -403,6 +403,18 @@ build.R はページの下に「commit（+ は未コミットの変更あり）/
 
 手元で、写しの木に試しの段落を入れて、印なし → 誤り、stamp --new → 通る、指紋を古くする → 誤り、stamp で付け替え → revisions.md に記録 → 通る、打ち込んだ数 → 誤り、を確かめた（モデル名の gpt2 などの数字は allowed_numbers.tsv に名前として入れた）。
 
+## Overleaf との同期：paper/sync_overleaf.sh（2026-12-07）
+
+Overleaf のプロジェクトは GitHub の tagtag/LLM_paper_2（private、Overleaf の GitHub 同期で作ったもの）とつながっている。このリポジトリが正本で、LLM_paper_2 には LaTeX 一式（main.tex、sec_*.tex、refs.bib、fig/、と生成物の numbers.tex、build_info.tex）だけを送る。sigma-order の歴史や R、出力の表は送らない。化研の clone は ~/LLM2/LLM_paper_2（$OVERLEAF_DIR で変えられる）。Overleaf は自動では同期しないので、送ったあとは Overleaf の Integrations → GitHub で GitHub からの変更を取り込み、Overleaf で直したら同じ画面の Push Overleaf changes to GitHub で GitHub に上げてから fetch する。
+
+    bash paper/sync_overleaf.sh status          # pca24/paper と GitHub の違い、最後に送ったもの、そのあとの Overleaf のコミット
+    bash paper/sync_overleaf.sh send [--first]  # 数値のマクロと検査（build.R）→ clone に写す → "pca24 <commit>: <件名>" でコミット → push
+    bash paper/sync_overleaf.sh fetch           # 最後に送ったあとの Overleaf の直しを pca24/paper 用のパッチに（/tmp/overleaf_edits.patch）
+
+send が止まるとき：pca24/paper に未コミットの変更がある、数値のマクロか表が新しくない（make_numbers.R --check）、最後に送ったあとに Overleaf の直しが GitHub にあって、まだ取り込んでいない、Overleaf で生成物（numbers.tex、build_info.tex）が直された、clone に変更がある。最初の1回は --first（Overleaf の最初の main.tex を置き換える）。取り込んだことは、fetch が示すコミットのメッセージの「overleaf <GitHub のコミット>」で send に伝わる（取り込んだあとさらに直しても送れる）。Overleaf での直しは、パッチを当てて check_paper.R を通し（段落の印、\V{名前}）、コミットしてから送る。
+
+手元で、偽の GitHub（bare リポジトリ）と Overleaf 役の clone で確かめた：--first なしは止まる → --first で9ファイル → Overleaf 役が sec_intro.tex に段落を足して push → send は止まる → fetch のパッチを当てる → check_paper.R が印のない段落を出す → 印を付けて「overleaf <コミット>」でコミット → send が Overleaf のコミットの上に送れる → Overleaf 役が numbers.tex を直すと send は止まり、fetch はパッチから外して警告する。
+
 ## ファイル
 
     pca24/
@@ -436,7 +448,7 @@ build.R はページの下に「commit（+ は未コミットの変更あり）/
       R/pca24_sigblk_check.R   再計算の照合と、文ごとの和の表 blocks.tsv.gz
       R/pca24_sigblk_decomp.R  A の両端の効果を文ごと・部分ごとの寄与に分ける
       R/pca24_overlap.R    文どうしの単語の重なり（言語モデルを使わない対照）と、言語モデルの対比との比較
-      paper/               論文の準備：glossary.md（用語集）、outline.md（あらすじ：主張と根拠の対応表）、revisions.md（修正表：再計算ごとに変わった数値と引用の直し）、numbers_spec.tsv・make_numbers.R（数値のマクロ。作るもの numbers.tex、numbers_values.tsv、claims_fp.tsv、outline_values.md）、main.tex・sec_*.tex（本文のひな形）、allowed_numbers.tsv（打ち込んでよい数の型と理由）、paper_lib.R・check_paper.R・stamp.R・build.R（段落の印、検査、印の付け替え、組版）、compare_tables.R（作り直した表と前のコミットの表の比較）、
+      paper/               論文の準備：glossary.md（用語集）、outline.md（あらすじ：主張と根拠の対応表）、revisions.md（修正表：再計算ごとに変わった数値と引用の直し）、numbers_spec.tsv・make_numbers.R（数値のマクロ。作るもの numbers.tex、numbers_values.tsv、claims_fp.tsv、outline_values.md）、main.tex・sec_*.tex（本文のひな形）、allowed_numbers.tsv（打ち込んでよい数の型と理由）、paper_lib.R・check_paper.R・stamp.R・build.R（段落の印、検査、印の付け替え、組版）、sync_overleaf.sh（Overleaf との同期）、compare_tables.R（作り直した表と前のコミットの表の比較）、
                            check_glossary.R（用語集そのものの検査）、check_terms.R（使わない言い方の検査）、
                            steps.tsv・fresh_lib.R・run_step.R・check_fresh.R（古い表を残さない仕組み）
       out/STAMPS/          run_step.R が書く、手順ごとの実行の記録
