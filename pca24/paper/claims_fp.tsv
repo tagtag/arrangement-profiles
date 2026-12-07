@@ -2,7 +2,7 @@ claim	fingerprint	keys
 C5	fdceaaee	pc4.cor.2B.max,pc4.cor.2B.min,pc4.cor.bert,pc4.cor.max,pc4.cor.min
 C6	a3b37c59	cyc.auc.LLaDA,cyc.auc.Qwen3-4B,cyc.auc.bert,cyc.auc.gpt2,cyc.auc.gpt2-large,cyc.auc.gpt2-medium,cyc.auc.gpt2-xl,cyc.auc.iLLaDA
 C7	83ae427b	set.mid.1.max,set.mid.1.min,set.mid.2A.max,set.mid.2A.min,set.spread.max,set.spread.over.halfwidth
-C8	472d9a1c	iso.211.cv.Qwen3-4B,iso.31.cv.Qwen3-4B,iso.full.cv.Qwen3-4B,iso.sigma.dshare.4.31.min
+C8	ef20a7c0	iso.211.cv.Qwen3-4B,iso.31.cv.Qwen3-4B,iso.delta.211gt31.n,iso.delta.d31.max,iso.delta.d31.min,iso.delta.n,iso.delta.var31.max,iso.delta.var31.min,iso.full.cv.Qwen3-4B,iso.sigma.211.cv.illada,iso.sigma.31.cv.illada,iso.sigma.best.n,iso.sigma.dshare.4.31.min,iso.sigma.n
 C9	9f580d0b	cbd.auc.illada.l2r,cbd.auc.illada.mean,cbd.auc.illada.r2l,cbd.auc.illada.sigma,cbd.auc.llada.l2r,cbd.auc.llada.mean,cbd.auc.llada.r2l,cbd.auc.llada.sigma,cbd.meancausal.llada.l2r,cbd.meancausal.llada.r2l
 C10	d4bb51ff	mvl.ci_hi.illada,mvl.ci_hi.llada,mvl.ci_lo.illada,mvl.ci_lo.llada,mvl.ci_lo.sets.min,mvl.diff.illada,mvl.diff.llada
 C11	3c052fb1	ho.11.ours2sag.bert,ho.11.ours2sag.illada,ho.11.ours2sag.llada,ho.11.p.max,ho.11.sag2ours.bert,ho.11.sag2ours.illada,ho.11.sag2ours.llada,ho.anti.illada.max,ho.anti.illada.min,ho.level.bert.sag2chatgpt

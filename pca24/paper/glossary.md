@@ -110,6 +110,8 @@
 | 対称群 S_4 | S_4 | symmetric group S_4 | 4つの文の並べ方全体のなす群 | 一般（数学） | |
 | S_4 の成分 | [4]、[3,1]、[2,2]、[2,1,1]、[1,1,1,1] | isotypic component | 24次元の空間を、並べ方の付け替えで互いに混ざらない5つの部分空間に分けたもの（Diaconis 1988）。次元は 1、9、4、9、1 | 一般（数学） | 既約成分；irreducible component, irrep |
 | 一次の成分、二次の成分 | [3,1]；[2,2] と [2,1,1] | first-order component; second-order components | 一次 = どの文が何番目に来るかで決まる部分。二次 = 二つの文の組と二つの番目の組で決まる部分のうち、一次で説明できない部分。本文で意味を説明する | 今回 | linear component, pairwise component |
+| 成分の分散の割合 | | variance share of a component | 文章ごとの並べ方のベクトルから全文章の平均を引いたものの2乗和のうち、その S_4 の成分に入る割合 | 今回 | |
+| 成分の平均の差の割合 | | mean-difference share of a component | 因果の文章の平均と非因果の文章の平均の差（24次元のベクトル）の長さの2乗のうち、その S_4 の成分に入る割合 | 今回 | |
 | 二次の部分（隣り合うことの効果の） | | second-order part of the adjacency effect | 隣り合うことの効果を、並べ方のベクトルの [2,2] の成分だけから求めたもの。どの文が何番目に来るかの効果を含まない。組とその残りの組（AB と CD、BC と AD、AC と BD）は同じ値になる | 今回 | 位置の効果を除いた部分；position-free part |
 | 一次の対比 | | first-order contrasts | 一次の成分を「文の一次・二次・三次の対比」×「番目の一次・二次・三次の対比」の9つの直交する基底で表したもの。文の二次 × 番目の二次 = 端の文が両端、中の文が真ん中 | 今回 | item_quad × pos_quad；polynomial coefficients |
 | 文の一次・二次・三次の対比 | | the linear, quadratic and cubic contrasts over sentences A–D | 書かれた順の番号 1〜4 についての直交多項式の対比 | 今回 | item contrast |

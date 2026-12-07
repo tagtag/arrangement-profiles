@@ -30,6 +30,16 @@ iso.211.cv.Qwen3-4B	0.746	0.7463873547	1	C8	out/sigma_direction/isotypic.tsv
 iso.31.cv.Qwen3-4B	0.599	0.5990701329	1	C8	out/sigma_direction/isotypic.tsv
 iso.full.cv.Qwen3-4B	0.758	0.7581564475	1	C8	out/sigma_direction/isotypic.tsv
 iso.sigma.dshare.4.31.min	0.95	0.9481220606	6	C8	out/sigma_direction/isotypic.tsv
+iso.delta.n	8	8	8	C8	out/sigma_direction/isotypic.tsv
+iso.delta.211gt31.n	7	7	8	C8	out/sigma_direction/isotypic.tsv
+iso.delta.var31.min	0.85	0.8493646945	8	C8	out/sigma_direction/isotypic.tsv
+iso.delta.var31.max	0.93	0.9293699811	8	C8	out/sigma_direction/isotypic.tsv
+iso.delta.d31.min	0.52	0.5200895629	8	C8	out/sigma_direction/isotypic.tsv
+iso.delta.d31.max	0.98	0.9785181631	8	C8	out/sigma_direction/isotypic.tsv
+iso.sigma.n	3	3	15	C8	out/sigma_direction/isotypic.tsv
+iso.sigma.best.n	3	3	15	C8	out/sigma_direction/isotypic.tsv
+iso.sigma.211.cv.illada	0.568	0.5682653815	1	C8	out/sigma_direction/isotypic.tsv
+iso.sigma.31.cv.illada	0.571	0.5711290909	1	C8	out/sigma_direction/isotypic.tsv
 cbd.auc.llada.l2r	0.734	0.7344121199	1	C9	out/cyclic_dirs/cyclic_by_direction.tsv
 cbd.auc.llada.r2l	0.697	0.6966768682	1	C9	out/cyclic_dirs/cyclic_by_direction.tsv
 cbd.auc.llada.sigma	0.519	0.5194674077	1	C9	out/cyclic_dirs/cyclic_by_direction.tsv

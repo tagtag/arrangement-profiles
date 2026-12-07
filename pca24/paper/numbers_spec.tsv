@@ -32,6 +32,16 @@ iso.211.cv.Qwen3-4B	out/sigma_direction/isotypic.tsv	source == "delta1_Qwen3-4B"
 iso.31.cv.Qwen3-4B	out/sigma_direction/isotypic.tsv	source == "delta1_Qwen3-4B" & component == "[3,1]"	only_AUC_cv		%.3f		C8	
 iso.full.cv.Qwen3-4B	out/sigma_direction/isotypic.tsv	source == "delta1_Qwen3-4B" & component == "[2,1,1]"	full_AUC_cv		%.3f		C8	
 iso.sigma.dshare.4.31.min	out/sigma_direction/isotypic.tsv	grepl("^sigma_", source) & component %in% c("[4]", "[3,1]")	d_share	min(tapply(x, sel$source, sum))	%.2f	v > 0.9	C8	share of the squared mean difference in [4] and [3,1], smallest over the three MLMs
+iso.delta.n	out/sigma_direction/isotypic.tsv	grepl("^(delta1_|delta_l2r_)", source) & component == "[2,1,1]"	only_AUC_cv	length(x)	%d		C8	Delta_block rows: setting 1 and the three MLMs
+iso.delta.211gt31.n	out/sigma_direction/isotypic.tsv	grepl("^(delta1_|delta_l2r_)", source) & component == "[2,1,1]"	only_AUC_cv	sum(x > tab$only_AUC_cv[tab$component == "[3,1]"][match(sel$source, tab$source[tab$component == "[3,1]"])] & sel$only_D > tab$only_D[tab$component == "[3,1]"][match(sel$source, tab$source[tab$component == "[3,1]"])])	%d	setequal(sel$source[!(x > tab$only_AUC_cv[tab$component == "[3,1]"][match(sel$source, tab$source[tab$component == "[3,1]"])] & sel$only_D > tab$only_D[tab$component == "[3,1]"][match(sel$source, tab$source[tab$component == "[3,1]"])])], "delta_l2r_bert-base")	C8	rows where [2,1,1] alone has a larger cross-validated AUC and a larger D than [3,1] alone; the only exception is bert-base
+iso.delta.var31.min	out/sigma_direction/isotypic.tsv	grepl("^(delta1_|delta_l2r_)", source) & component == "[3,1]"	var_share	min(x)	%.2f	v > 0.8	C8	variance share of [3,1] in Delta_block
+iso.delta.var31.max	out/sigma_direction/isotypic.tsv	grepl("^(delta1_|delta_l2r_)", source) & component == "[3,1]"	var_share	max(x)	%.2f		C8	
+iso.delta.d31.min	out/sigma_direction/isotypic.tsv	grepl("^(delta1_|delta_l2r_)", source) & component == "[3,1]"	d_share	min(x)	%.2f	v > 0.5	C8	mean-difference share of [3,1] in Delta_block: more than half in every row
+iso.delta.d31.max	out/sigma_direction/isotypic.tsv	grepl("^(delta1_|delta_l2r_)", source) & component == "[3,1]"	d_share	max(x)	%.2f		C8	
+iso.sigma.n	out/sigma_direction/isotypic.tsv	grepl("^sigma_", source)	only_AUC_cv	length(unique(sel$source))	%d		C8	
+iso.sigma.best.n	out/sigma_direction/isotypic.tsv	grepl("^sigma_", source)	only_AUC_cv	sum(tapply(seq_along(x), sel$source, function(i) sel$component[i][which.max(x[i])] %in% c("[4]", "[3,1]")))	%d	v == length(unique(sel$source))	C8	sigma: the component with the largest cross-validated AUC alone is [4] or [3,1] in every MLM
+iso.sigma.211.cv.illada	out/sigma_direction/isotypic.tsv	source == "sigma_iLLaDA" & component == "[2,1,1]"	only_AUC_cv		%.3f		C8	
+iso.sigma.31.cv.illada	out/sigma_direction/isotypic.tsv	source == "sigma_iLLaDA" & component == "[3,1]"	only_AUC_cv		%.3f		C8	
 cbd.auc.llada.l2r	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "l2r"	AUC		%.3f		C9	
 cbd.auc.llada.r2l	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "r2l"	AUC		%.3f		C9	
 cbd.auc.llada.sigma	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "sigma"	AUC		%.3f		C9	

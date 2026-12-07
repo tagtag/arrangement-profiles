@@ -9,8 +9,9 @@
 #   rows       an R expression on the table's columns that selects rows (empty: every row)
 #   column     the column the number is read from
 #   agg        empty: exactly one row must be selected, and the number is its value.
-#              Otherwise an R expression of x (the selected values of the column) and sel
-#              (the selected rows), e.g. min(x), max(abs(x)), sum(x < 0), length(x).
+#              Otherwise an R expression of x (the selected values of the column), sel
+#              (the selected rows) and tab (the whole table), e.g. min(x), max(abs(x)),
+#              sum(x < 0), length(x), or a comparison with other rows of the same table.
 #   format     a sprintf format (%.3f, %+.3f, %.1f, %d) or sciN (N significant digits,
 #              written as 1.7e-6 / 1.7\times10^{-6})
 #   condition  empty, or an R expression that must be TRUE: of x, sel, v (the number),
@@ -105,7 +106,7 @@ build_numbers <- function(root, spec) {
     if (!length(x)) { add_err(k, "no row selected"); next }
     if (anyNA(x)) { add_err(k, "a selected value is NA"); next }
     if (!nzchar(s$agg)) { if (length(x) != 1) { add_err(k, sprintf("%d rows selected, but no agg", length(x))); next }; v <- x }
-    else { v <- tryCatch(eval(parse(text = s$agg), list(x = x, sel = sel), env0), error = function(e) e)
+    else { v <- tryCatch(eval(parse(text = s$agg), list(x = x, sel = sel, tab = tab), env0), error = function(e) e)
       if (inherits(v, "error")) { add_err(k, paste("agg:", conditionMessage(v))); next } }
     if (!is.numeric(v) && !is.logical(v) || length(v) != 1 || !is.finite(v)) { add_err(k, "the number is not one finite value"); next }
     v <- as.numeric(v)
@@ -239,7 +240,8 @@ selftest_numbers <- function() {
              mk(key = "d.a", table = "out/s1/t.tsv", rows = 'model == "a" & group == "all"', column = "diff", format = "%+.3f"),
              mk(key = "d.tiny", table = "out/s1/t.tsv", rows = 'model == "b" & group == "x"', column = "diff", format = "%.3f"),
              mk(key = "p.b", table = "out/s1/t.tsv", rows = 'model == "b" & group == "all"', column = "p", format = "sci2"),
-             mk(key = "span", table = "out/s1/t.tsv", column = "AUC", agg = "max(sel$AUC - sel$diff)", format = "%.3f")))
+             mk(key = "span", table = "out/s1/t.tsv", column = "AUC", agg = "max(sel$AUC - sel$diff)", format = "%.3f"),
+             mk(key = "vs.other", table = "out/s1/t.tsv", rows = 'group == "x"', column = "AUC", agg = 'sum(x < tab$AUC[tab$group == "all"][match(sel$model, tab$model[tab$group == "all"])])', format = "%d")))
   v <- setNames(r$values$value, r$values$key); lx <- setNames(r$values$latex, r$values$key)
   ok["agg_min"] <- identical(v[["auc.min"]], "0.550")
   ok["agg_count"] <- identical(v[["n.neg"]], "3")
@@ -247,6 +249,7 @@ selftest_numbers <- function() {
   ok["no_minus_on_zero"] <- identical(v[["d.tiny"]], "0.000")
   ok["sci"] <- identical(v[["p.b"]], "1.0e-6") && identical(lx[["p.b"]], "\\ensuremath{1.0\\times10^{-6}}")
   ok["agg_uses_rows"] <- identical(v[["span"]], "0.751")
+  ok["agg_uses_table"] <- identical(v[["vs.other"]], "2")
   ok["condition_holds"] <- !length(run(mk(key = "k", table = "out/s1/t.tsv", rows = 'group == "all"', column = "diff", agg = "max(x)", format = "%.3f", condition = "all(x < 0)"))$errors)
   ok["condition_fails"] <- any(grepl("condition does not hold", run(mk(key = "k", table = "out/s1/t.tsv", column = "diff", agg = "max(x)", format = "%.3f", condition = "all(x < 0)"))$errors))
   ok["condition_other_key"] <- !length(run(S(one, mk(key = "auc.b", table = "out/s1/t.tsv", rows = 'model == "b" & group == "all"', column = "AUC", format = "%.3f", condition = 'v > V("auc.a")')))$errors) &&
