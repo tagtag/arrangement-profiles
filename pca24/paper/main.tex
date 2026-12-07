@@ -1,0 +1,37 @@
+% main.tex -- the paper.  Build with  Rscript paper/build.R  (numbers, checks, then LaTeX);
+% Overleaf compiles the same files.  The sections are in sec_*.tex; numbers are \V{name}
+% (paper/numbers_spec.tsv -> paper/make_numbers.R -> numbers.tex).
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{numbers.tex}
+\InputIfFileExists{build_info.tex}{}{\newcommand*{\buildfooter}{not built with paper/build.R}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand*{\buildfoot}{\thepage\\[1pt]{\scriptsize\buildfooter}}   % page number, and under it the build line
+\fancyfoot[C]{\buildfoot}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\buildfoot}}
+\setlength{\footskip}{36pt}
+
+\title{(title to be decided)}
+\author{Y.-H. Taguchi\\Department of Physics, Chuo University, Tokyo, Japan}
+\date{}
+
+\begin{document}
+\maketitle
+\input{sec_abstract}
+\input{sec_intro}
+\input{sec_methods}
+\input{sec_results}
+\input{sec_discussion}
+\input{sec_limitations}
+\end{document}

@@ -1,0 +1,10 @@
+# allowed_numbers.tsv -- numbers that may be typed into paper/sec_*.tex; every other number is \V{name}.
+# One Perl regex per row (removed from the text before the check) and why it is not data.
+# Add a row only with a reason; integers inside math ($...$, equations) are allowed anyway.
+pattern	reason
+\[[0-9](,[0-9])*\]	labels of the S_4 components, such as [3,1] and [2,1,1]
+S_\{?4\}?	the symmetric group S_4
+\b(24|48)\b	the 24 arrangements of four sentences, and the 48 values of a masked language model (fixed by the design)
+\b(1|3|4|9|11|12|24)-dimensional\b	dimensions of subspaces of the 24-dimensional space (fixed by the design)
+\b(gpt2(-medium|-large|-xl)?|Qwen3-4B(-Base)?|i?LLaDA-8B(-Base)?)\b	names of the language models
+\b(GPT54|GPT56|Gemini31|Opus46|Fable5)\b	names of the large language models that generated the Sagawa corpora

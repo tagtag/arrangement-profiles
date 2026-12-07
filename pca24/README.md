@@ -378,6 +378,31 @@ block_sigma_fb.py の結果に並べ方ごとに保存してある ll_l2r と ll
 
 最初の仕様は 207 個（あらすじの値の列の数すべてと、言葉を支える条件の数）。作るときに見つかった引用の誤り2つは修正表 R2。
 
+## 論文の検査と組版：check_paper.R、stamp.R、build.R（2026-12-07）
+
+本文は paper/main.tex と節ごとの paper/sec_*.tex（abstract、intro、methods、results、discussion、limitations）。今はひな形（節の見出しと、あらすじの主張の番号のコメントだけ）。
+
+段落の印（TeX のコメント、paper/paper_lib.R の冒頭に説明）：
+
+    % claim: C16 @3f9a1b2c        この段落は主張 C16 を述べる。@ は C16 の数を表示する桁で並べたものの指紋（paper/claims_fp.tsv）
+    % claim: C9 @9f580d0b, C10 @d4bb51ff
+    % claim: -                    主張を述べない段落（つなぎ）
+    % src: R/pca24_meanlogp.R adjacency_per_text @a1b2c3d4
+                                  Methods の段落が書き起こしたコード（pca24/ からのパスと関数。- はファイル全体）。@ はその関数の本文の md5 の先頭8文字
+    % src: -                      コードによらない Methods の段落
+
+    Rscript paper/check_paper.R [--final]     # 検査を全部（下の1〜9）。誤りがあれば終了コード 1
+    Rscript paper/stamp.R sec_results.tex:42 --note "読み直した"   # 読み直したあとに印を付け替え、paper/revisions.md に記録
+    Rscript paper/stamp.R --claim C16          # C16 の印のある段落を全部
+    Rscript paper/stamp.R --new                # 指紋や md5 がまだない印だけ（書いたばかりの段落。記録しない）
+    Rscript paper/build.R [--final]            # 数値のマクロ → 検査 → LaTeX（paper/build/main.pdf）
+
+check_paper.R の検査：(1) 用語集、(2) 使わない言い方（outline.md、revisions.md、sec_*.tex）、(3) 古い表（check_fresh.R）、(4) 数値のマクロが今の表と仕様のとおりか（make_numbers.R --check）、(5) sec_*.tex の `\V{名前}` が定義されているか、(6) 打ち込んだ数（paper/allowed_numbers.tsv の型と理由に当たるもの、数式の中の整数は許す）、(7) 文のある段落に % claim: があるか、主張があらすじにあるか、指紋が今の値のものか、段落の `\V{名前}` がその段落の主張のものか、(8) sec_methods.tex の段落に % src: があるか、ファイルと関数があるか、md5 が今のものか、(9) どの段落も述べていない主張（ふだんは NOTE、--final では誤り）。
+
+build.R はページの下に「commit（+ は未コミットの変更あり）/ numbers fresh か STALE / checks passed か FAILED / 日付」を印刷する（paper/build_info.tex、コミットしない）。--final は、古い表、検査の誤り、本文のない主張、未コミットの変更のどれかがあれば LaTeX の前で止まる。latexmk がない計算機では build_info.tex だけ書く（Overleaf で組む）。
+
+手元で、写しの木に試しの段落を入れて、印なし → 誤り、stamp --new → 通る、指紋を古くする → 誤り、stamp で付け替え → revisions.md に記録 → 通る、打ち込んだ数 → 誤り、を確かめた（モデル名の gpt2 などの数字は allowed_numbers.tsv に名前として入れた）。
+
 ## ファイル
 
     pca24/
@@ -411,7 +436,7 @@ block_sigma_fb.py の結果に並べ方ごとに保存してある ll_l2r と ll
       R/pca24_sigblk_check.R   再計算の照合と、文ごとの和の表 blocks.tsv.gz
       R/pca24_sigblk_decomp.R  A の両端の効果を文ごと・部分ごとの寄与に分ける
       R/pca24_overlap.R    文どうしの単語の重なり（言語モデルを使わない対照）と、言語モデルの対比との比較
-      paper/               論文の準備：glossary.md（用語集）、outline.md（あらすじ：主張と根拠の対応表）、revisions.md（修正表：再計算ごとに変わった数値と引用の直し）、numbers_spec.tsv・make_numbers.R（数値のマクロ。作るもの numbers.tex、numbers_values.tsv、claims_fp.tsv、outline_values.md）、compare_tables.R（作り直した表と前のコミットの表の比較）、
+      paper/               論文の準備：glossary.md（用語集）、outline.md（あらすじ：主張と根拠の対応表）、revisions.md（修正表：再計算ごとに変わった数値と引用の直し）、numbers_spec.tsv・make_numbers.R（数値のマクロ。作るもの numbers.tex、numbers_values.tsv、claims_fp.tsv、outline_values.md）、main.tex・sec_*.tex（本文のひな形）、allowed_numbers.tsv（打ち込んでよい数の型と理由）、paper_lib.R・check_paper.R・stamp.R・build.R（段落の印、検査、印の付け替え、組版）、compare_tables.R（作り直した表と前のコミットの表の比較）、
                            check_glossary.R（用語集そのものの検査）、check_terms.R（使わない言い方の検査）、
                            steps.tsv・fresh_lib.R・run_step.R・check_fresh.R（古い表を残さない仕組み）
       out/STAMPS/          run_step.R が書く、手順ごとの実行の記録
