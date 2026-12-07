@@ -1,0 +1,43 @@
+# model=gpt2-xl (causal)  corpus=fixed_text_graphcorpus_gpt.json  max_perms=24  shard=0/1  rearrange=text  prefix_space=True
+#   causal 10/79  (7s)
+#   causal 20/79  (13s)
+#   causal 30/79  (19s)
+#   causal 40/79  (25s)
+#   causal 50/79  (31s)
+#   causal 60/79  (36s)
+#   causal 70/79  (42s)
+# done causal: 79 texts
+#   noncausal 10/80  (53s)
+#   noncausal 20/80  (59s)
+#   noncausal 30/80  (65s)
+#   noncausal 40/80  (70s)
+#   noncausal 50/80  (76s)
+#   noncausal 60/80  (81s)
+#   noncausal 70/80  (87s)
+#   noncausal 80/80  (93s)
+# done noncausal: 80 texts
+
+============================================================================================
+Written block order among all block orders: gpt2-xl (causal), fixed_text_graphcorpus_gpt.json
+  159/159 texts enumerated exactly
+  percentile: 0.50 = indistinguishable from an arbitrary order, 1.00 = the most forward-costly of them all
+============================================================================================
+group          n   med pct  mean pct    med z  strict max  med sigma   med max
+causal        79    0.7708    0.6870    0.815       12.7%    0.09892   0.22689
+noncausal     80    0.6042    0.5312    0.330        5.0%    0.02786   0.17962
+
+measure                med causal  med noncaus        r           p
+percentile_written         0.7708       0.6042   0.3269   3.670e-04
+z_written                  0.8147       0.3295   0.3421   1.975e-04
+sigma_written              0.0989       0.0279   0.3829   3.092e-05
+
+============================================================================================
+Reading
+============================================================================================
+  The authored order ranks HIGHER among arbitrary block
+  orders for causal texts than for non-causal ones.  Within
+  a text, with length and vocabulary held fixed, sigma
+  responds to causal order specifically.
+
+# wrote /workspace/arlogp_send/runpod_arlogp/results_arlogp/blkord_gpt2-xl__graphcorpus_gpt__0-1.json.tmp.0  (93s)
+output check ok: 159 records with 24 Delta and 24 log P, max |Delta - from logp| 0.0e+00

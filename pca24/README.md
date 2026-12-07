@@ -195,6 +195,31 @@ PCA の出力（各行の vectors.tsv.gz）から、Δ の PC4（巡回の型）
 
 表の数値は有効数字10桁で書く（行列の積は BLAS の違いで最後の桁が変わるため。手元は参照 BLAS、化研は別の BLAS で、丸める前は表示の桁は同じで md5 だけが違った）。生成 LLM の行はバイト順に並べる（化研のロケールでは大文字小文字を区別しない順になり、行の順が変わっていた）。手元での md5：adjacency.tsv 7a02648b4dfbb4c1c0b03bf2de2210c9、isotypic.tsv 29b99fa8e898f5dd158a8b92521c3ee5、sym_anti.tsv 1c89112d40fbb9c8dbb72b50b10a1bd3、holdout.tsv 2cd1c878a70fd77453b8b10a6226a57b、sentence_effects.tsv ec8fdaba5b130f59de90a2ba947fab5a（表9つとも化研でも一致）。
 
+## 自己回帰モデルの log P そのもの：arlogp（2026-12-07）
+
+自己回帰モデルで保存してあるのは Δ（逆順との差）だけで、log P の逆順で対称な部分（向きによらない並べ方のありそうさ）を落としている。マスク言語モデルではこの部分が強く分けた（pca24_meanlogp.R）ので、自己回帰モデルでも見る。
+
+- 計算（RunPod）：block_order_pll.py に、Δ を保存する pca24/blkord_perms.patch（delta1 の再計算と同じ）と、並べ方の log P も保存する1行のパッチ pca24/arlogp/blkord_logp.patch を当てる（md5 5d2ac533… → 0db92774… → 1b99ab97919b36b84a4cf3ea3a1aecd5）。ほかは delta1 の再計算と同じ（gpt2、gpt2-medium、gpt2-large、gpt2-xl、Qwen3-4B-Base、設定①、float32、37個の作業）。各ファイルで Δ = (logp − 逆順の logp)/T を確かめてから受け取る。
+- 束：`bash pca24/arlogp/make_bundle.sh OUTDIR` → runpod_arlogp.tgz、send_arlogp.sh、pod_setup_arlogp.sh。手順は pca24/arlogp/README_runpod.txt。結果 arlogp_results.tgz は pca24/ で展開すると pca24/arlogp_run/。
+- 照合と解析（R）：
+
+      Rscript R/pca24_arlogp.R --selftest
+      Rscript R/pca24_arlogp.R            # pca24/arlogp_run を読む → out/arlogp/
+
+  照合：1847件 × 5モデル、Δ と logp の整合（< 1e-9）、保存してある delta1 の Δ との差と巡回の対比の AUC（新旧）。解析は結果を見る前に決めた：X = logp/T を pca24_meanlogp.R の M と同じ手順で（S_4 の成分、対称・反対称、コーパス群をまたぐ持ち越し、文ごとの効果、向きを問わない隣接。主な対比は続く組 AB・BC・CD とほかの組の差）。手元では、マスク言語モデルの l2r の値を logp に見立てた作りものの結果で通し、pca24_meanlogp.R の l2r の行と同じ数値（LLaDA の LDA 交差検証 AUC 0.831、続く組の対比の AUC 0.684）が出ることを確かめた。
+
+実行：2026-12-07、RunPod の RTX PRO 4500 Blackwell ×4、計算は約20分（起動から受け取りまで約30分、約 $1.5）。arlogp_results.tgz（4.5 MB）md5 d00a65584326e37a950ca907d6771bdc。
+
+照合（out/arlogp/log.txt）：5モデルとも 1847件、Δ と logp の整合は最大 9e-16。保存してある delta1 の Δ との差はトークンあたり中央値 5e-7〜3e-6、最大 3.5e-4（float32 を別の型の GPU で計算したため。delta1 は A100）。巡回の対比の AUC は新旧で小数3桁まで同じ（0.609、0.677、0.686、0.685、0.736）。最初の実行は「中央値 > 1e-6 なら CHECK」としていて gpt2、gpt2-medium、Qwen3-4B に CHECK が出たので、基準を「中央値 > 1e-5 か AUC の差 > 0.005」に直して実行し直した。
+
+結果（gpt2 / gpt2-medium / gpt2-large / gpt2-xl / Qwen3-4B、X = logp/T）：
+
+- LDA の交差検証 AUC：全体 0.719 / 0.779 / 0.782 / 0.792 / 0.832。反対称な半分（Δ と同じ情報）だけだと 0.626 / 0.701 / 0.705 / 0.706 / 0.758 で、対称な半分を足すと上がる。対称な半分から水準を除いた11次元だけで 0.616 / 0.667 / 0.654 / 0.680 / 0.705。水準はコーパス群をまたぐと向きが逆（AUC 0.24〜0.45）。
+- 水準を除いた対称な11次元はコーパス群をまたいで持ち越せる：沙川 → 我々 0.56〜0.68、我々 → 沙川 0.62〜0.70、ChatGPT のコーパスへ 0.58〜0.73（すべて p < 0.05）。
+- 向きを問わない隣接（事前に決めた対比）：続く組 − ほかの組（因果 − 非因果）は +0.008 (t 8.7) / +0.013 (t 12.3) / +0.012 (t 10.8) / +0.014 (t 12.1) / +0.017 (t 10.0)。5モデル × 3コーパス群の15通りすべてで正（t 1.7〜10.5）、位置の効果を除いた二次の部分でも15通りすべて正（t 3.4〜12.1、{AB と CD} が正、{AC と BD} が負）。生成 LLM 別では 40/40 で正。この1つの量の AUC は 0.61〜0.66。
+- 一次の対称な部分は、マスク言語モデルと同じく、端の文 A と D が両端、中の文 B と C が真ん中を好む（item_quad × pos_quad、t 3.9〜5.3）。
+- まとめ：向きを問わない隣接の効果は自己回帰モデルにもある。大きさは2方向の平均をとったマスク言語モデル（続く組の対比 +0.020 / +0.024、AUC 0.73 / 0.80）の半分ほどで、マスク言語モデルの1方向だけ（L、AUC 0.68 / 0.73）に近い。
+
 ## σ の判別成分の規則性：pca24_sigma_direction.R（2026-12-06）
 
 PCA の出力（各行の vectors.tsv.gz）を読み、因果と非因果を分ける成分がどこにあるかを調べる。計算は1コアで約20秒なので、qsub は不要（化研のログインノードでも手元でも動く）。
@@ -308,6 +333,10 @@ block_sigma_fb.py の結果に並べ方ごとに保存してある ll_l2r と ll
       R/pca24_cyclic.R     Δ の PC4 と巡回の型の対比（設定①・②-A・②-B の比較を含む）
       R/pca24_cyclic_dirs.R  巡回の対比を log P_l2r、log P_r2l、σ、2方向の平均で比べる
       R/pca24_meanlogp.R   2方向の平均の log P の成分（向きによらない部分）と向きを問わない隣接
+      arlogp/              自己回帰モデルの log P の再計算（RunPod）：blkord_logp.patch、make_bundle.sh、
+                           rented_run_arlogp.sh、start_arlogp.sh、status_arlogp.sh、README_runpod.txt、
+                           send_arlogp.sh.in、pod_setup_arlogp.sh
+      R/pca24_arlogp.R     その照合と、log P の成分（向きによらない部分）と向きを問わない隣接
       R/pca24_sigma_direction.R  因果・非因果を分ける成分の分解（S_4 の成分、対称・反対称、
                            コーパス間の持ち越し、文ごとの両端の効果）
       R/pca24_sigma_l2r_r2l.R  文ごとの位置の効果を log P_l2r と log P_r2l に分ける

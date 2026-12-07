@@ -1,0 +1,466 @@
+pca24_arlogp.R   2026-12-07 10:38:46   folds 10  reps 5  seed 1 
+repository: /user1/scl9/tag/LLM/sigma-order-pca24 
+results: /user1/scl9/tag/LLM/sigma-order-pca24/pca24/arlogp_run 
+
+   sum_is_identity         idempotent          symmetric              ranks 
+              TRUE               TRUE               TRUE               TRUE 
+     sym_anti_dims   first_order_span    phi_orthonormal pos_quad_symmetric 
+              TRUE               TRUE               TRUE               TRUE 
+linlin_is_spearman      cyclic_in_211    antisym_support    antisym_no_edge 
+              TRUE               TRUE               TRUE               TRUE 
+    parity_is_sign      planted_table      planted_in_31      edge_sum_zero 
+              TRUE               TRUE               TRUE               TRUE 
+      planted_edge        planted_sym 
+              TRUE               TRUE 
+selftest OK
+   adj_twelve  adj_sum_zero  adj_reversal    adj_no_211     adj_in_22 
+         TRUE          TRUE          TRUE          TRUE          TRUE 
+ planted_pair planted_chain  second_order      pairings position_free 
+         TRUE          TRUE          TRUE          TRUE          TRUE 
+selftest OK
+      read_rows delta_from_logp antisym_is_half 
+           TRUE            TRUE            TRUE 
+selftest OK
+
+MD5SUMS_results.txt: 37 files, 37 match
+
+== gpt2: 7 files
+  pca24/arlogp_run/results/blkord_gpt2__Fable5__0-1.json  md5 b3c4d497d060680e67ee04b4bcc2f3a5  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2__GPT54__0-1.json  md5 5b49bbb3af48a8b30bbaf2129a7fb8ac  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2__GPT56__0-1.json  md5 c7c77b9077cb4657ce95803512b262df  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2__Gemini31__0-1.json  md5 568dad95e5164922b3cfeb11db164b48  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2__Opus46__0-1.json  md5 3bb72c5bad7f9d28748d51eaceda7459  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2__graphcorpus__0-1.json  md5 30a35812cb0053a666287e02be2737ae  records 688  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2__graphcorpus_gpt__0-1.json  md5 3222f520dc01dd24aad9b957e5ebc92d  records 159  prefix_space TRUE  rearrange text
+  check: max |Delta(ABCD) - sigma_written| 0.00e+00;  max |midrank recomputed - percentile_written| 0.00e+00
+  check: max |Delta(pi) + Delta(pibar)| 0.00e+00 (antisymmetry)
+  1. texts 1847 (expected 1847), skipped 0
+  2. max |Delta - (logp - logp of reverse)/T| 8.62e-16
+  3. against delta1_gpt2: matched 1847 of 1847 / 1847, T differs 0; |Delta new - stored| max 3.95e-05 median 2.96e-06; cyclic AUC new 0.609 stored 0.609  -> ok
+
+== gpt2-medium: 7 files
+  pca24/arlogp_run/results/blkord_gpt2-medium__Fable5__0-1.json  md5 7b6ba4c64e08110d949ba5e0be4b8db7  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2-medium__GPT54__0-1.json  md5 04ec94302f15d671239f05ee79d794e2  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2-medium__GPT56__0-1.json  md5 f6c4445097f63eb286cf55e937fc527b  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2-medium__Gemini31__0-1.json  md5 aedc43e08c1ff3616201e384fac1c937  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2-medium__Opus46__0-1.json  md5 bf16d212b83f37d049706db8ed5ce58a  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2-medium__graphcorpus__0-1.json  md5 5d5ab3bbbbdea11339665d70799f436a  records 688  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2-medium__graphcorpus_gpt__0-1.json  md5 5051f2d7ddb0de115868b314e5d439f4  records 159  prefix_space TRUE  rearrange text
+  check: max |Delta(ABCD) - sigma_written| 0.00e+00;  max |midrank recomputed - percentile_written| 0.00e+00
+  check: max |Delta(pi) + Delta(pibar)| 0.00e+00 (antisymmetry)
+  1. texts 1847 (expected 1847), skipped 0
+  2. max |Delta - (logp - logp of reverse)/T| 8.64e-16
+  3. against delta1_gpt2-medium: matched 1847 of 1847 / 1847, T differs 0; |Delta new - stored| max 2.10e-05 median 1.47e-06; cyclic AUC new 0.677 stored 0.677  -> ok
+
+== gpt2-large: 7 files
+  pca24/arlogp_run/results/blkord_gpt2-large__Fable5__0-1.json  md5 c2a49596ef6e2d7b39a421aa047d2fef  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2-large__GPT54__0-1.json  md5 06f242e2d763d0859a6c4a4d2318038d  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2-large__GPT56__0-1.json  md5 e43fcd8daf6da1fc0ac24d83c145790f  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2-large__Gemini31__0-1.json  md5 94676f9ec71e62229ca1b5c21c16179b  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2-large__Opus46__0-1.json  md5 5df76d7f00ef2ca184a643eba60e661d  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2-large__graphcorpus__0-1.json  md5 473516f07c2afa23268986ff46edf132  records 688  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2-large__graphcorpus_gpt__0-1.json  md5 6b563a3d77dab03e749de3d8a5ca4e53  records 159  prefix_space TRUE  rearrange text
+  check: max |Delta(ABCD) - sigma_written| 0.00e+00;  max |midrank recomputed - percentile_written| 0.00e+00
+  check: max |Delta(pi) + Delta(pibar)| 0.00e+00 (antisymmetry)
+  1. texts 1847 (expected 1847), skipped 0
+  2. max |Delta - (logp - logp of reverse)/T| 8.60e-16
+  3. against delta1_gpt2-large: matched 1847 of 1847 / 1847, T differs 0; |Delta new - stored| max 4.39e-06 median 4.62e-07; cyclic AUC new 0.686 stored 0.686  -> ok
+
+== gpt2-xl: 8 files
+  pca24/arlogp_run/results/blkord_gpt2-xl__Fable5__0-1.json  md5 a095875fc333ffe984bf57b9b0f496da  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2-xl__GPT54__0-1.json  md5 095a1735e730f53248c5b36fa07d36d0  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2-xl__GPT56__0-1.json  md5 4802c96dd300dea4ec6a59b9ea56fc74  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2-xl__Gemini31__0-1.json  md5 34e21b4355d46bbf6cbc9be7f8577318  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2-xl__Opus46__0-1.json  md5 6cb48c5e7a02da4c5dc74711f1dc3f4a  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2-xl__graphcorpus__0-2.json  md5 55df961c16e946fbd6cd0001a3cf0193  records 344  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2-xl__graphcorpus__1-2.json  md5 144c6f5c7500c89c6ed0e771ff4dc669  records 344  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_gpt2-xl__graphcorpus_gpt__0-1.json  md5 126e0ada8965a253606f7cce6396ec87  records 159  prefix_space TRUE  rearrange text
+  check: max |Delta(ABCD) - sigma_written| 0.00e+00;  max |midrank recomputed - percentile_written| 0.00e+00
+  check: max |Delta(pi) + Delta(pibar)| 0.00e+00 (antisymmetry)
+  1. texts 1847 (expected 1847), skipped 0
+  2. max |Delta - (logp - logp of reverse)/T| 8.88e-16
+  3. against delta1_gpt2-xl: matched 1847 of 1847 / 1847, T differs 0; |Delta new - stored| max 4.77e-06 median 4.92e-07; cyclic AUC new 0.685 stored 0.685  -> ok
+
+== Qwen3-4B: 8 files
+  pca24/arlogp_run/results/blkord_Qwen_Qwen3-4B-Base__Fable5__0-1.json  md5 b3d6b3ddbf71d6028affce8c78a377d7  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_Qwen_Qwen3-4B-Base__GPT54__0-1.json  md5 a28d5bbe0976f25975c122e3897e1d60  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_Qwen_Qwen3-4B-Base__GPT56__0-1.json  md5 a889a9090f473b6e68dc85c03a6e75f9  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_Qwen_Qwen3-4B-Base__Gemini31__0-1.json  md5 d8bccf444422bb33e7afa9c04239c023  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_Qwen_Qwen3-4B-Base__Opus46__0-1.json  md5 ef67451a7ef6c20246f5f2b22c2ded65  records 200  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_Qwen_Qwen3-4B-Base__graphcorpus__0-2.json  md5 ee7e054832ace13e169643e2bb337cd8  records 344  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_Qwen_Qwen3-4B-Base__graphcorpus__1-2.json  md5 41585d519a156ad97f773e161bb33a1e  records 344  prefix_space TRUE  rearrange text
+  pca24/arlogp_run/results/blkord_Qwen_Qwen3-4B-Base__graphcorpus_gpt__0-1.json  md5 dd034a9c50e206189031536aeba3096c  records 159  prefix_space TRUE  rearrange text
+  check: max |Delta(ABCD) - sigma_written| 0.00e+00;  max |midrank recomputed - percentile_written| 0.00e+00
+  check: max |Delta(pi) + Delta(pibar)| 0.00e+00 (antisymmetry)
+  1. texts 1847 (expected 1847), skipped 0
+  2. max |Delta - (logp - logp of reverse)/T| 8.60e-16
+  3. against delta1_Qwen3-4B: matched 1847 of 1847 / 1847, T differs 0; |Delta new - stored| max 3.47e-04 median 2.12e-06; cyclic AUC new 0.736 stored 0.736  -> ok
+
+== 1. S_4 components of log P / T: share of d, LDA within / without (CV AUC) ==
+
+logp_gpt2            n=1847 (causal 917)  full LDA dim 24: D 0.891  AUC in 0.735  cv 0.719
+ component dim var_share  d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1  9.74e-01 9.91e-01        1 0.2785       0.570     0.850          0.714
+     [3,1]   9  2.28e-02 7.56e-03        9 0.6506       0.667     0.636          0.655
+     [2,2]   4  6.72e-04 5.58e-04        4 0.3765       0.608     0.812          0.698
+   [2,1,1]   9  2.05e-03 1.32e-03        9 0.4443       0.608     0.802          0.701
+ [1,1,1,1]   1  4.69e-06 6.87e-08        1 0.0331       0.493     0.891          0.720
+
+logp_gpt2-medium     n=1847 (causal 917)  full LDA dim 24: D 1.137  AUC in 0.792  cv 0.779
+ component dim var_share  d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1  9.73e-01 9.36e-01        1 0.1516       0.533     1.128          0.778
+     [3,1]   9  2.37e-02 4.65e-02        9 0.8044       0.707     0.871          0.725
+     [2,2]   4  8.51e-04 4.98e-03        4 0.5685       0.660     1.023          0.752
+   [2,1,1]   9  2.37e-03 1.27e-02        9 0.6951       0.679     0.987          0.749
+ [1,1,1,1]   1  7.40e-06 7.82e-07        1 0.0501       0.505     1.137          0.780
+
+logp_gpt2-large      n=1847 (causal 917)  full LDA dim 24: D 1.127  AUC in 0.795  cv 0.782
+ component dim var_share  d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1  9.71e-01 8.63e-01        1 0.1114       0.524     1.125          0.782
+     [3,1]   9  2.48e-02 1.06e-01        9 0.7732       0.708     0.890          0.732
+     [2,2]   4  1.07e-03 8.12e-03        4 0.5402       0.645     1.020          0.761
+   [2,1,1]   9  2.63e-03 2.37e-02        9 0.7359       0.699     0.937          0.743
+ [1,1,1,1]   1  9.11e-06 3.62e-06        1 0.0744       0.516     1.127          0.783
+
+logp_gpt2-xl         n=1847 (causal 917)  full LDA dim 24: D 1.197  AUC in 0.804  cv 0.792
+ component dim var_share  d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1  9.70e-01 8.63e-01        1 0.1041       0.520     1.194          0.793
+     [3,1]   9  2.59e-02 9.07e-02        9 0.7857       0.702     0.978          0.747
+     [2,2]   4  1.23e-03 1.30e-02        4 0.6331       0.671     1.039          0.762
+   [2,1,1]   9  2.93e-03 3.32e-02        9 0.7587       0.699     1.003          0.751
+ [1,1,1,1]   1  1.32e-05 7.51e-06        1 0.0832       0.518     1.197          0.793
+
+logp_Qwen3-4B        n=1847 (causal 917)  full LDA dim 24: D 1.359  AUC in 0.842  cv 0.832
+ component dim var_share  d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
+       [4]   1  0.937616 9.85e-01        1  0.453       0.617      1.29          0.820
+     [3,1]   9  0.053740 7.73e-03        9  0.780       0.704      1.25          0.813
+     [2,2]   4  0.002790 1.42e-03        4  0.681       0.684      1.26          0.812
+   [2,1,1]   9  0.005786 6.14e-03        9  1.046       0.771      1.10          0.775
+ [1,1,1,1]   1  0.000068 1.24e-05        1  0.184       0.557      1.36          0.832
+
+== 2. symmetric / antisymmetric halves: LDA, CV AUC ==
+           source        subspace dim     D AUC_in AUC_cv
+        logp_gpt2            full  24 0.891  0.735  0.719
+        logp_gpt2           level   1 0.278  0.571  0.570
+        logp_gpt2       symmetric  12 0.533  0.645  0.631
+        logp_gpt2    sym_no_level  11 0.451  0.631  0.616
+        logp_gpt2   antisymmetric  12 0.507  0.642  0.626
+        logp_gpt2 pos_quad_column   3 0.239  0.563  0.557
+ logp_gpt2-medium            full  24 1.137  0.792  0.779
+ logp_gpt2-medium           level   1 0.152  0.535  0.533
+ logp_gpt2-medium       symmetric  12 0.648  0.678  0.667
+ logp_gpt2-medium    sym_no_level  11 0.631  0.677  0.667
+ logp_gpt2-medium   antisymmetric  12 0.781  0.711  0.701
+ logp_gpt2-medium pos_quad_column   3 0.250  0.572  0.566
+  logp_gpt2-large            full  24 1.127  0.795  0.782
+  logp_gpt2-large           level   1 0.111  0.527  0.524
+  logp_gpt2-large       symmetric  12 0.611  0.666  0.653
+  logp_gpt2-large    sym_no_level  11 0.601  0.666  0.654
+  logp_gpt2-large   antisymmetric  12 0.803  0.714  0.705
+  logp_gpt2-large pos_quad_column   3 0.219  0.562  0.555
+     logp_gpt2-xl            full  24 1.197  0.804  0.792
+     logp_gpt2-xl           level   1 0.104  0.522  0.520
+     logp_gpt2-xl       symmetric  12 0.693  0.690  0.679
+     logp_gpt2-xl    sym_no_level  11 0.687  0.689  0.680
+     logp_gpt2-xl   antisymmetric  12 0.793  0.715  0.706
+     logp_gpt2-xl pos_quad_column   3 0.208  0.564  0.559
+    logp_Qwen3-4B            full  24 1.359  0.842  0.832
+    logp_Qwen3-4B           level   1 0.453  0.618  0.617
+    logp_Qwen3-4B       symmetric  12 0.904  0.737  0.730
+    logp_Qwen3-4B    sym_no_level  11 0.783  0.713  0.705
+    logp_Qwen3-4B   antisymmetric  12 1.003  0.766  0.758
+    logp_Qwen3-4B pos_quad_column   3 0.180  0.551  0.543
+
+== 3. hold-out across corpus sets: fitted on one set, AUC on the others (one-sided Wilcoxon) ==
+           source      subspace fit_on test_on   AUC p_one_sided
+        logp_gpt2          full sagawa    ours 0.429    9.99e-01
+        logp_gpt2          full sagawa chatgpt 0.607    9.98e-03
+        logp_gpt2          full   ours  sagawa 0.472    9.36e-01
+        logp_gpt2          full   ours chatgpt 0.728    3.30e-07
+        logp_gpt2         level sagawa    ours 0.302    1.00e+00
+        logp_gpt2         level sagawa chatgpt 0.417    9.64e-01
+        logp_gpt2         level   ours  sagawa 0.236    1.00e+00
+        logp_gpt2         level   ours chatgpt 0.583    3.62e-02
+        logp_gpt2  sym_no_level sagawa    ours 0.563    2.11e-03
+        logp_gpt2  sym_no_level sagawa chatgpt 0.579    4.20e-02
+        logp_gpt2  sym_no_level   ours  sagawa 0.621    1.50e-11
+        logp_gpt2  sym_no_level   ours chatgpt 0.636    1.52e-03
+        logp_gpt2 antisymmetric sagawa    ours 0.605    9.63e-07
+        logp_gpt2 antisymmetric sagawa chatgpt 0.651    5.17e-04
+        logp_gpt2 antisymmetric   ours  sagawa 0.631    4.24e-13
+        logp_gpt2 antisymmetric   ours chatgpt 0.684    2.97e-05
+ logp_gpt2-medium          full sagawa    ours 0.572    5.84e-04
+ logp_gpt2-medium          full sagawa chatgpt 0.730    2.76e-07
+ logp_gpt2-medium          full   ours  sagawa 0.641    4.91e-15
+ logp_gpt2-medium          full   ours chatgpt 0.828    5.05e-13
+ logp_gpt2-medium         level sagawa    ours 0.314    1.00e+00
+ logp_gpt2-medium         level sagawa chatgpt 0.375    9.97e-01
+ logp_gpt2-medium         level   ours  sagawa 0.297    1.00e+00
+ logp_gpt2-medium         level   ours chatgpt 0.625    3.20e-03
+ logp_gpt2-medium  sym_no_level sagawa    ours 0.614    1.10e-07
+ logp_gpt2-medium  sym_no_level sagawa chatgpt 0.652    4.74e-04
+ logp_gpt2-medium  sym_no_level   ours  sagawa 0.663    2.41e-19
+ logp_gpt2-medium  sym_no_level   ours chatgpt 0.732    2.15e-07
+ logp_gpt2-medium antisymmetric sagawa    ours 0.659    2.29e-13
+ logp_gpt2-medium antisymmetric sagawa chatgpt 0.767    3.19e-09
+ logp_gpt2-medium antisymmetric   ours  sagawa 0.685    2.28e-24
+ logp_gpt2-medium antisymmetric   ours chatgpt 0.757    1.07e-08
+  logp_gpt2-large          full sagawa    ours 0.520    1.83e-01
+  logp_gpt2-large          full sagawa chatgpt 0.691    1.59e-05
+  logp_gpt2-large          full   ours  sagawa 0.621    1.97e-11
+  logp_gpt2-large          full   ours chatgpt 0.864    1.21e-15
+  logp_gpt2-large         level sagawa    ours 0.296    1.00e+00
+  logp_gpt2-large         level sagawa chatgpt 0.328    1.00e+00
+  logp_gpt2-large         level   ours  sagawa 0.286    1.00e+00
+  logp_gpt2-large         level   ours chatgpt 0.672    9.35e-05
+  logp_gpt2-large  sym_no_level sagawa    ours 0.598    4.17e-06
+  logp_gpt2-large  sym_no_level sagawa chatgpt 0.666    1.56e-04
+  logp_gpt2-large  sym_no_level   ours  sagawa 0.622    1.45e-11
+  logp_gpt2-large  sym_no_level   ours chatgpt 0.659    2.60e-04
+  logp_gpt2-large antisymmetric sagawa    ours 0.684    3.72e-17
+  logp_gpt2-large antisymmetric sagawa chatgpt 0.802    2.33e-11
+  logp_gpt2-large antisymmetric   ours  sagawa 0.711    3.47e-31
+  logp_gpt2-large antisymmetric   ours chatgpt 0.791    1.12e-10
+     logp_gpt2-xl          full sagawa    ours 0.571    5.94e-04
+     logp_gpt2-xl          full sagawa chatgpt 0.704    4.31e-06
+     logp_gpt2-xl          full   ours  sagawa 0.646    5.95e-16
+     logp_gpt2-xl          full   ours chatgpt 0.812    5.42e-12
+     logp_gpt2-xl         level sagawa    ours 0.295    1.00e+00
+     logp_gpt2-xl         level sagawa chatgpt 0.329    1.00e+00
+     logp_gpt2-xl         level   ours  sagawa 0.300    1.00e+00
+     logp_gpt2-xl         level   ours chatgpt 0.671    9.61e-05
+     logp_gpt2-xl  sym_no_level sagawa    ours 0.649    7.40e-12
+     logp_gpt2-xl  sym_no_level sagawa chatgpt 0.654    4.09e-04
+     logp_gpt2-xl  sym_no_level   ours  sagawa 0.698    1.07e-27
+     logp_gpt2-xl  sym_no_level   ours chatgpt 0.641    1.05e-03
+     logp_gpt2-xl antisymmetric sagawa    ours 0.665    2.92e-14
+     logp_gpt2-xl antisymmetric sagawa chatgpt 0.747    3.74e-08
+     logp_gpt2-xl antisymmetric   ours  sagawa 0.702    8.84e-29
+     logp_gpt2-xl antisymmetric   ours chatgpt 0.727    3.94e-07
+    logp_Qwen3-4B          full sagawa    ours 0.692    1.20e-18
+    logp_Qwen3-4B          full sagawa chatgpt 0.711    2.25e-06
+    logp_Qwen3-4B          full   ours  sagawa 0.771    3.65e-50
+    logp_Qwen3-4B          full   ours chatgpt 0.824    9.18e-13
+    logp_Qwen3-4B         level sagawa    ours 0.452    9.85e-01
+    logp_Qwen3-4B         level sagawa chatgpt 0.442    8.95e-01
+    logp_Qwen3-4B         level   ours  sagawa 0.250    1.00e+00
+    logp_Qwen3-4B         level   ours chatgpt 0.558    1.05e-01
+    logp_Qwen3-4B  sym_no_level sagawa    ours 0.679    2.67e-16
+    logp_Qwen3-4B  sym_no_level sagawa chatgpt 0.631    2.21e-03
+    logp_Qwen3-4B  sym_no_level   ours  sagawa 0.669    9.88e-21
+    logp_Qwen3-4B  sym_no_level   ours chatgpt 0.670    1.04e-04
+    logp_Qwen3-4B antisymmetric sagawa    ours 0.712    3.78e-22
+    logp_Qwen3-4B antisymmetric sagawa chatgpt 0.766    3.54e-09
+    logp_Qwen3-4B antisymmetric   ours  sagawa 0.736    1.83e-38
+    logp_Qwen3-4B antisymmetric   ours chatgpt 0.822    1.26e-12
+
+== 4. first-order coefficients, all corpora: t (share of the difference) ==
+
+logp_gpt2
+          pos_lin     pos_quad    pos_cub    
+item_lin   +6.1 (78%)  +0.3 ( 0%)  +0.3 ( 0%)
+item_quad  -0.4 ( 0%)  +4.7 (15%)  +0.7 ( 0%)
+item_cub   -1.1 ( 3%)  +2.1 ( 3%)  -1.7 ( 0%)
+
+logp_gpt2-medium
+          pos_lin     pos_quad    pos_cub    
+item_lin   +8.6 (82%)  +0.4 ( 0%)  +0.0 ( 0%)
+item_quad  -0.7 ( 1%)  +5.3 (11%)  +1.3 ( 0%)
+item_cub   +2.6 ( 6%)  +0.7 ( 0%)  -0.7 ( 0%)
+
+logp_gpt2-large
+          pos_lin     pos_quad    pos_cub    
+item_lin  +10.3 (91%)  -0.8 ( 0%)  +2.9 ( 1%)
+item_quad  -1.1 ( 1%)  +4.6 ( 7%)  -0.3 ( 0%)
+item_cub   +0.9 ( 1%)  +0.3 ( 0%)  -0.3 ( 0%)
+
+logp_gpt2-xl
+          pos_lin     pos_quad    pos_cub    
+item_lin   +8.6 (90%)  +1.2 ( 1%)  +1.6 ( 0%)
+item_quad  -0.4 ( 0%)  +4.3 ( 8%)  +0.7 ( 0%)
+item_cub   +0.9 ( 1%)  -0.3 ( 0%)  +0.6 ( 0%)
+
+logp_Qwen3-4B
+          pos_lin     pos_quad    pos_cub    
+item_lin   +7.1 (85%)  +0.3 ( 0%)  -0.8 ( 0%)
+item_quad  +0.9 ( 1%)  +3.9 (11%)  +2.5 ( 2%)
+item_cub   +0.3 ( 0%)  +0.0 ( 0%)  +0.4 ( 0%)
+
+== 5. sentence effects (ends minus middle), all corpora ==
+           source sentence     diff     t        p
+    logp_Qwen3-4B        A  0.00572  1.96 4.99e-02
+    logp_Qwen3-4B        B -0.00664 -2.33 1.97e-02
+    logp_Qwen3-4B        C -0.00626 -2.17 3.04e-02
+    logp_Qwen3-4B        D  0.00718  2.45 1.42e-02
+        logp_gpt2        A  0.00340  1.95 5.17e-02
+        logp_gpt2        B -0.00213 -1.20 2.29e-01
+        logp_gpt2        C -0.00742 -4.21 2.67e-05
+        logp_gpt2        D  0.00615  3.46 5.54e-04
+  logp_gpt2-large        A  0.00630  3.25 1.16e-03
+  logp_gpt2-large        B -0.00440 -2.24 2.52e-02
+  logp_gpt2-large        C -0.00620 -3.16 1.58e-03
+  logp_gpt2-large        D  0.00430  2.17 3.03e-02
+ logp_gpt2-medium        A  0.00478  2.51 1.20e-02
+ logp_gpt2-medium        B -0.00483 -2.54 1.11e-02
+ logp_gpt2-medium        C -0.00652 -3.54 4.17e-04
+ logp_gpt2-medium        D  0.00657  3.45 5.81e-04
+     logp_gpt2-xl        A  0.00319  1.65 9.93e-02
+     logp_gpt2-xl        B -0.00603 -3.08 2.11e-03
+     logp_gpt2-xl        C -0.00383 -1.95 5.13e-02
+     logp_gpt2-xl        D  0.00667  3.38 7.36e-04
+
+== 6. adjacency regardless of direction (pre-specified), causal - non-causal ==
+
+-- raw
+  gpt2 
+               all               sagawa            ours              chatgpt          
+AB             +0.0034 (t  +2.8) +0.0040 (t  +2.3) +0.0021 (t  +1.2) +0.0048 (t  +1.1)
+BC             +0.0044 (t  +3.8) +0.0084 (t  +5.0) +0.0002 (t  +0.1) -0.0031 (t  -0.7)
+CD             +0.0046 (t  +3.9) +0.0045 (t  +2.7) +0.0030 (t  +1.7) +0.0124 (t  +2.9)
+AC             -0.0016 (t  -1.4) -0.0026 (t  -1.6) +0.0008 (t  +0.5) -0.0059 (t  -1.4)
+BD             -0.0057 (t  -5.0) -0.0059 (t  -3.7) -0.0054 (t  -3.2) -0.0053 (t  -1.3)
+AD             -0.0051 (t  -4.5) -0.0084 (t  -5.3) -0.0007 (t  -0.4) -0.0030 (t  -0.7)
+chain_vs_other +0.0083 (t  +8.7) +0.0113 (t  +8.2) +0.0036 (t  +2.7) +0.0094 (t  +2.7)
+  gpt2-medium 
+               all               sagawa            ours              chatgpt          
+AB             +0.0069 (t  +5.3) +0.0100 (t  +5.2) +0.0041 (t  +2.3) -0.0010 (t  -0.2)
+BC             +0.0051 (t  +4.2) +0.0084 (t  +4.8) +0.0009 (t  +0.5) +0.0017 (t  +0.4)
+CD             +0.0068 (t  +5.2) +0.0044 (t  +2.3) +0.0068 (t  +3.8) +0.0218 (t  +4.8)
+AC             -0.0053 (t  -4.3) -0.0063 (t  -3.5) -0.0026 (t  -1.5) -0.0116 (t  -2.7)
+BD             -0.0071 (t  -5.9) -0.0079 (t  -4.5) -0.0058 (t  -3.4) -0.0071 (t  -1.5)
+AD             -0.0063 (t  -5.0) -0.0086 (t  -4.7) -0.0034 (t  -1.9) -0.0038 (t  -0.9)
+chain_vs_other +0.0125 (t +12.3) +0.0152 (t +10.5) +0.0079 (t  +5.5) +0.0150 (t  +3.8)
+  gpt2-large 
+               all               sagawa            ours              chatgpt          
+AB             +0.0060 (t  +4.5) +0.0087 (t  +4.4) +0.0025 (t  +1.3) +0.0049 (t  +1.1)
+BC             +0.0045 (t  +3.3) +0.0066 (t  +3.4) +0.0020 (t  +1.1) +0.0018 (t  +0.4)
+CD             +0.0079 (t  +5.8) +0.0055 (t  +2.8) +0.0096 (t  +4.9) +0.0161 (t  +3.3)
+AC             -0.0062 (t  -4.8) -0.0062 (t  -3.2) -0.0054 (t  -2.9) -0.0105 (t  -2.4)
+BD             -0.0061 (t  -4.7) -0.0077 (t  -4.1) -0.0040 (t  -2.3) -0.0050 (t  -1.0)
+AD             -0.0061 (t  -4.5) -0.0068 (t  -3.4) -0.0047 (t  -2.5) -0.0073 (t  -1.7)
+chain_vs_other +0.0123 (t +10.8) +0.0139 (t  +8.3) +0.0094 (t  +5.9) +0.0152 (t  +3.6)
+  gpt2-xl 
+               all               sagawa            ours              chatgpt          
+AB             +0.0098 (t  +7.1) +0.0137 (t  +6.7) +0.0066 (t  +3.3) -0.0004 (t  -0.1)
+BC             +0.0036 (t  +2.6) +0.0053 (t  +2.6) +0.0020 (t  +1.0) -0.0004 (t  -0.1)
+CD             +0.0070 (t  +5.0) +0.0057 (t  +2.8) +0.0065 (t  +3.4) +0.0170 (t  +3.5)
+AC             -0.0068 (t  -5.1) -0.0081 (t  -4.2) -0.0048 (t  -2.6) -0.0074 (t  -1.6)
+BD             -0.0074 (t  -5.7) -0.0088 (t  -4.6) -0.0057 (t  -3.1) -0.0058 (t  -1.2)
+AD             -0.0062 (t  -4.6) -0.0079 (t  -4.0) -0.0046 (t  -2.4) -0.0031 (t  -0.7)
+chain_vs_other +0.0136 (t +12.1) +0.0165 (t +10.1) +0.0100 (t  +6.2) +0.0108 (t  +2.6)
+  Qwen3-4B 
+               all               sagawa            ours              chatgpt          
+AB             +0.0108 (t  +5.5) +0.0140 (t  +5.1) +0.0088 (t  +2.9) +0.0004 (t  +0.1)
+BC             +0.0047 (t  +2.5) +0.0099 (t  +3.7) -0.0004 (t  -0.1) -0.0065 (t  -1.1)
+CD             +0.0099 (t  +4.9) +0.0092 (t  +3.2) +0.0087 (t  +2.9) +0.0191 (t  +2.5)
+AC             -0.0084 (t  -4.3) -0.0094 (t  -3.4) -0.0067 (t  -2.3) -0.0090 (t  -1.3)
+BD             -0.0089 (t  -4.5) -0.0071 (t  -2.5) -0.0117 (t  -4.1) -0.0078 (t  -1.0)
+AD             -0.0082 (t  -4.1) -0.0165 (t  -5.8) +0.0013 (t  +0.4) +0.0037 (t  +0.5)
+chain_vs_other +0.0170 (t +10.0) +0.0221 (t  +9.0) +0.0114 (t  +4.4) +0.0087 (t  +1.7)
+
+-- second_order
+  gpt2 
+               all               sagawa            ours              chatgpt          
+AB             +0.0040 (t  +7.2) +0.0043 (t  +5.1) +0.0026 (t  +3.4) +0.0086 (t  +4.8)
+BC             -0.0004 (t  -0.6) +0.0000 (t  +0.0) -0.0003 (t  -0.4) -0.0030 (t  -1.7)
+CD             +0.0040 (t  +7.2) +0.0043 (t  +5.1) +0.0026 (t  +3.4) +0.0086 (t  +4.8)
+AC             -0.0036 (t  -6.7) -0.0043 (t  -5.2) -0.0023 (t  -3.1) -0.0056 (t  -2.9)
+BD             -0.0036 (t  -6.7) -0.0043 (t  -5.2) -0.0023 (t  -3.1) -0.0056 (t  -2.9)
+AD             -0.0004 (t  -0.6) +0.0000 (t  +0.0) -0.0003 (t  -0.4) -0.0030 (t  -1.7)
+chain_vs_other +0.0051 (t  +8.0) +0.0057 (t  +5.9) +0.0032 (t  +3.7) +0.0095 (t  +4.4)
+  gpt2-medium 
+               all               sagawa            ours              chatgpt          
+AB             +0.0068 (t +10.7) +0.0072 (t  +7.5) +0.0054 (t  +6.3) +0.0104 (t  +4.6)
+BC             -0.0006 (t  -1.0) -0.0001 (t  -0.1) -0.0013 (t  -1.5) -0.0011 (t  -0.5)
+CD             +0.0068 (t +10.7) +0.0072 (t  +7.5) +0.0054 (t  +6.3) +0.0104 (t  +4.6)
+AC             -0.0062 (t -10.3) -0.0071 (t  -7.9) -0.0042 (t  -5.3) -0.0093 (t  -4.3)
+BD             -0.0062 (t -10.3) -0.0071 (t  -7.9) -0.0042 (t  -5.3) -0.0093 (t  -4.3)
+AD             -0.0006 (t  -1.0) -0.0001 (t  -0.1) -0.0013 (t  -1.5) -0.0011 (t  -0.5)
+chain_vs_other +0.0087 (t +12.1) +0.0095 (t  +8.9) +0.0064 (t  +6.6) +0.0132 (t  +5.0)
+  gpt2-large 
+               all               sagawa            ours              chatgpt          
+AB             +0.0070 (t  +9.8) +0.0071 (t  +6.7) +0.0061 (t  +6.1) +0.0105 (t  +4.5)
+BC             -0.0008 (t  -1.1) -0.0001 (t  -0.1) -0.0014 (t  -1.4) -0.0028 (t  -1.2)
+CD             +0.0070 (t  +9.8) +0.0071 (t  +6.7) +0.0061 (t  +6.1) +0.0105 (t  +4.5)
+AC             -0.0062 (t  -8.8) -0.0070 (t  -6.6) -0.0047 (t  -5.0) -0.0077 (t  -3.1)
+BD             -0.0062 (t  -8.8) -0.0070 (t  -6.6) -0.0047 (t  -5.0) -0.0077 (t  -3.1)
+AD             -0.0008 (t  -1.1) -0.0001 (t  -0.1) -0.0014 (t  -1.4) -0.0028 (t  -1.2)
+chain_vs_other +0.0088 (t +10.8) +0.0094 (t  +7.7) +0.0072 (t  +6.4) +0.0122 (t  +4.3)
+  gpt2-xl 
+               all               sagawa            ours              chatgpt          
+AB             +0.0084 (t +11.1) +0.0097 (t  +8.6) +0.0065 (t  +6.1) +0.0083 (t  +3.4)
+BC             -0.0013 (t  -1.7) -0.0013 (t  -1.1) -0.0013 (t  -1.2) -0.0018 (t  -0.7)
+CD             +0.0084 (t +11.1) +0.0097 (t  +8.6) +0.0065 (t  +6.1) +0.0083 (t  +3.4)
+AC             -0.0071 (t  -9.6) -0.0084 (t  -7.7) -0.0053 (t  -5.3) -0.0066 (t  -2.6)
+BD             -0.0071 (t  -9.6) -0.0084 (t  -7.7) -0.0053 (t  -5.3) -0.0066 (t  -2.6)
+AD             -0.0013 (t  -1.7) -0.0013 (t  -1.1) -0.0013 (t  -1.2) -0.0018 (t  -0.7)
+chain_vs_other +0.0103 (t +12.0) +0.0121 (t  +9.5) +0.0078 (t  +6.6) +0.0099 (t  +3.5)
+  Qwen3-4B 
+               all               sagawa            ours              chatgpt          
+AB             +0.0104 (t  +9.9) +0.0116 (t  +7.4) +0.0087 (t  +6.0) +0.0098 (t  +3.1)
+BC             -0.0017 (t  -1.7) -0.0033 (t  -2.1) +0.0005 (t  +0.3) -0.0014 (t  -0.5)
+CD             +0.0104 (t  +9.9) +0.0116 (t  +7.4) +0.0087 (t  +6.0) +0.0098 (t  +3.1)
+AC             -0.0086 (t  -8.1) -0.0083 (t  -5.0) -0.0092 (t  -6.5) -0.0084 (t  -3.0)
+BD             -0.0086 (t  -8.1) -0.0083 (t  -5.0) -0.0092 (t  -6.5) -0.0084 (t  -3.0)
+AD             -0.0017 (t  -1.7) -0.0033 (t  -2.1) +0.0005 (t  +0.3) -0.0014 (t  -0.5)
+chain_vs_other +0.0127 (t +10.3) +0.0132 (t  +7.1) +0.0120 (t  +7.1) +0.0121 (t  +3.4)
+
+   chain_vs_other as a single feature: AUC, all corpora and by corpus set:
+       model         part AUC.all AUC.sagawa AUC.ours AUC.chatgpt
+        gpt2          raw   0.613      0.649    0.553       0.614
+        gpt2 second_order   0.609      0.611    0.590       0.691
+ gpt2-medium          raw   0.658      0.684    0.612       0.664
+ gpt2-medium second_order   0.660      0.664    0.635       0.729
+  gpt2-large          raw   0.638      0.643    0.626       0.641
+  gpt2-large second_order   0.637      0.634    0.637       0.668
+     gpt2-xl          raw   0.660      0.681    0.639       0.615
+     gpt2-xl second_order   0.657      0.667    0.644       0.649
+    Qwen3-4B          raw   0.633      0.662    0.604       0.566
+    Qwen3-4B second_order   0.635      0.623    0.654       0.638
+
+   chain_vs_other (raw), by generator:
+       model        group n_causal n_noncausal    diff    t        p
+        gpt2   gen:Fable5      100         100 0.01276 4.12 5.62e-05
+        gpt2    gen:GPT54      100         100 0.01121 3.20 1.64e-03
+        gpt2    gen:GPT56      100         100 0.01083 3.68 3.00e-04
+        gpt2 gen:Gemini31      100         100 0.00886 2.82 5.31e-03
+        gpt2   gen:Opus46      100         100 0.01289 4.75 3.95e-06
+        gpt2  gen:chatgpt       79          80 0.00944 2.65 8.90e-03
+        gpt2   gen:claude      175         171 0.00419 2.24 2.57e-02
+        gpt2   gen:gemini      163         179 0.00272 1.44 1.50e-01
+ gpt2-medium   gen:Fable5      100         100 0.01368 4.43 1.57e-05
+ gpt2-medium    gen:GPT54      100         100 0.01504 4.17 4.65e-05
+ gpt2-medium    gen:GPT56      100         100 0.01301 4.17 4.48e-05
+ gpt2-medium gen:Gemini31      100         100 0.01697 4.90 1.99e-06
+ gpt2-medium   gen:Opus46      100         100 0.01735 6.00 9.34e-09
+ gpt2-medium  gen:chatgpt       79          80 0.01499 3.76 2.39e-04
+ gpt2-medium   gen:claude      175         171 0.00662 3.35 8.98e-04
+ gpt2-medium   gen:gemini      163         179 0.00885 4.32 2.03e-05
+  gpt2-large   gen:Fable5      100         100 0.01461 3.87 1.48e-04
+  gpt2-large    gen:GPT54      100         100 0.01582 3.82 1.77e-04
+  gpt2-large    gen:GPT56      100         100 0.00882 2.45 1.54e-02
+  gpt2-large gen:Gemini31      100         100 0.01301 3.59 4.23e-04
+  gpt2-large   gen:Opus46      100         100 0.01699 5.01 1.28e-06
+  gpt2-large  gen:chatgpt       79          80 0.01521 3.60 4.44e-04
+  gpt2-large   gen:claude      175         171 0.01305 5.81 1.43e-08
+  gpt2-large   gen:gemini      163         179 0.00544 2.48 1.35e-02
+     gpt2-xl   gen:Fable5      100         100 0.01556 4.40 1.77e-05
+     gpt2-xl    gen:GPT54      100         100 0.01888 4.88 2.20e-06
+     gpt2-xl    gen:GPT56      100         100 0.01189 3.38 8.93e-04
+     gpt2-xl gen:Gemini31      100         100 0.01730 4.27 3.06e-05
+     gpt2-xl   gen:Opus46      100         100 0.01865 6.04 7.82e-09
+     gpt2-xl  gen:chatgpt       79          80 0.01080 2.62 9.63e-03
+     gpt2-xl   gen:claude      175         171 0.01163 5.30 2.06e-07
+     gpt2-xl   gen:gemini      163         179 0.00816 3.53 4.79e-04
+    Qwen3-4B   gen:Fable5      100         100 0.02138 4.14 5.14e-05
+    Qwen3-4B    gen:GPT54      100         100 0.01805 3.43 7.36e-04
+    Qwen3-4B    gen:GPT56      100         100 0.02183 3.78 2.10e-04
+    Qwen3-4B gen:Gemini31      100         100 0.01816 3.52 5.34e-04
+    Qwen3-4B   gen:Opus46      100         100 0.03088 5.24 4.27e-07
+    Qwen3-4B  gen:chatgpt       79          80 0.00868 1.65 1.00e-01
+    Qwen3-4B   gen:claude      175         171 0.00734 1.97 5.01e-02
+    Qwen3-4B   gen:gemini      163         179 0.01533 4.44 1.24e-05
+
+ ALL MODELS COMPLETE 
+ALL ROWS ok 
+written: adjacency.pdf, adjacency.tsv, compare.tsv, first_order_tables.pdf, first_order_tables.tsv, holdout.tsv, isotypic.tsv, length_control.tsv, log.txt, poly_coef.tsv, sentence_effects.tsv, sentence_words.tsv, sym_anti.tsv 

@@ -1,0 +1,29 @@
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:02<00:04,  2.11s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:04<00:02,  2.09s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:04<00:00,  1.41s/it]
+# model=Qwen/Qwen3-4B-Base (causal)  corpus=fixed_text_graphcorpus.json  max_perms=24  shard=0/2  rearrange=text  prefix_space=True
+# done causal: 169 texts
+# done noncausal: 175 texts
+
+============================================================================================
+Written block order among all block orders: Qwen/Qwen3-4B-Base (causal), fixed_text_graphcorpus.json
+  344/344 texts enumerated exactly
+  percentile: 0.50 = indistinguishable from an arbitrary order, 1.00 = the most forward-costly of them all
+============================================================================================
+group          n   med pct  mean pct    med z  strict max  med sigma   med max
+causal       169    0.7292    0.6530    0.716       13.0%    0.08863   0.23718
+noncausal    175    0.4792    0.5039   -0.026        5.1%   -0.00267   0.26199
+
+measure                med causal  med noncaus        r           p
+percentile_written         0.7292       0.4792   0.2946   2.246e-06
+z_written                  0.7165      -0.0265   0.2979   1.788e-06
+sigma_written              0.0886      -0.0027   0.2682   1.708e-05
+
+============================================================================================
+Reading
+============================================================================================
+  The authored order ranks HIGHER among arbitrary block
+  orders for causal texts than for non-causal ones.  Within
+  a text, with length and vocabulary held fixed, sigma
+  responds to causal order specifically.
+
+# wrote /workspace/arlogp_send/runpod_arlogp/results_arlogp/blkord_Qwen_Qwen3-4B-Base__graphcorpus__0-2.json.tmp.2  (391s)
+output check ok: 344 records with 24 Delta and 24 log P, max |Delta - from logp| 0.0e+00

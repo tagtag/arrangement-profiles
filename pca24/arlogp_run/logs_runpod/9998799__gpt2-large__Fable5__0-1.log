@@ -1,0 +1,48 @@
+# model=gpt2-large (causal)  corpus=fixed_text_Fable5.json  max_perms=24  shard=0/1  rearrange=text  prefix_space=True
+#   causal 10/100  (5s)
+#   causal 20/100  (9s)
+#   causal 30/100  (14s)
+#   causal 40/100  (18s)
+#   causal 50/100  (22s)
+#   causal 60/100  (26s)
+#   causal 70/100  (30s)
+#   causal 80/100  (34s)
+#   causal 90/100  (38s)
+#   causal 100/100  (42s)
+# done causal: 100 texts
+#   noncausal 10/100  (46s)
+#   noncausal 20/100  (51s)
+#   noncausal 30/100  (55s)
+#   noncausal 40/100  (59s)
+#   noncausal 50/100  (63s)
+#   noncausal 60/100  (67s)
+#   noncausal 70/100  (71s)
+#   noncausal 80/100  (75s)
+#   noncausal 90/100  (79s)
+#   noncausal 100/100  (83s)
+# done noncausal: 100 texts
+
+============================================================================================
+Written block order among all block orders: gpt2-large (causal), fixed_text_Fable5.json
+  200/200 texts enumerated exactly
+  percentile: 0.50 = indistinguishable from an arbitrary order, 1.00 = the most forward-costly of them all
+============================================================================================
+group          n   med pct  mean pct    med z  strict max  med sigma   med max
+causal       100    0.7292    0.7054    0.645       15.0%    0.09092   0.24035
+noncausal    100    0.4792    0.5067   -0.001        4.0%   -0.00019   0.22800
+
+measure                med causal  med noncaus        r           p
+percentile_written         0.7292       0.4792   0.4080   5.959e-07
+z_written                  0.6446      -0.0013   0.3996   1.057e-06
+sigma_written              0.0909      -0.0002   0.4386   8.455e-08
+
+============================================================================================
+Reading
+============================================================================================
+  The authored order ranks HIGHER among arbitrary block
+  orders for causal texts than for non-causal ones.  Within
+  a text, with length and vocabulary held fixed, sigma
+  responds to causal order specifically.
+
+# wrote /workspace/arlogp_send/runpod_arlogp/results_arlogp/blkord_gpt2-large__Fable5__0-1.json.tmp.3  (83s)
+output check ok: 200 records with 24 Delta and 24 log P, max |Delta - from logp| 0.0e+00
