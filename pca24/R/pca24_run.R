@@ -151,7 +151,7 @@ read_sources <- function(f = file.path(PCA24, "sources.tsv")) {
 }
 source_files <- function(src, repo = REPO) {
   g <- trimws(strsplit(src$globs, ";", fixed = TRUE)[[1]])
-  sort(unique(unlist(lapply(file.path(repo, g), Sys.glob))))
+  sort(unique(unlist(lapply(file.path(repo, g), Sys.glob))), method = "radix")   # byte order on every machine
 }
 corpus_of_file <- function(f) strsplit(basename(f), "__", fixed = TRUE)[[1]][2]
 

@@ -1,0 +1,28 @@
+# The analysis steps whose outputs the paper reads, in the order they must run.
+# Run a step only through:   Rscript paper/run_step.R <step>   (from pca24/)
+# Check all steps with:      Rscript paper/check_fresh.R
+#
+# columns (tab-separated):
+#   step     name of the step; its record is written to out/STAMPS/<step>.tsv
+#   script   the R script, relative to pca24/ (the scripts it sources are followed)
+#   args     its arguments, run with pca24/ as the working directory
+#   inputs   ';'-separated: a path or glob relative to pca24/ ('dir/' = every file below);
+#            '@sources:<glob of row names>' = the input files of those rows of sources.tsv;
+#            '@meta' = the corpus files that build_meta() reads;
+#            '@pca_vectors' = out/<row>/vectors.tsv.gz for the rows of sources.tsv
+#   outputs  ';'-separated paths or globs relative to pca24/ ('dir/' = every file below);
+#            '@pca_rows' = every file below out/<row>/ for the rows of sources.tsv.
+#            No file may be an output of two steps (check_fresh.R stops).
+#   after    ';'-separated steps whose outputs this step reads ('-' if none)
+step	script	args	inputs	outputs	after
+pca	R/pca24_run.R	--sources all --cores 4 --out out	@sources:*;@meta;sources.tsv	@pca_rows;out/summary.tsv	-
+check_delta1	R/pca24_check_delta1.R		delta1/results/;../correction/data/runpod_prefix/results_delta/;../order-intervention/results_blkord_sagawa/	out/check_delta1.txt	-
+cyclic	R/pca24_cyclic.R	--in out --out out/cyclic	@pca_vectors	out/cyclic/	pca
+sigma_direction	R/pca24_sigma_direction.R	--in out --out out/sigma_direction	@pca_vectors;@meta	out/sigma_direction/	pca
+sigma_l2r_r2l	R/pca24_sigma_l2r_r2l.R	--vectors out --out out/sigma_l2r_r2l	out/sigma_*/vectors.tsv.gz;@sources:sigma_*;@meta	out/sigma_l2r_r2l/	pca
+cyclic_dirs	R/pca24_cyclic_dirs.R		@sources:sigma_*;@meta	out/cyclic_dirs/	-
+meanlogp	R/pca24_meanlogp.R		@sources:sigma_*;@meta	out/meanlogp/	-
+arlogp	R/pca24_arlogp.R		arlogp_run/;@sources:delta1_*;@meta	out/arlogp/	-
+sigblk_check	R/pca24_sigblk_check.R		sigblk_run/;@sources:sigma_*;@meta	out/sigblk/check.txt;out/sigblk/compare.tsv;out/sigblk/blocks.tsv.gz	-
+sigblk_decomp	R/pca24_sigblk_decomp.R		out/sigblk/blocks.tsv.gz	out/sigblk/decomp.tsv;out/sigblk/decomp_log.txt;out/sigblk/decomp_A.pdf	sigblk_check
+overlap	R/pca24_overlap.R		@sources:sigma_*;arlogp_run/;@meta	out/overlap/	-

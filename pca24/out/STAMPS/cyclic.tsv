@@ -1,0 +1,35 @@
+#step	cyclic
+#date	2026-12-07 14:52:22 JST
+#host	fe1
+#commit	ebb17e4
+#R	R version 4.2.0 (2022-04-22)
+#command	Rscript R/pca24_cyclic.R --in out --out out/cyclic
+kind	path	md5
+script	pca24/R/pca24_cyclic.R	d12eba9b3c2f484b322d2cee97f330f0
+script	pca24/R/pca24_run.R	8089d7de20e32f74d278394b8cb75287
+input	pca24/out/delta1_Qwen3-4B/vectors.tsv.gz	gz:d4a3f53bf310da3bd072a275364aba49
+input	pca24/out/delta1_gpt2-large/vectors.tsv.gz	gz:b3f295d6bc800f1b71c34c49ebab6b31
+input	pca24/out/delta1_gpt2-medium/vectors.tsv.gz	gz:a2740eef86b8268899bc87697998c249
+input	pca24/out/delta1_gpt2-xl/vectors.tsv.gz	gz:19331e7cf647a6f2c7a8210e85a5a1ed
+input	pca24/out/delta1_gpt2/vectors.tsv.gz	gz:016c3e98d900b665cb069f183d6b8bfa
+input	pca24/out/delta2A_Qwen3-4B/vectors.tsv.gz	gz:4621a27a217da629d7e03fd4b353d560
+input	pca24/out/delta2A_gpt2-large/vectors.tsv.gz	gz:2a93dd37094942f6c98da26950e0c229
+input	pca24/out/delta2A_gpt2-medium/vectors.tsv.gz	gz:ab3ad1298d283fb96780a98f96150210
+input	pca24/out/delta2A_gpt2-xl/vectors.tsv.gz	gz:79e000d5cb3246dd765b5e7afb8a9874
+input	pca24/out/delta2A_gpt2/vectors.tsv.gz	gz:7ef74df29cdb805d9218a7d5fa39b80b
+input	pca24/out/delta2B_Qwen3-4B/vectors.tsv.gz	gz:1b15bde1b87fac61b0aa02523cab691c
+input	pca24/out/delta2B_gpt2-large/vectors.tsv.gz	gz:7dc982947c800e30bf66ecee0e3ca5a2
+input	pca24/out/delta2B_gpt2-medium/vectors.tsv.gz	gz:db23081474ff80e3d8c41c622f69f396
+input	pca24/out/delta2B_gpt2-xl/vectors.tsv.gz	gz:8204353637616c65c4856b572816b872
+input	pca24/out/delta2B_gpt2/vectors.tsv.gz	gz:79a92ff84509a75c6bbcd82cc00cb2ac
+input	pca24/out/delta_l2r_LLaDA/vectors.tsv.gz	gz:72da371b23b94e2cc1afcff41cf4d41b
+input	pca24/out/delta_l2r_bert-base/vectors.tsv.gz	gz:b3a23a1d6f4070a8482241abdd16e7f2
+input	pca24/out/delta_l2r_iLLaDA/vectors.tsv.gz	gz:8fb82111736b3c6f8c97ee2aa586caea
+input	pca24/out/sigma_LLaDA/vectors.tsv.gz	gz:e1f2368042008803f9fc7b0310f5e1e5
+input	pca24/out/sigma_bert-base/vectors.tsv.gz	gz:83df96a6aa34716ecf6ead85bfa35db4
+input	pca24/out/sigma_iLLaDA/vectors.tsv.gz	gz:22a82a75087bb2885402357e5ef02ce9
+output	pca24/out/cyclic/cyclic_contrast.tsv	ab2f8cf9cb6a75cdca9d80047f469dff
+output	pca24/out/cyclic/log.txt	9a0496a70f0559ffd150fc39da0a109c
+output	pca24/out/cyclic/pc4.tsv	ed43525871638f955d647a2ec26f2619
+output	pca24/out/cyclic/settings.tsv	2719b34f85207d6961fbf981e87fdc6b
+output	pca24/out/cyclic/settings_spread.tsv	115a7b4e203861c8dc97b123dbbeccac

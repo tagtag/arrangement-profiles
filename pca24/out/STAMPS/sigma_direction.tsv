@@ -1,0 +1,50 @@
+#step	sigma_direction
+#date	2026-12-07 14:52:46 JST
+#host	fe1
+#commit	ebb17e4
+#R	R version 4.2.0 (2022-04-22)
+#command	Rscript R/pca24_sigma_direction.R --in out --out out/sigma_direction
+kind	path	md5
+script	pca24/R/pca24_sigma_direction.R	45959550dd05cb6419d66384afaa859d
+script	pca24/R/pca24_run.R	8089d7de20e32f74d278394b8cb75287
+input	correction/data/inputs/corpus_accepted.jsonl	a6db53c048e8dab186c02718b1b946c5
+input	correction/data/inputs/corpus_accepted_gpt.jsonl	d0217ea07eabf2aba1e38edcc810aefc
+input	correction/data/inputs/graphcorpus_gpt_index.json	98e76dfd21946360d8bcb31de11e9e83
+input	correction/data/inputs/graphcorpus_index.json	5cf061857ca627a1aa86b0790e60a242
+input	order-intervention/fixed_text_Fable5.json	6ac9e23e09f763a6c78780adcfab8dd6
+input	order-intervention/fixed_text_GPT54.json	9fa45f940d42a20a2369e4c875aa1576
+input	order-intervention/fixed_text_GPT56.json	f0b6a94d9fc81c59f8e6e970c8a01c09
+input	order-intervention/fixed_text_Gemini31.json	9f1079e232f73200e692f24f09ed4331
+input	order-intervention/fixed_text_Opus46.json	a3722b461d41d4c1829d71aacdb447c3
+input	pca24/out/delta1_Qwen3-4B/vectors.tsv.gz	gz:d4a3f53bf310da3bd072a275364aba49
+input	pca24/out/delta1_gpt2-large/vectors.tsv.gz	gz:b3f295d6bc800f1b71c34c49ebab6b31
+input	pca24/out/delta1_gpt2-medium/vectors.tsv.gz	gz:a2740eef86b8268899bc87697998c249
+input	pca24/out/delta1_gpt2-xl/vectors.tsv.gz	gz:19331e7cf647a6f2c7a8210e85a5a1ed
+input	pca24/out/delta1_gpt2/vectors.tsv.gz	gz:016c3e98d900b665cb069f183d6b8bfa
+input	pca24/out/delta2A_Qwen3-4B/vectors.tsv.gz	gz:4621a27a217da629d7e03fd4b353d560
+input	pca24/out/delta2A_gpt2-large/vectors.tsv.gz	gz:2a93dd37094942f6c98da26950e0c229
+input	pca24/out/delta2A_gpt2-medium/vectors.tsv.gz	gz:ab3ad1298d283fb96780a98f96150210
+input	pca24/out/delta2A_gpt2-xl/vectors.tsv.gz	gz:79e000d5cb3246dd765b5e7afb8a9874
+input	pca24/out/delta2A_gpt2/vectors.tsv.gz	gz:7ef74df29cdb805d9218a7d5fa39b80b
+input	pca24/out/delta2B_Qwen3-4B/vectors.tsv.gz	gz:1b15bde1b87fac61b0aa02523cab691c
+input	pca24/out/delta2B_gpt2-large/vectors.tsv.gz	gz:7dc982947c800e30bf66ecee0e3ca5a2
+input	pca24/out/delta2B_gpt2-medium/vectors.tsv.gz	gz:db23081474ff80e3d8c41c622f69f396
+input	pca24/out/delta2B_gpt2-xl/vectors.tsv.gz	gz:8204353637616c65c4856b572816b872
+input	pca24/out/delta2B_gpt2/vectors.tsv.gz	gz:79a92ff84509a75c6bbcd82cc00cb2ac
+input	pca24/out/delta_l2r_LLaDA/vectors.tsv.gz	gz:72da371b23b94e2cc1afcff41cf4d41b
+input	pca24/out/delta_l2r_bert-base/vectors.tsv.gz	gz:b3a23a1d6f4070a8482241abdd16e7f2
+input	pca24/out/delta_l2r_iLLaDA/vectors.tsv.gz	gz:8fb82111736b3c6f8c97ee2aa586caea
+input	pca24/out/sigma_LLaDA/vectors.tsv.gz	gz:e1f2368042008803f9fc7b0310f5e1e5
+input	pca24/out/sigma_bert-base/vectors.tsv.gz	gz:83df96a6aa34716ecf6ead85bfa35db4
+input	pca24/out/sigma_iLLaDA/vectors.tsv.gz	gz:22a82a75087bb2885402357e5ef02ce9
+output	pca24/out/sigma_direction/first_order_tables.pdf	01a2bcbd91b48b1361a53bef5c5f2a92
+output	pca24/out/sigma_direction/first_order_tables.tsv	438751d5120f291a4782a0accf8d4877
+output	pca24/out/sigma_direction/holdout.tsv	06a73f9fc9ddebb5f0a077d1aba0639f
+output	pca24/out/sigma_direction/isotypic.tsv	f2e6cdb5c83af922af9895ad74d609e9
+output	pca24/out/sigma_direction/length_control.tsv	7d7dfeac93d78e149570aba57c35e4a9
+output	pca24/out/sigma_direction/log.txt	00e96c6eeeaa54a85cdffb4b98433461
+output	pca24/out/sigma_direction/poly_coef.tsv	10d5a2312021f3011bbef0c4152df54e
+output	pca24/out/sigma_direction/sentence_edge_effects.pdf	2b00870b5d97af6851eaed6693ef8186
+output	pca24/out/sigma_direction/sentence_effects.tsv	2a831fa2e24d5a7f7ecd6cb517dd4054
+output	pca24/out/sigma_direction/sentence_words.tsv	0cde09b52e7eb66fef4ef8202a92d61d
+output	pca24/out/sigma_direction/sym_anti.tsv	0356a94767648742c2265ba9674b7959

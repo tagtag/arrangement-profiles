@@ -158,7 +158,7 @@ PCA の出力（各行の vectors.tsv.gz）から、Δ の PC4（巡回の型）
     Rscript R/pca24_cyclic_dirs.R --selftest
     Rscript R/pca24_cyclic_dirs.R            # → out/cyclic_dirs/cyclic_by_direction.tsv、mean_vs_l2r.tsv、log.txt
 
-手元での md5：cyclic_by_direction.tsv f005d4c86a062459b4a45e133da0a195、mean_vs_l2r.tsv 470f85167e1e3122d01e072adc6c6d6e。
+手元での md5（数値を有効数字10桁に丸める前）：cyclic_by_direction.tsv f005d4c86a062459b4a45e133da0a195、mean_vs_l2r.tsv 470f85167e1e3122d01e072adc6c6d6e。丸めたあとは 1f9deaa3456ba3551b2535b737bb8844、ac302fc5ed29c16947756b5b9878c9e6（下の「古い表を残さない仕組み」）。
 
 自己テスト：両方向に共通の巡回の型を植えると l2r と r2l で見つかり σ では AUC 0.5 付近、方向ごとの独立な雑音があると平均の AUC が上がる。
 
@@ -239,7 +239,7 @@ PCA の出力（各行の vectors.tsv.gz）を読み、因果と非因果を分�
 
 結果（化研の out/ に対して実行、log.txt）：
 
-- σ の因果・非因果の差は [4]（全体の水準）と [3,1]（一次）にあり、二次の成分にはほとんどない。Δ は逆に [2,1,1] が主（Qwen3-4B ①：[2,1,1] だけで交差検証 AUC 0.746、全体 0.759）。
+- σ の因果・非因果の差は [4]（全体の水準）と [3,1]（一次）にあり、二次の成分にはほとんどない。Δ は逆に [2,1,1] が主（Qwen3-4B ①：[2,1,1] だけで交差検証 AUC 0.746、全体 0.758）。
 - 全体の水準：bert で最も強い（それだけで AUC 0.657）が、因果のほうが低いのは沙川のコーパスと我々の Claude/Gemini コーパスで、ChatGPT コーパスでは逆。沙川で当てはめた向きを ChatGPT コーパスに当てると AUC 0.344。コーパス間で持ち越せない。
 - 反対称な半分（= (Δ_l2r − Δ_r2l)/2）もコーパス間で持ち越せない（iLLaDA 0.475–0.525、bert 0.506–0.603）。
 - 対称な半分から水準を除いた11次元はコーパス間で持ち越せる：沙川 → 我々 AUC 0.573 / 0.582 / 0.556、我々 → 沙川 0.564 / 0.581 / 0.541（LLaDA / iLLaDA / bert、p ≤ 0.013）。
@@ -336,6 +336,31 @@ block_sigma_fb.py の結果に並べ方ごとに保存してある ll_l2r と ll
 - ChatGPT のコーパスでは重なりがほぼ完全に分けるので、言語モデルの対比が別に持つ分は小さい（除いた後の AUC 0.591 / 0.626、z 2.9 / 2.5）。
 - 巡回の対比も重なりでは説明されない（除いた後の AUC 0.723 / 0.748）。σ の対比は重なりと関係しない。
 
+結果（自己回帰モデル、化研で実行、ℓ = log P/L、gpt2 / gpt2-medium / gpt2-large / gpt2-xl / Qwen3-4B）：
+
+- 続く組の対比と重なりの対比の文章の種類の中の相関は小さい（因果 0.06 / 0.05 / 0.03 / 0.01 / −0.12、非因果 −0.03〜0.02）。重なりを除いても AUC 0.613 → 0.594、0.658 → 0.634、0.638 → 0.616、0.660 → 0.645、0.633 → 0.633。z（言語モデル）7.6〜10.7。
+- 重なりがほとんど分けない生成元でも分ける：GPT54 0.625〜0.689、Gemini31 0.625〜0.699、私たちのコーパスの Gemini 0.534〜0.633。
+- ChatGPT のコーパスでは、重なりのほかに持つ分はない（除いた後の AUC 0.499〜0.550、z −1.0〜1.2）。
+- 巡回の対比は重なりを除いても AUC 0.588〜0.700（z 6.6〜14.7）。
+
+## 古い表を残さない仕組み：paper/run_step.R、paper/check_fresh.R（2026-12-07）
+
+論文が読む出力の表が、それを作ったスクリプトやデータより古くなっていないかを、人や Claude の記憶に頼らず md5 で確かめる。
+
+- 手順の一覧は paper/steps.tsv（手順名、スクリプト、引数、入力、出力、前提となる手順）。入力の `@sources:<行名>` は sources.tsv のその行の入力ファイル、`@meta` は build_meta() が読むコーパスのファイル。
+- 解析は `Rscript paper/run_step.R <手順名>`（`all` で全部、`stale` で FRESH でない手順だけを steps.tsv の順に、`--list` で一覧。`stale` は手順ごとに状態を調べ直すので、上流を走らせ直して古くなった手順も走る）で走らせる。終わると out/STAMPS/<手順名>.tsv に、スクリプト（source で読み込むものもたどる）、入力、出力の md5 と、日時、計算機、git のコミット、R の版を書く。失敗した手順は記録を書かない。前提の手順が新しくなければ走らない（`--force` で走らせる）。
+- `Rscript paper/check_fresh.R` が全手順を記録と比べ、FRESH / STALE（理由つき：スクリプトが変わった、入力が変わった・増えた、出力が記録と違う＝ラッパーを通さずに走らせたか手で書き換えた、前提の手順が新しくない）/ NO STAMP / UNCHECKED（記録したファイルがこの計算機にない）を出す。out/ と paper/ の未コミットのファイルも出す。STALE か NO STAMP があれば終了コード 1。.gz のファイルは中身で比べる（gzip の頭の時刻で違って見えないように）。
+- 自己テスト（`Rscript paper/check_fresh.R --selftest`）：一時的な小さな木で、記録なし → 実行後 FRESH、source で読むスクリプトの変更で STALE と下流への伝わり、上流の再実行で下流の入力の変化、入力の変更・追加、出力の手での書き換え、余分な出力、gz の書き直し、`stale` が古い手順とその下流だけを走らせ、2回目は何も走らせないこと、失敗した実行で記録が残ること。
+
+最初の一回は化研で全手順を走らせ直して記録を作る（10〜15分ほど）。表（.tsv）の md5 が今のコミットと同じなら、再現の確認にもなる（PDF と log.txt は時刻が入るので変わる）。
+
+最初の一回でわかったこと（2026-12-07）：
+
+- steps.tsv の pca の出力を `out/sigma_*/` と書いたため out/sigma_direction/ と out/sigma_l2r_r2l/ まで pca の出力に数え、sigma_direction の実行で pca が STALE になった。pca の出力は sources.tsv の行の名前のフォルダだけ（`@pca_rows`）にし、2つの手順が同じファイルを出力にしたら check_fresh.R が止まるようにした。
+- sigma_direction の表が、前に計算ノード（cs08）で作ったものとログインノード（fe1）で作ったもので、15桁目と生成元の行の順だけ違った（行列の計算の最後の桁と、ロケールの並べ方の違い）。全スクリプト共通の write_tsv（pca24_sigma_direction.R）で数値を有効数字10桁に丸め、生成元と入力ファイルの並べ方をバイト順に固定した（pca24_run.R の source_files、pca24_sigma_direction.R、pca24_sigma_l2r_r2l.R、pca24_sigblk_decomp.R。round_df は pca24_sigma_direction.R に移した）。meanlogp の表9つと単語の重なりの表は手元で md5 が変わらないことを確かめた。cyclic_dirs の表は丸めで md5 が変わる（手元 cyclic_by_direction.tsv 1f9deaa3456ba3551b2535b737bb8844、mean_vs_l2r.tsv ac302fc5ed29c16947756b5b9878c9e6）。
+- 作り直した表が前のコミットと数値で同じかは `Rscript paper/compare_tables.R [--show] <表…>` で確かめる（SAME、ORDER = 並び順だけ、DIGITS = 差が列の最大の大きさの 1e-8 倍以内、CHANGED。行は数値でない列で対応させる）。差を列の最大の大きさで測るのは、0 になるべき値（Δ の対称な成分の分散、中心化した量の平均）は 1e-32 程度の丸めの雑音しか持たず、その値どうしの相対差は意味がないため（最初は値ごとの相対差で測り、delta の variance.tsv を CHANGED と出していた）。`--show` は基準を超えた数値を、行・列・前の値・新しい値で全部出す（引用した古い値を探して直すため）。
+- 丸めと並べ方を直して全部を走らせ直すと（化研 fe1）、交差検証の AUC（pca24_sigma_direction.R の isotypic.tsv と sym_anti.tsv、最大 0.006）とブートストラップの区間（pca24_cyclic.R の cyclic_contrast.tsv、最大 0.004）だけが本当に変わった。原因は、分割と再標本が行の位置で決まり（seed は固定）、行の順が入力ファイルの並べ方で変わっていたこと。2つのスクリプトとも、読み込んだ直後に文章を「コーパス|種類|番号」のバイト順に並べるようにした（pca24_cyclic_dirs.R と pca24_meanlogp.R はもともとそうしていた）。手元で、pca24_run.R で3行（sigma_LLaDA、delta_l2r_LLaDA、delta2A_gpt2）の出力を作り、vectors.tsv.gz の行をかき混ぜた写しと元とで2つのスクリプトの表12個がすべてバイト単位で一致することを確かめた（直す前の pca24_cyclic.R では cyclic_contrast.tsv が違った）。
+
 ## ファイル
 
     pca24/
@@ -369,5 +394,7 @@ block_sigma_fb.py の結果に並べ方ごとに保存してある ll_l2r と ll
       R/pca24_sigblk_check.R   再計算の照合と、文ごとの和の表 blocks.tsv.gz
       R/pca24_sigblk_decomp.R  A の両端の効果を文ごと・部分ごとの寄与に分ける
       R/pca24_overlap.R    文どうしの単語の重なり（言語モデルを使わない対照）と、言語モデルの対比との比較
-      paper/               論文の準備：glossary.md（用語集）、outline.md（あらすじ：主張と根拠の対応表）、
-                           check_glossary.R（用語集そのものの検査）、check_terms.R（使わない言い方の検査）
+      paper/               論文の準備：glossary.md（用語集）、outline.md（あらすじ：主張と根拠の対応表）、revisions.md（修正表：再計算ごとに変わった数値と引用の直し）、compare_tables.R（作り直した表と前のコミットの表の比較）、
+                           check_glossary.R（用語集そのものの検査）、check_terms.R（使わない言い方の検査）、
+                           steps.tsv・fresh_lib.R・run_step.R・check_fresh.R（古い表を残さない仕組み）
+      out/STAMPS/          run_step.R が書く、手順ごとの実行の記録

@@ -188,7 +188,7 @@ main_decomp <- function() {
   cmpf <- file.path(outdir, "compare.tsv"); cmp <- if (file.exists(cmpf)) read.delim(cmpf, stringsAsFactors = FALSE) else NULL
   for (m in models) {
     X <- make_arrays(Ball[Ball$model == m, ])
-    gens <- sort(unique(X$meta$generator))
+    gens <- sort(unique(X$meta$generator), method = "radix")
     groups <- c(list(all = rep(TRUE, nrow(X$meta))), setNames(lapply(SETS, function(cs) X$meta$corpus_set == cs), SETS),
                 setNames(lapply(gens, function(g) X$meta$generator == g), paste0("gen:", gens)))
     cat(sprintf("\n== %s: %d texts (causal %d, non-causal %d); components add up to the total within %.1e\n",

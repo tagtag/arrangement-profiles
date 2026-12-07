@@ -1,5 +1,5 @@
-pca24_sigma_l2r_r2l.R   2026-12-06 13:56:51 
-repository: /home/claude/ext/sigma-order 
+pca24_sigma_l2r_r2l.R   2026-12-07 14:52:52 
+repository: /user1/scl9/tag/LLM/sigma-order-pca24 
 
 ends_identity  fml_identity mean_identity   planted_l2r planted_r2l_0 
          TRUE          TRUE          TRUE          TRUE          TRUE 
@@ -37,7 +37,7 @@ selftest OK
   correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus_gpt__2-4.json  md5 8ae7afb6d9aceefffff44156148c7cbb  records 40  prefix_space TRUE
   correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus_gpt__3-4.json  md5 70ed2a91390281242fd961b0054b9bdb  records 39  prefix_space TRUE
   check: max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00;  text of 1847 records identical to the corpus files
-  check: 1847 texts, the same as /home/claude/icr_out/out/sigma_LLaDA/vectors.tsv.gz (md5 d5df248f456d97780c3980c7ad5dfeec); max |sigma - (l2r - r2l)| 5.00e-11
+  check: 1847 texts, the same as out/sigma_LLaDA/vectors.tsv.gz (md5 55024fc0f987425f283a6e4f72c75364); max |sigma - (l2r - r2l)| 5.00e-11
 
 == sigma_iLLaDA (iLLaDA-8B-Base), 14 files
   correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Fable5__0-2.json  md5 05e3d5362f4e17dceda54e95d767ea3c  records 100  prefix_space TRUE
@@ -55,7 +55,7 @@ selftest OK
   correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__graphcorpus_gpt__0-2.json  md5 c2ecedc7bd2f885fcb520f080a30064d  records 80  prefix_space TRUE
   correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__graphcorpus_gpt__1-2.json  md5 aa168645219f620ffce46f7d5e8a5e0f  records 79  prefix_space TRUE
   check: max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00;  text of 1847 records identical to the corpus files
-  check: 1847 texts, the same as /home/claude/icr_out/out/sigma_iLLaDA/vectors.tsv.gz (md5 28b3c802f153a4e66cd24a4fb69e2666); max |sigma - (l2r - r2l)| 5.00e-11
+  check: 1847 texts, the same as out/sigma_iLLaDA/vectors.tsv.gz (md5 1aeae9c84723f2094dbee2c25bea60ed); max |sigma - (l2r - r2l)| 5.00e-11
 
 == sigma_bert-base (bert-base-uncased), 21 files
   correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__graphcorpus_gpt__0-4.json  md5 b35f87bd5070b32f8132bcfc1be69b80  records 40  prefix_space NA
@@ -80,7 +80,7 @@ selftest OK
   order-intervention/results_sigfb/sigfb_bert-base-uncased__Gemini31__0-1.json  md5 9a23a56062a260902e7d1d2cade657d0  records 200  prefix_space NA
   order-intervention/results_sigfb/sigfb_bert-base-uncased__Opus46__0-1.json  md5 e3adfeb20b9fe87790d5dddee72241c2  records 200  prefix_space NA
   check: max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00;  text of 1847 records identical to the corpus files
-  check: 1847 texts, the same as /home/claude/icr_out/out/sigma_bert-base/vectors.tsv.gz (md5 63c7973be3c1507aca379c3e09e3eba4); max |sigma - (l2r - r2l)| 5.00e-11
+  check: 1847 texts, the same as out/sigma_bert-base/vectors.tsv.gz (md5 22e725381092e697bcb386e82d5a0c8f); max |sigma - (l2r - r2l)| 5.00e-11
 
 == 1. sentence A, all corpora: causal - non-causal of first / last (vs middle), ends = (first + last)/2, first - last ==
 
@@ -345,4 +345,4 @@ mean  +0.0058 (t  +1.6) +0.0030 (t  +0.9) +0.0044 (t  +1.6) +0.0028 (t  +0.6)
  sigma_bert-base   gen:claude    sigma      175         171 -0.013961 -1.3031 1.93e-01
  sigma_bert-base   gen:gemini    sigma      163         179 -0.041044 -3.6517 3.06e-04
 
-written: direction_effects.tsv, direction_effects_A.pdf, log.txt 
+written: direction_effects_A.pdf, direction_effects.tsv, log.txt 

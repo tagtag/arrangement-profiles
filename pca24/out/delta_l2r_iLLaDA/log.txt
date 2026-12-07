@@ -2,18 +2,18 @@
    reader sigfb_delta_l2r;  14 input files
   correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Fable5__0-2.json  md5 05e3d5362f4e17dceda54e95d767ea3c  records 100  prefix_space TRUE  rearrange text
   correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Fable5__1-2.json  md5 ddddc8744c064af37b24538fa61e65aa  records 100  prefix_space TRUE  rearrange text
-  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Gemini31__0-2.json  md5 6831ac1ebad55fc11413124881d62d61  records 100  prefix_space TRUE  rearrange text
-  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Gemini31__1-2.json  md5 b0fdb8829af191a123fe614888024831  records 100  prefix_space TRUE  rearrange text
   correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__GPT54__0-2.json  md5 0f76a305d7c882055550e94caf78630b  records 100  prefix_space TRUE  rearrange text
   correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__GPT54__1-2.json  md5 c8948f4e2ed7a9ab34ec329e8e96e808  records 100  prefix_space TRUE  rearrange text
   correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__GPT56__0-2.json  md5 c0081cfbdf73541ad43bb6c8ba63b4be  records 100  prefix_space TRUE  rearrange text
   correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__GPT56__1-2.json  md5 f64e2d051993db1792431c0314351828  records 100  prefix_space TRUE  rearrange text
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Gemini31__0-2.json  md5 6831ac1ebad55fc11413124881d62d61  records 100  prefix_space TRUE  rearrange text
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Gemini31__1-2.json  md5 b0fdb8829af191a123fe614888024831  records 100  prefix_space TRUE  rearrange text
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Opus46__0-2.json  md5 f3a5e00fd10eaabb7ab4f8e0b111b133  records 100  prefix_space TRUE  rearrange text
+  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Opus46__1-2.json  md5 b2a1f70793af7e63f316433b17a6a683  records 100  prefix_space TRUE  rearrange text
   correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__graphcorpus__0-2.json  md5 e27e8e17083c0e5ca74acac693c6431c  records 344  prefix_space TRUE  rearrange text
   correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__graphcorpus__1-2.json  md5 12308fd9a5ffa5a6ab9079425a49e88a  records 344  prefix_space TRUE  rearrange text
   correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__graphcorpus_gpt__0-2.json  md5 c2ecedc7bd2f885fcb520f080a30064d  records 80  prefix_space TRUE  rearrange text
   correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__graphcorpus_gpt__1-2.json  md5 aa168645219f620ffce46f7d5e8a5e0f  records 79  prefix_space TRUE  rearrange text
-  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Opus46__0-2.json  md5 f3a5e00fd10eaabb7ab4f8e0b111b133  records 100  prefix_space TRUE  rearrange text
-  correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Opus46__1-2.json  md5 b2a1f70793af7e63f316433b17a6a683  records 100  prefix_space TRUE  rearrange text
   check: text of 1847 records identical to the corpus files
   check: max |Delta(pi) + Delta(pibar)| 0.00e+00 (antisymmetry)
    texts used (corpus x category):

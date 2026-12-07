@@ -17,9 +17,9 @@
   correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__8-12.json  md5 f0eeec7a8f269d90a412264b977e808f  records 57  prefix_space NA  rearrange NA
   correction/data/bert_sigfb/results_sigfb_graph/sigfb_bert-base-uncased__graphcorpus__9-12.json  md5 c832d01334d2e4d2a692f3ff16c62ddc  records 57  prefix_space NA  rearrange NA
   order-intervention/results_sigfb/sigfb_bert-base-uncased__Fable5__0-1.json  md5 21f7741c529f05dcb076ebb57e49c382  records 200  prefix_space NA  rearrange NA
-  order-intervention/results_sigfb/sigfb_bert-base-uncased__Gemini31__0-1.json  md5 9a23a56062a260902e7d1d2cade657d0  records 200  prefix_space NA  rearrange NA
   order-intervention/results_sigfb/sigfb_bert-base-uncased__GPT54__0-1.json  md5 ed0ef9c21f8f5aa7b70b1d4b695eb912  records 200  prefix_space NA  rearrange NA
   order-intervention/results_sigfb/sigfb_bert-base-uncased__GPT56__0-1.json  md5 b6a43f4f09648d9ecf338d3b0027d725  records 200  prefix_space NA  rearrange NA
+  order-intervention/results_sigfb/sigfb_bert-base-uncased__Gemini31__0-1.json  md5 9a23a56062a260902e7d1d2cade657d0  records 200  prefix_space NA  rearrange NA
   order-intervention/results_sigfb/sigfb_bert-base-uncased__Opus46__0-1.json  md5 e3adfeb20b9fe87790d5dddee72241c2  records 200  prefix_space NA  rearrange NA
   check: max |sigma(ABCD) - sigma_fb_written| 0.00e+00;  max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00
   check: text of 1847 records identical to the corpus files

@@ -1,4 +1,4 @@
-pca24_sigblk_decomp.R   2026-12-06 21:00:47 
+pca24_sigblk_decomp.R   2026-12-07 14:55:09 
 blocks: /user1/scl9/tag/LLM/sigma-order-pca24/pca24/out/sigblk/blocks.tsv.gz  md5 778205c11223bd3295eef9975511f795 
 
       add_up  planted_own planted_part  others_zero   sigma_sign   first_last 
@@ -201,78 +201,78 @@ all   -0.0267 (t  -7.0) -0.0145 (t  -3.2) -0.0390 (t  -7.4) +0.0245 (t  +3.9)
 
 == 4. r2l ends of A by generator: own tokens (A), the others, total ==
              model        group component n_causal n_noncausal      diff       t        p
-     LLaDA-8B-Base  gen:chatgpt         A       79          80  0.000653  0.0916 9.27e-01
-     LLaDA-8B-Base   gen:claude         A      175         171  0.012020  2.7129 7.02e-03
      LLaDA-8B-Base   gen:Fable5         A      100         100 -0.004562 -0.5090 6.11e-01
-     LLaDA-8B-Base   gen:gemini         A      163         179  0.034196  6.4528 3.95e-10
-     LLaDA-8B-Base gen:Gemini31         A      100         100 -0.013908 -1.7697 7.83e-02
      LLaDA-8B-Base    gen:GPT54         A      100         100 -0.014165 -1.5869 1.14e-01
      LLaDA-8B-Base    gen:GPT56         A      100         100 -0.058940 -6.9109 6.47e-11
+     LLaDA-8B-Base gen:Gemini31         A      100         100 -0.013908 -1.7697 7.83e-02
      LLaDA-8B-Base   gen:Opus46         A      100         100 -0.066244 -8.5276 4.11e-15
-     LLaDA-8B-Base  gen:chatgpt    others       79          80  0.021436  3.4795 6.52e-04
-     LLaDA-8B-Base   gen:claude    others      175         171 -0.007050 -1.7030 8.95e-02
+     LLaDA-8B-Base  gen:chatgpt         A       79          80  0.000653  0.0916 9.27e-01
+     LLaDA-8B-Base   gen:claude         A      175         171  0.012020  2.7129 7.02e-03
+     LLaDA-8B-Base   gen:gemini         A      163         179  0.034196  6.4528 3.95e-10
      LLaDA-8B-Base   gen:Fable5    others      100         100  0.028631  3.7444 2.46e-04
-     LLaDA-8B-Base   gen:gemini    others      163         179 -0.018758 -3.7136 2.39e-04
-     LLaDA-8B-Base gen:Gemini31    others      100         100  0.022349  3.0260 2.82e-03
      LLaDA-8B-Base    gen:GPT54    others      100         100  0.008213  1.0329 3.03e-01
      LLaDA-8B-Base    gen:GPT56    others      100         100  0.081474 10.1449 1.25e-19
+     LLaDA-8B-Base gen:Gemini31    others      100         100  0.022349  3.0260 2.82e-03
      LLaDA-8B-Base   gen:Opus46    others      100         100  0.075006 10.3041 7.31e-20
-     LLaDA-8B-Base  gen:chatgpt     total       79          80  0.022089  4.1508 5.44e-05
-     LLaDA-8B-Base   gen:claude     total      175         171  0.004970  1.3404 1.81e-01
+     LLaDA-8B-Base  gen:chatgpt    others       79          80  0.021436  3.4795 6.52e-04
+     LLaDA-8B-Base   gen:claude    others      175         171 -0.007050 -1.7030 8.95e-02
+     LLaDA-8B-Base   gen:gemini    others      163         179 -0.018758 -3.7136 2.39e-04
      LLaDA-8B-Base   gen:Fable5     total      100         100  0.024069  2.9015 4.13e-03
-     LLaDA-8B-Base   gen:gemini     total      163         179  0.015438  3.6586 3.04e-04
-     LLaDA-8B-Base gen:Gemini31     total      100         100  0.008441  1.0663 2.88e-01
      LLaDA-8B-Base    gen:GPT54     total      100         100 -0.005952 -0.6523 5.15e-01
      LLaDA-8B-Base    gen:GPT56     total      100         100  0.022534  3.0208 2.85e-03
+     LLaDA-8B-Base gen:Gemini31     total      100         100  0.008441  1.0663 2.88e-01
      LLaDA-8B-Base   gen:Opus46     total      100         100  0.008762  1.2181 2.25e-01
-    iLLaDA-8B-Base  gen:chatgpt         A       79          80 -0.005651 -0.9634 3.37e-01
-    iLLaDA-8B-Base   gen:claude         A      175         171  0.012583  2.9813 3.08e-03
+     LLaDA-8B-Base  gen:chatgpt     total       79          80  0.022089  4.1508 5.44e-05
+     LLaDA-8B-Base   gen:claude     total      175         171  0.004970  1.3404 1.81e-01
+     LLaDA-8B-Base   gen:gemini     total      163         179  0.015438  3.6586 3.04e-04
     iLLaDA-8B-Base   gen:Fable5         A      100         100  0.003176  0.3836 7.02e-01
-    iLLaDA-8B-Base   gen:gemini         A      163         179  0.028478  5.5514 5.73e-08
-    iLLaDA-8B-Base gen:Gemini31         A      100         100 -0.003532 -0.4944 6.22e-01
     iLLaDA-8B-Base    gen:GPT54         A      100         100 -0.001016 -0.1179 9.06e-01
     iLLaDA-8B-Base    gen:GPT56         A      100         100 -0.020680 -2.5425 1.18e-02
+    iLLaDA-8B-Base gen:Gemini31         A      100         100 -0.003532 -0.4944 6.22e-01
     iLLaDA-8B-Base   gen:Opus46         A      100         100 -0.058302 -7.8119 3.70e-13
-    iLLaDA-8B-Base  gen:chatgpt    others       79          80  0.020369  3.4036 8.45e-04
-    iLLaDA-8B-Base   gen:claude    others      175         171 -0.002067 -0.5072 6.12e-01
+    iLLaDA-8B-Base  gen:chatgpt         A       79          80 -0.005651 -0.9634 3.37e-01
+    iLLaDA-8B-Base   gen:claude         A      175         171  0.012583  2.9813 3.08e-03
+    iLLaDA-8B-Base   gen:gemini         A      163         179  0.028478  5.5514 5.73e-08
     iLLaDA-8B-Base   gen:Fable5    others      100         100  0.010633  1.5836 1.15e-01
-    iLLaDA-8B-Base   gen:gemini    others      163         179 -0.012146 -2.5285 1.19e-02
-    iLLaDA-8B-Base gen:Gemini31    others      100         100  0.029686  4.5884 8.33e-06
     iLLaDA-8B-Base    gen:GPT54    others      100         100  0.010108  1.3561 1.77e-01
     iLLaDA-8B-Base    gen:GPT56    others      100         100  0.046957  6.1392 4.72e-09
+    iLLaDA-8B-Base gen:Gemini31    others      100         100  0.029686  4.5884 8.33e-06
     iLLaDA-8B-Base   gen:Opus46    others      100         100  0.085034 11.1499 2.28e-21
-    iLLaDA-8B-Base  gen:chatgpt     total       79          80  0.014718  3.0233 2.93e-03
-    iLLaDA-8B-Base   gen:claude     total      175         171  0.010516  3.1267 1.92e-03
+    iLLaDA-8B-Base  gen:chatgpt    others       79          80  0.020369  3.4036 8.45e-04
+    iLLaDA-8B-Base   gen:claude    others      175         171 -0.002067 -0.5072 6.12e-01
+    iLLaDA-8B-Base   gen:gemini    others      163         179 -0.012146 -2.5285 1.19e-02
     iLLaDA-8B-Base   gen:Fable5     total      100         100  0.013809  2.0523 4.15e-02
-    iLLaDA-8B-Base   gen:gemini     total      163         179  0.016331  4.5545 7.47e-06
-    iLLaDA-8B-Base gen:Gemini31     total      100         100  0.026153  3.6458 3.42e-04
     iLLaDA-8B-Base    gen:GPT54     total      100         100  0.009091  1.1479 2.52e-01
     iLLaDA-8B-Base    gen:GPT56     total      100         100  0.026277  3.7570 2.26e-04
+    iLLaDA-8B-Base gen:Gemini31     total      100         100  0.026153  3.6458 3.42e-04
     iLLaDA-8B-Base   gen:Opus46     total      100         100  0.026732  4.2780 3.00e-05
- bert-base-uncased  gen:chatgpt         A       79          80  0.022422  2.1533 3.28e-02
- bert-base-uncased   gen:claude         A      175         171 -0.037610 -5.2160 3.16e-07
+    iLLaDA-8B-Base  gen:chatgpt     total       79          80  0.014718  3.0233 2.93e-03
+    iLLaDA-8B-Base   gen:claude     total      175         171  0.010516  3.1267 1.92e-03
+    iLLaDA-8B-Base   gen:gemini     total      163         179  0.016331  4.5545 7.47e-06
  bert-base-uncased   gen:Fable5         A      100         100 -0.041409 -3.6170 3.83e-04
- bert-base-uncased   gen:gemini         A      163         179 -0.001205 -0.1356 8.92e-01
- bert-base-uncased gen:Gemini31         A      100         100 -0.039941 -3.3893 8.46e-04
  bert-base-uncased    gen:GPT54         A      100         100 -0.035100 -2.9435 3.64e-03
  bert-base-uncased    gen:GPT56         A      100         100 -0.033875 -2.7179 7.17e-03
+ bert-base-uncased gen:Gemini31         A      100         100 -0.039941 -3.3893 8.46e-04
  bert-base-uncased   gen:Opus46         A      100         100 -0.045284 -3.7787 2.11e-04
- bert-base-uncased  gen:chatgpt    others       79          80  0.014217  1.5325 1.27e-01
- bert-base-uncased   gen:claude    others      175         171  0.053515  8.1680 6.37e-15
+ bert-base-uncased  gen:chatgpt         A       79          80  0.022422  2.1533 3.28e-02
+ bert-base-uncased   gen:claude         A      175         171 -0.037610 -5.2160 3.16e-07
+ bert-base-uncased   gen:gemini         A      163         179 -0.001205 -0.1356 8.92e-01
  bert-base-uncased   gen:Fable5    others      100         100  0.061302  6.9148 6.31e-11
- bert-base-uncased   gen:gemini    others      163         179  0.021075  2.8613 4.48e-03
- bert-base-uncased gen:Gemini31    others      100         100  0.049677  5.4930 1.21e-07
  bert-base-uncased    gen:GPT54    others      100         100  0.022680  2.4539 1.50e-02
  bert-base-uncased    gen:GPT56    others      100         100  0.072567  7.0991 2.26e-11
+ bert-base-uncased gen:Gemini31    others      100         100  0.049677  5.4930 1.21e-07
  bert-base-uncased   gen:Opus46    others      100         100  0.066191  6.8440 1.25e-10
- bert-base-uncased  gen:chatgpt     total       79          80  0.036639  3.0969 2.33e-03
- bert-base-uncased   gen:claude     total      175         171  0.015905  1.9486 5.22e-02
+ bert-base-uncased  gen:chatgpt    others       79          80  0.014217  1.5325 1.27e-01
+ bert-base-uncased   gen:claude    others      175         171  0.053515  8.1680 6.37e-15
+ bert-base-uncased   gen:gemini    others      163         179  0.021075  2.8613 4.48e-03
  bert-base-uncased   gen:Fable5     total      100         100  0.019893  1.7039 9.00e-02
- bert-base-uncased   gen:gemini     total      163         179  0.019870  2.3228 2.08e-02
- bert-base-uncased gen:Gemini31     total      100         100  0.009736  0.8313 4.07e-01
  bert-base-uncased    gen:GPT54     total      100         100 -0.012421 -1.0907 2.77e-01
  bert-base-uncased    gen:GPT56     total      100         100  0.038692  3.1898 1.66e-03
+ bert-base-uncased gen:Gemini31     total      100         100  0.009736  0.8313 4.07e-01
  bert-base-uncased   gen:Opus46     total      100         100  0.020907  1.6353 1.04e-01
+ bert-base-uncased  gen:chatgpt     total       79          80  0.036639  3.0969 2.33e-03
+ bert-base-uncased   gen:claude     total      175         171  0.015905  1.9486 5.22e-02
+ bert-base-uncased   gen:gemini     total      163         179  0.019870  2.3228 2.08e-02
   LLaDA-8B-Base A      positive in 3 of 8 generators
   LLaDA-8B-Base others positive in 6 of 8 generators
   LLaDA-8B-Base total  positive in 7 of 8 generators

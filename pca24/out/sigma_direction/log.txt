@@ -1,27 +1,27 @@
-pca24_sigma_direction.R   2026-12-06 13:27:04 
-in: /home/claude/icr_out/out  folds: 10  reps: 5  seed: 1 
+pca24_sigma_direction.R   2026-12-07 14:52:28 
+in: /user1/scl9/tag/LLM/sigma-order-pca24/pca24/out  folds: 10  reps: 5  seed: 1 
 input md5:
-  d5df248f456d97780c3980c7ad5dfeec  sigma_LLaDA/vectors.tsv.gz
-  28b3c802f153a4e66cd24a4fb69e2666  sigma_iLLaDA/vectors.tsv.gz
-  63c7973be3c1507aca379c3e09e3eba4  sigma_bert-base/vectors.tsv.gz
-  96010363854a1a6719a5bd223ad6e603  delta1_Qwen3-4B/vectors.tsv.gz
-  be7c3cfe5b2c571f39499d75b51014b6  delta1_gpt2/vectors.tsv.gz
-  792430da9c45870a37051d1745d9b3ad  delta1_gpt2-large/vectors.tsv.gz
-  f72ea3d6a1581cd4b9c525305b09c788  delta1_gpt2-medium/vectors.tsv.gz
-  c9fccc2a0a781ecfb20f9ffd92b32ee3  delta1_gpt2-xl/vectors.tsv.gz
+  55024fc0f987425f283a6e4f72c75364  sigma_LLaDA/vectors.tsv.gz
+  1aeae9c84723f2094dbee2c25bea60ed  sigma_iLLaDA/vectors.tsv.gz
+  22e725381092e697bcb386e82d5a0c8f  sigma_bert-base/vectors.tsv.gz
+  04bf136db8d901bc1312b16e91ca6ed2  delta1_Qwen3-4B/vectors.tsv.gz
+  937da9181a8e798db3979d2cae88277b  delta1_gpt2/vectors.tsv.gz
+  f73cf6977121237c0d95b2b42a5c2c07  delta1_gpt2-large/vectors.tsv.gz
+  3189fd6810e36aeb6b73dfe46de9cab1  delta1_gpt2-medium/vectors.tsv.gz
+  4d02aeb537f1b8cb5cef46ce6fdc7f9a  delta1_gpt2-xl/vectors.tsv.gz
   9ae6ba875dfc14088c47b8d7adce15f3  delta2A_Qwen3-4B/vectors.tsv.gz
   c2cd75317767a4a4ac45edf2e1aac7ca  delta2A_gpt2/vectors.tsv.gz
   466ee2aa5243806ce34877283b58dafe  delta2A_gpt2-large/vectors.tsv.gz
   93e1ef413f7c31371c5426ca5bbb0be3  delta2A_gpt2-medium/vectors.tsv.gz
   1115623a390c7518605ac06f0c7c124c  delta2A_gpt2-xl/vectors.tsv.gz
-  f57fb5bebdef07b336469d49275668f3  delta2B_Qwen3-4B/vectors.tsv.gz
+  716a815cf89f2813ada61901abf3e698  delta2B_Qwen3-4B/vectors.tsv.gz
   423c170e24c3273d1338eb83c94db3c8  delta2B_gpt2/vectors.tsv.gz
   820fa48ff8d3e71f48da02e51e76d4d8  delta2B_gpt2-large/vectors.tsv.gz
   e974c445c8a7595f312f49689f9c7106  delta2B_gpt2-medium/vectors.tsv.gz
   b5b817c68dd3e5dfa56dfbc9313a85e1  delta2B_gpt2-xl/vectors.tsv.gz
-  9b74e017534c1867a5030be574076efd  delta_l2r_LLaDA/vectors.tsv.gz
-  08f0356272bf467b432ec35b09e1a8f2  delta_l2r_bert-base/vectors.tsv.gz
-  3fb5ea2d24490f5d6b6e4fc6c1a1a109  delta_l2r_iLLaDA/vectors.tsv.gz
+  5c9b97658dae728b680d246b3a25d855  delta_l2r_LLaDA/vectors.tsv.gz
+  918d1d143ec90563c63d060cdee6e4e0  delta_l2r_bert-base/vectors.tsv.gz
+  6f72df9708abef86f5b25034433a4ed6  delta_l2r_iLLaDA/vectors.tsv.gz
 
    sum_is_identity         idempotent          symmetric              ranks 
               TRUE               TRUE               TRUE               TRUE 
@@ -37,173 +37,173 @@ selftest OK
 
 == 1. isotypic components: share of d, and LDA within / without each component ==
 
-sigma_LLaDA          n=1847 (causal 917)  full LDA dim 24: D 0.436  AUC in 0.625  cv 0.588
+sigma_LLaDA          n=1847 (causal 917)  full LDA dim 24: D 0.436  AUC in 0.625  cv 0.593
  component dim var_share  d_share only_dim  only_D only_AUC_cv without_D without_AUC_cv
-       [4]   1  0.536705 3.00e-01        1 0.05774       0.506     0.433          0.588
-     [3,1]   9  0.389662 6.48e-01        9 0.34795       0.579     0.262          0.538
-     [2,2]   4  0.019478 1.10e-02        4 0.12932       0.524     0.413          0.584
-   [2,1,1]   9  0.053362 4.09e-02        9 0.21750       0.532     0.376          0.580
- [1,1,1,1]   1  0.000793 1.23e-05        1 0.00963       0.468     0.436          0.590
+       [4]   1  0.536705 3.00e-01        1 0.05774       0.506     0.433          0.592
+     [3,1]   9  0.389662 6.48e-01        9 0.34795       0.582     0.262          0.539
+     [2,2]   4  0.019478 1.10e-02        4 0.12932       0.524     0.413          0.589
+   [2,1,1]   9  0.053362 4.09e-02        9 0.21750       0.535     0.376          0.582
+ [1,1,1,1]   1  0.000793 1.23e-05        1 0.00963       0.471     0.436          0.594
 
 sigma_iLLaDA         n=1847 (causal 917)  full LDA dim 24: D 0.505  AUC in 0.642  cv 0.613
  component dim var_share  d_share only_dim  only_D only_AUC_cv without_D without_AUC_cv
-       [4]   1  0.512980 8.00e-01        1 0.18299       0.550     0.469          0.599
-     [3,1]   9  0.411332 1.79e-01        9 0.31506       0.570     0.389          0.586
+       [4]   1  0.512980 8.00e-01        1 0.18299       0.549     0.469          0.600
+     [3,1]   9  0.411332 1.79e-01        9 0.31506       0.571     0.389          0.586
      [2,2]   4  0.020124 3.42e-03        4 0.15280       0.531     0.482          0.610
    [2,1,1]   9  0.054735 1.84e-02        9 0.31281       0.568     0.401          0.592
- [1,1,1,1]   1  0.000829 1.96e-06        1 0.00711       0.467     0.505          0.614
+ [1,1,1,1]   1  0.000829 1.96e-06        1 0.00711       0.470     0.505          0.614
 
-sigma_bert-base      n=1847 (causal 917)  full LDA dim 24: D 0.742  AUC in 0.697  cv 0.675
+sigma_bert-base      n=1847 (causal 917)  full LDA dim 24: D 0.742  AUC in 0.697  cv 0.676
  component dim var_share  d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
-       [4]   1  0.627358 9.70e-01        1 0.5988       0.657     0.440          0.589
-     [3,1]   9  0.340864 2.97e-02        9 0.3819       0.594     0.645          0.655
-     [2,2]   4  0.009593 1.88e-04        4 0.1217       0.516     0.727          0.674
-   [2,1,1]   9  0.021981 3.35e-04        9 0.1986       0.529     0.722          0.679
- [1,1,1,1]   1  0.000203 1.02e-06        1 0.0327       0.490     0.742          0.676
+       [4]   1  0.627358 9.70e-01        1 0.5988       0.657     0.440          0.590
+     [3,1]   9  0.340864 2.97e-02        9 0.3819       0.595     0.645          0.656
+     [2,2]   4  0.009593 1.88e-04        4 0.1217       0.518     0.727          0.674
+   [2,1,1]   9  0.021981 3.35e-04        9 0.1986       0.529     0.722          0.680
+ [1,1,1,1]   1  0.000203 1.02e-06        1 0.0327       0.490     0.742          0.677
 
-delta1_Qwen3-4B      n=1847 (causal 917)  full LDA dim 12: D 1.003  AUC in 0.766  cv 0.759
+delta1_Qwen3-4B      n=1847 (causal 917)  full LDA dim 12: D 1.003  AUC in 0.766  cv 0.758
  component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
-       [4]   1     0.000   0.000        0     NA          NA     1.003          0.759
-     [3,1]   9     0.899   0.542        6  0.395       0.600     0.949          0.746
-     [2,2]   4     0.000   0.000        0     NA          NA     1.003          0.759
-   [2,1,1]   9     0.101   0.458        6  0.949       0.746     0.395          0.600
- [1,1,1,1]   1     0.000   0.000        0     NA          NA     1.003          0.759
+       [4]   1     0.000   0.000        0     NA          NA     1.003          0.758
+     [3,1]   9     0.899   0.542        6  0.395       0.599     0.949          0.746
+     [2,2]   4     0.000   0.000        0     NA          NA     1.003          0.758
+   [2,1,1]   9     0.101   0.458        6  0.949       0.746     0.395          0.599
+ [1,1,1,1]   1     0.000   0.000        0     NA          NA     1.003          0.758
 
-delta1_gpt2          n=1847 (causal 917)  full LDA dim 12: D 0.507  AUC in 0.642  cv 0.627
+delta1_gpt2          n=1847 (causal 917)  full LDA dim 12: D 0.507  AUC in 0.642  cv 0.626
  component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
-       [4]   1    0.0000   0.000        0     NA          NA     0.507          0.627
-     [3,1]   9    0.9037   0.825        6  0.336       0.585     0.405          0.604
-     [2,2]   4    0.0000   0.000        0     NA          NA     0.507          0.627
-   [2,1,1]   9    0.0963   0.175        6  0.405       0.604     0.336          0.585
- [1,1,1,1]   1    0.0000   0.000        0     NA          NA     0.507          0.627
+       [4]   1    0.0000   0.000        0     NA          NA     0.507          0.626
+     [3,1]   9    0.9037   0.825        6  0.336       0.585     0.405          0.602
+     [2,2]   4    0.0000   0.000        0     NA          NA     0.507          0.626
+   [2,1,1]   9    0.0963   0.175        6  0.405       0.602     0.336          0.585
+ [1,1,1,1]   1    0.0000   0.000        0     NA          NA     0.507          0.626
 
 delta1_gpt2-large    n=1847 (causal 917)  full LDA dim 12: D 0.803  AUC in 0.714  cv 0.705
  component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
        [4]   1      0.00   0.000        0     NA          NA     0.803          0.705
-     [3,1]   9      0.89   0.807        6  0.488       0.627     0.674          0.684
+     [3,1]   9      0.89   0.807        6  0.488       0.629     0.674          0.684
      [2,2]   4      0.00   0.000        0     NA          NA     0.803          0.705
-   [2,1,1]   9      0.11   0.193        6  0.674       0.684     0.488          0.627
+   [2,1,1]   9      0.11   0.193        6  0.674       0.684     0.488          0.629
  [1,1,1,1]   1      0.00   0.000        0     NA          NA     0.803          0.705
 
-delta1_gpt2-medium   n=1847 (causal 917)  full LDA dim 12: D 0.781  AUC in 0.711  cv 0.700
+delta1_gpt2-medium   n=1847 (causal 917)  full LDA dim 12: D 0.781  AUC in 0.711  cv 0.701
  component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
-       [4]   1     0.000   0.000        0     NA          NA     0.781          0.700
+       [4]   1     0.000   0.000        0     NA          NA     0.781          0.701
      [3,1]   9     0.894   0.766        6  0.476       0.622     0.658          0.674
-     [2,2]   4     0.000   0.000        0     NA          NA     0.781          0.700
+     [2,2]   4     0.000   0.000        0     NA          NA     0.781          0.701
    [2,1,1]   9     0.106   0.234        6  0.658       0.674     0.476          0.622
- [1,1,1,1]   1     0.000   0.000        0     NA          NA     0.781          0.700
+ [1,1,1,1]   1     0.000   0.000        0     NA          NA     0.781          0.701
 
-delta1_gpt2-xl       n=1847 (causal 917)  full LDA dim 12: D 0.793  AUC in 0.715  cv 0.705
+delta1_gpt2-xl       n=1847 (causal 917)  full LDA dim 12: D 0.793  AUC in 0.715  cv 0.706
  component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
-       [4]   1     0.000   0.000        0     NA          NA     0.793          0.705
-     [3,1]   9     0.886   0.715        6  0.416       0.614     0.712          0.688
-     [2,2]   4     0.000   0.000        0     NA          NA     0.793          0.705
-   [2,1,1]   9     0.114   0.285        6  0.712       0.688     0.416          0.614
- [1,1,1,1]   1     0.000   0.000        0     NA          NA     0.793          0.705
+       [4]   1     0.000   0.000        0     NA          NA     0.793          0.706
+     [3,1]   9     0.886   0.715        6  0.416       0.615     0.712          0.688
+     [2,2]   4     0.000   0.000        0     NA          NA     0.793          0.706
+   [2,1,1]   9     0.114   0.285        6  0.712       0.688     0.416          0.615
+ [1,1,1,1]   1     0.000   0.000        0     NA          NA     0.793          0.706
 
-delta2A_Qwen3-4B     n=847 (causal 417)  full LDA dim 12: D 1.337  AUC in 0.838  cv 0.827
+delta2A_Qwen3-4B     n=847 (causal 417)  full LDA dim 12: D 1.337  AUC in 0.838  cv 0.826
  component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
-       [4]   1    0.0000   0.000        0     NA          NA     1.337          0.827
-     [3,1]   9    0.9157   0.885        6  0.833       0.736     1.024          0.755
-     [2,2]   4    0.0000   0.000        0     NA          NA     1.337          0.827
-   [2,1,1]   9    0.0843   0.115        6  1.024       0.755     0.833          0.736
- [1,1,1,1]   1    0.0000   0.000        0     NA          NA     1.337          0.827
+       [4]   1    0.0000   0.000        0     NA          NA     1.337          0.826
+     [3,1]   9    0.9157   0.885        6  0.833       0.737     1.024          0.755
+     [2,2]   4    0.0000   0.000        0     NA          NA     1.337          0.826
+   [2,1,1]   9    0.0843   0.115        6  1.024       0.755     0.833          0.737
+ [1,1,1,1]   1    0.0000   0.000        0     NA          NA     1.337          0.826
 
-delta2A_gpt2         n=847 (causal 417)  full LDA dim 12: D 0.581  AUC in 0.660  cv 0.628
+delta2A_gpt2         n=847 (causal 417)  full LDA dim 12: D 0.581  AUC in 0.660  cv 0.637
  component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
-       [4]   1    0.0000   0.000        0     NA          NA     0.581          0.628
-     [3,1]   9    0.9099   0.587        6  0.222       0.533     0.539          0.631
-     [2,2]   4    0.0000   0.000        0     NA          NA     0.581          0.628
-   [2,1,1]   9    0.0901   0.413        6  0.539       0.631     0.222          0.533
- [1,1,1,1]   1    0.0000   0.000        0     NA          NA     0.581          0.628
+       [4]   1    0.0000   0.000        0     NA          NA     0.581          0.637
+     [3,1]   9    0.9099   0.587        6  0.222       0.543     0.539          0.635
+     [2,2]   4    0.0000   0.000        0     NA          NA     0.581          0.637
+   [2,1,1]   9    0.0901   0.413        6  0.539       0.635     0.222          0.543
+ [1,1,1,1]   1    0.0000   0.000        0     NA          NA     0.581          0.637
 
-delta2A_gpt2-large   n=847 (causal 417)  full LDA dim 12: D 1.027  AUC in 0.767  cv 0.752
+delta2A_gpt2-large   n=847 (causal 417)  full LDA dim 12: D 1.027  AUC in 0.767  cv 0.751
  component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
-       [4]   1     0.000   0.000        0     NA          NA     1.027          0.752
-     [3,1]   9     0.892   0.619        6  0.606       0.651     0.827          0.707
-     [2,2]   4     0.000   0.000        0     NA          NA     1.027          0.752
-   [2,1,1]   9     0.108   0.381        6  0.827       0.707     0.606          0.651
- [1,1,1,1]   1     0.000   0.000        0     NA          NA     1.027          0.752
+       [4]   1     0.000   0.000        0     NA          NA     1.027          0.751
+     [3,1]   9     0.892   0.619        6  0.606       0.648     0.827          0.707
+     [2,2]   4     0.000   0.000        0     NA          NA     1.027          0.751
+   [2,1,1]   9     0.108   0.381        6  0.827       0.707     0.606          0.648
+ [1,1,1,1]   1     0.000   0.000        0     NA          NA     1.027          0.751
 
-delta2A_gpt2-medium  n=847 (causal 417)  full LDA dim 12: D 1.106  AUC in 0.785  cv 0.769
+delta2A_gpt2-medium  n=847 (causal 417)  full LDA dim 12: D 1.106  AUC in 0.785  cv 0.772
  component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
-       [4]   1     0.000     0.0        0     NA          NA     1.106          0.769
-     [3,1]   9     0.896     0.6        6  0.777       0.698     0.822          0.706
-     [2,2]   4     0.000     0.0        0     NA          NA     1.106          0.769
-   [2,1,1]   9     0.104     0.4        6  0.822       0.706     0.777          0.698
- [1,1,1,1]   1     0.000     0.0        0     NA          NA     1.106          0.769
+       [4]   1     0.000     0.0        0     NA          NA     1.106          0.772
+     [3,1]   9     0.896     0.6        6  0.777       0.701     0.822          0.706
+     [2,2]   4     0.000     0.0        0     NA          NA     1.106          0.772
+   [2,1,1]   9     0.104     0.4        6  0.822       0.706     0.777          0.701
+ [1,1,1,1]   1     0.000     0.0        0     NA          NA     1.106          0.772
 
-delta2A_gpt2-xl      n=847 (causal 417)  full LDA dim 12: D 1.066  AUC in 0.772  cv 0.756
+delta2A_gpt2-xl      n=847 (causal 417)  full LDA dim 12: D 1.066  AUC in 0.772  cv 0.755
  component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
-       [4]   1     0.000   0.000        0     NA          NA     1.066          0.756
-     [3,1]   9     0.884   0.528        6  0.709       0.686     0.809          0.697
-     [2,2]   4     0.000   0.000        0     NA          NA     1.066          0.756
-   [2,1,1]   9     0.116   0.472        6  0.809       0.697     0.709          0.686
- [1,1,1,1]   1     0.000   0.000        0     NA          NA     1.066          0.756
+       [4]   1     0.000   0.000        0     NA          NA     1.066          0.755
+     [3,1]   9     0.884   0.528        6  0.709       0.685     0.809          0.698
+     [2,2]   4     0.000   0.000        0     NA          NA     1.066          0.755
+   [2,1,1]   9     0.116   0.472        6  0.809       0.698     0.709          0.685
+ [1,1,1,1]   1     0.000   0.000        0     NA          NA     1.066          0.755
 
-delta2B_Qwen3-4B     n=1847 (causal 917)  full LDA dim 12: D 1.040  AUC in 0.772  cv 0.765
+delta2B_Qwen3-4B     n=1847 (causal 917)  full LDA dim 12: D 1.040  AUC in 0.772  cv 0.764
  component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
-       [4]   1     0.000   0.000        0     NA          NA     1.040          0.765
-     [3,1]   9     0.893   0.585        6  0.435       0.611     0.986          0.755
-     [2,2]   4     0.000   0.000        0     NA          NA     1.040          0.765
-   [2,1,1]   9     0.107   0.415        6  0.986       0.755     0.435          0.611
- [1,1,1,1]   1     0.000   0.000        0     NA          NA     1.040          0.765
+       [4]   1     0.000   0.000        0     NA          NA     1.040          0.764
+     [3,1]   9     0.893   0.585        6  0.435       0.610     0.986          0.754
+     [2,2]   4     0.000   0.000        0     NA          NA     1.040          0.764
+   [2,1,1]   9     0.107   0.415        6  0.986       0.754     0.435          0.610
+ [1,1,1,1]   1     0.000   0.000        0     NA          NA     1.040          0.764
 
-delta2B_gpt2         n=847 (causal 417)  full LDA dim 12: D 0.548  AUC in 0.657  cv 0.622
+delta2B_gpt2         n=847 (causal 417)  full LDA dim 12: D 0.548  AUC in 0.657  cv 0.631
  component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
-       [4]   1    0.0000   0.000        0     NA          NA     0.548          0.622
-     [3,1]   9    0.9169   0.776        6  0.353       0.573     0.436          0.600
-     [2,2]   4    0.0000   0.000        0     NA          NA     0.548          0.622
-   [2,1,1]   9    0.0831   0.224        6  0.436       0.600     0.353          0.573
- [1,1,1,1]   1    0.0000   0.000        0     NA          NA     0.548          0.622
+       [4]   1    0.0000   0.000        0     NA          NA     0.548          0.631
+     [3,1]   9    0.9169   0.776        6  0.353       0.578     0.436          0.606
+     [2,2]   4    0.0000   0.000        0     NA          NA     0.548          0.631
+   [2,1,1]   9    0.0831   0.224        6  0.436       0.606     0.353          0.578
+ [1,1,1,1]   1    0.0000   0.000        0     NA          NA     0.548          0.631
 
-delta2B_gpt2-large   n=847 (causal 417)  full LDA dim 12: D 0.823  AUC in 0.718  cv 0.701
+delta2B_gpt2-large   n=847 (causal 417)  full LDA dim 12: D 0.823  AUC in 0.718  cv 0.698
  component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
-       [4]   1    0.0000   0.000        0     NA          NA     0.823          0.701
-     [3,1]   9    0.9025   0.761        6  0.421       0.595     0.734          0.685
-     [2,2]   4    0.0000   0.000        0     NA          NA     0.823          0.701
-   [2,1,1]   9    0.0975   0.239        6  0.734       0.685     0.421          0.595
- [1,1,1,1]   1    0.0000   0.000        0     NA          NA     0.823          0.701
+       [4]   1    0.0000   0.000        0     NA          NA     0.823          0.698
+     [3,1]   9    0.9025   0.761        6  0.421       0.591     0.734          0.684
+     [2,2]   4    0.0000   0.000        0     NA          NA     0.823          0.698
+   [2,1,1]   9    0.0975   0.239        6  0.734       0.684     0.421          0.591
+ [1,1,1,1]   1    0.0000   0.000        0     NA          NA     0.823          0.698
 
 delta2B_gpt2-medium  n=847 (causal 417)  full LDA dim 12: D 0.798  AUC in 0.709  cv 0.689
  component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
        [4]   1    0.0000   0.000        0     NA          NA     0.798          0.689
-     [3,1]   9    0.9035   0.764        6  0.487       0.617     0.685          0.668
+     [3,1]   9    0.9035   0.764        6  0.487       0.622     0.685          0.666
      [2,2]   4    0.0000   0.000        0     NA          NA     0.798          0.689
-   [2,1,1]   9    0.0965   0.236        6  0.685       0.668     0.487          0.617
+   [2,1,1]   9    0.0965   0.236        6  0.685       0.666     0.487          0.622
  [1,1,1,1]   1    0.0000   0.000        0     NA          NA     0.798          0.689
 
 delta2B_gpt2-xl      n=847 (causal 417)  full LDA dim 12: D 0.826  AUC in 0.713  cv 0.693
  component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
        [4]   1     0.000   0.000        0     NA          NA     0.826          0.693
-     [3,1]   9     0.897   0.696        6  0.412       0.597     0.736          0.680
+     [3,1]   9     0.897   0.696        6  0.412       0.594     0.736          0.681
      [2,2]   4     0.000   0.000        0     NA          NA     0.826          0.693
-   [2,1,1]   9     0.103   0.304        6  0.736       0.680     0.412          0.597
+   [2,1,1]   9     0.103   0.304        6  0.736       0.681     0.412          0.594
  [1,1,1,1]   1     0.000   0.000        0     NA          NA     0.826          0.693
 
-delta_l2r_LLaDA      n=1847 (causal 917)  full LDA dim 12: D 1.008  AUC in 0.768  cv 0.760
+delta_l2r_LLaDA      n=1847 (causal 917)  full LDA dim 12: D 1.008  AUC in 0.768  cv 0.762
  component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
-       [4]   1     0.000   0.000        0     NA          NA     1.008          0.760
-     [3,1]   9     0.849   0.654        6  0.556       0.647     0.903          0.735
-     [2,2]   4     0.000   0.000        0     NA          NA     1.008          0.760
-   [2,1,1]   9     0.151   0.346        6  0.903       0.735     0.556          0.647
- [1,1,1,1]   1     0.000   0.000        0     NA          NA     1.008          0.760
+       [4]   1     0.000   0.000        0     NA          NA     1.008          0.762
+     [3,1]   9     0.849   0.654        6  0.556       0.648     0.903          0.735
+     [2,2]   4     0.000   0.000        0     NA          NA     1.008          0.762
+   [2,1,1]   9     0.151   0.346        6  0.903       0.735     0.556          0.648
+ [1,1,1,1]   1     0.000   0.000        0     NA          NA     1.008          0.762
 
-delta_l2r_bert-base  n=1847 (causal 917)  full LDA dim 12: D 0.300  AUC in 0.590  cv 0.565
+delta_l2r_bert-base  n=1847 (causal 917)  full LDA dim 12: D 0.300  AUC in 0.590  cv 0.566
  component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
-       [4]   1    0.0000  0.0000        0     NA          NA     0.300          0.565
-     [3,1]   9    0.9294  0.9785        6  0.255       0.564     0.152          0.524
-     [2,2]   4    0.0000  0.0000        0     NA          NA     0.300          0.565
-   [2,1,1]   9    0.0706  0.0215        6  0.152       0.524     0.255          0.564
- [1,1,1,1]   1    0.0000  0.0000        0     NA          NA     0.300          0.565
+       [4]   1    0.0000  0.0000        0     NA          NA     0.300          0.566
+     [3,1]   9    0.9294  0.9785        6  0.255       0.563     0.152          0.525
+     [2,2]   4    0.0000  0.0000        0     NA          NA     0.300          0.566
+   [2,1,1]   9    0.0706  0.0215        6  0.152       0.525     0.255          0.563
+ [1,1,1,1]   1    0.0000  0.0000        0     NA          NA     0.300          0.566
 
-delta_l2r_iLLaDA     n=1847 (causal 917)  full LDA dim 12: D 0.994  AUC in 0.763  cv 0.755
+delta_l2r_iLLaDA     n=1847 (causal 917)  full LDA dim 12: D 0.994  AUC in 0.763  cv 0.756
  component dim var_share d_share only_dim only_D only_AUC_cv without_D without_AUC_cv
-       [4]   1     0.000    0.00        0     NA          NA     0.994          0.755
-     [3,1]   9     0.859    0.52        6  0.431       0.610     0.925          0.742
-     [2,2]   4     0.000    0.00        0     NA          NA     0.994          0.755
-   [2,1,1]   9     0.141    0.48        6  0.925       0.742     0.431          0.610
- [1,1,1,1]   1     0.000    0.00        0     NA          NA     0.994          0.755
+       [4]   1     0.000    0.00        0     NA          NA     0.994          0.756
+     [3,1]   9     0.859    0.52        6  0.431       0.611     0.925          0.742
+     [2,2]   4     0.000    0.00        0     NA          NA     0.994          0.756
+   [2,1,1]   9     0.141    0.48        6  0.925       0.742     0.431          0.611
+ [1,1,1,1]   1     0.000    0.00        0     NA          NA     0.994          0.756
 
 == 2. first-order coefficients, causal - non-causal: t (share of the difference) ==
 
@@ -329,23 +329,23 @@ item_cub   -1.3 (13%)    NA ( 0%)  -0.1 ( 0%)
 
 == 3. symmetric / antisymmetric halves (sigma rows): LDA, CV AUC ==
           source        subspace dim      D AUC_in AUC_cv
-     sigma_LLaDA            full  24 0.4359  0.625  0.588
+     sigma_LLaDA            full  24 0.4359  0.625  0.593
      sigma_LLaDA           level   1 0.0577  0.511  0.506
-     sigma_LLaDA       symmetric  12 0.3292  0.594  0.570
-     sigma_LLaDA    sym_no_level  11 0.3250  0.592  0.569
-     sigma_LLaDA   antisymmetric  12 0.2644  0.575  0.546
-     sigma_LLaDA pos_quad_column   3 0.2302  0.562  0.555
+     sigma_LLaDA       symmetric  12 0.3292  0.594  0.572
+     sigma_LLaDA    sym_no_level  11 0.3250  0.592  0.571
+     sigma_LLaDA   antisymmetric  12 0.2644  0.575  0.551
+     sigma_LLaDA pos_quad_column   3 0.2302  0.562  0.556
     sigma_iLLaDA            full  24 0.5051  0.642  0.613
-    sigma_iLLaDA           level   1 0.1830  0.551  0.550
-    sigma_iLLaDA       symmetric  12 0.4585  0.630  0.615
+    sigma_iLLaDA           level   1 0.1830  0.551  0.549
+    sigma_iLLaDA       symmetric  12 0.4585  0.630  0.614
     sigma_iLLaDA    sym_no_level  11 0.4180  0.618  0.602
-    sigma_iLLaDA   antisymmetric  12 0.2229  0.558  0.524
-    sigma_iLLaDA pos_quad_column   3 0.2872  0.583  0.577
- sigma_bert-base            full  24 0.7424  0.697  0.675
+    sigma_iLLaDA   antisymmetric  12 0.2229  0.558  0.527
+    sigma_iLLaDA pos_quad_column   3 0.2872  0.583  0.578
+ sigma_bert-base            full  24 0.7424  0.697  0.676
  sigma_bert-base           level   1 0.5988  0.658  0.657
- sigma_bert-base       symmetric  12 0.6710  0.679  0.668
- sigma_bert-base    sym_no_level  11 0.3237  0.593  0.572
- sigma_bert-base   antisymmetric  12 0.3211  0.590  0.565
+ sigma_bert-base       symmetric  12 0.6710  0.679  0.669
+ sigma_bert-base    sym_no_level  11 0.3237  0.593  0.573
+ sigma_bert-base   antisymmetric  12 0.3211  0.590  0.566
  sigma_bert-base pos_quad_column   3 0.2686  0.574  0.568
 
 == 4. hold-out across corpus sets: LDA fitted on one set, AUC on the others (one-sided Wilcoxon) ==

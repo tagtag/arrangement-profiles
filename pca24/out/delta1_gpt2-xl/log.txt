@@ -1,13 +1,13 @@
 == delta1_gpt2-xl   (Delta_block, gpt2-xl, setting 1 (leading space), recomputed)
    reader blkord_perms;  8 input files
   pca24/delta1/results/blkord_gpt2-xl__Fable5__0-1.json  md5 d59f1979068abeb7607c6a94a66c1ce1  records 200  prefix_space TRUE  rearrange text
-  pca24/delta1/results/blkord_gpt2-xl__Gemini31__0-1.json  md5 5bae2a48e43fb51d3de69517b34fb9b0  records 200  prefix_space TRUE  rearrange text
   pca24/delta1/results/blkord_gpt2-xl__GPT54__0-1.json  md5 86f356052811bb6d8fc4a3bf6d9c19c5  records 200  prefix_space TRUE  rearrange text
   pca24/delta1/results/blkord_gpt2-xl__GPT56__0-1.json  md5 b9896c2bd3ff85fba5c523c72888fa4e  records 200  prefix_space TRUE  rearrange text
+  pca24/delta1/results/blkord_gpt2-xl__Gemini31__0-1.json  md5 5bae2a48e43fb51d3de69517b34fb9b0  records 200  prefix_space TRUE  rearrange text
+  pca24/delta1/results/blkord_gpt2-xl__Opus46__0-1.json  md5 44c22a0d5e4a44365302b698738b1be4  records 200  prefix_space TRUE  rearrange text
   pca24/delta1/results/blkord_gpt2-xl__graphcorpus__0-2.json  md5 a95dbcdd435a1219235d4615f1a75d2d  records 344  prefix_space TRUE  rearrange text
   pca24/delta1/results/blkord_gpt2-xl__graphcorpus__1-2.json  md5 de7d0ae804279b08c27ca93cd5dc2ba0  records 344  prefix_space TRUE  rearrange text
   pca24/delta1/results/blkord_gpt2-xl__graphcorpus_gpt__0-1.json  md5 f6311314c31cc1fd4a1378ec7c3e6ebb  records 159  prefix_space TRUE  rearrange text
-  pca24/delta1/results/blkord_gpt2-xl__Opus46__0-1.json  md5 44c22a0d5e4a44365302b698738b1be4  records 200  prefix_space TRUE  rearrange text
   check: max |Delta(ABCD) - sigma_written| 0.00e+00;  max |midrank recomputed - percentile_written| 0.00e+00
   check: max |Delta(pi) + Delta(pibar)| 0.00e+00 (antisymmetry)
    texts used (corpus x category):

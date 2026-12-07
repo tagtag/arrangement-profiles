@@ -1,12 +1,12 @@
 == delta2B_Qwen3-4B   (Delta_block, Qwen3-4B-Base, setting 2B (no leading space, re-tokenized))
    reader blkord_perms;  7 input files
   correction/data/runpod_ab/results_delta_2b/blkord_Qwen_Qwen3-4B-Base__Fable5__0-1.json  md5 222e1b7d6dd5ba6b8917568d78179d74  records 200  prefix_space FALSE  rearrange text
-  correction/data/runpod_ab/results_delta_2b/blkord_Qwen_Qwen3-4B-Base__Gemini31__0-1.json  md5 15fe0cd781d3fbe753d9bde0adf20cdb  records 200  prefix_space FALSE  rearrange text
   correction/data/runpod_ab/results_delta_2b/blkord_Qwen_Qwen3-4B-Base__GPT54__0-1.json  md5 cd468646d560c0eeb95a000188c50a5c  records 200  prefix_space FALSE  rearrange text
   correction/data/runpod_ab/results_delta_2b/blkord_Qwen_Qwen3-4B-Base__GPT56__0-1.json  md5 14b35e39df5566c06f176d1e7d8a8874  records 200  prefix_space FALSE  rearrange text
+  correction/data/runpod_ab/results_delta_2b/blkord_Qwen_Qwen3-4B-Base__Gemini31__0-1.json  md5 15fe0cd781d3fbe753d9bde0adf20cdb  records 200  prefix_space FALSE  rearrange text
+  correction/data/runpod_ab/results_delta_2b/blkord_Qwen_Qwen3-4B-Base__Opus46__0-1.json  md5 cf02b91da11e80eb7942615416f58601  records 200  prefix_space FALSE  rearrange text
   correction/data/runpod_ab/results_delta_2b/blkord_Qwen_Qwen3-4B-Base__graphcorpus__0-1.json  md5 299dd1f30c50b66b0731011e492623bb  records 688  prefix_space FALSE  rearrange text
   correction/data/runpod_ab/results_delta_2b/blkord_Qwen_Qwen3-4B-Base__graphcorpus_gpt__0-1.json  md5 3230bce2cd9d9f55db6d42c209548106  records 159  prefix_space FALSE  rearrange text
-  correction/data/runpod_ab/results_delta_2b/blkord_Qwen_Qwen3-4B-Base__Opus46__0-1.json  md5 cf02b91da11e80eb7942615416f58601  records 200  prefix_space FALSE  rearrange text
   check: max |Delta(ABCD) - sigma_written| 0.00e+00;  max |midrank recomputed - percentile_written| 0.00e+00
   check: max |Delta(pi) + Delta(pibar)| 0.00e+00 (antisymmetry)
    texts used (corpus x category):

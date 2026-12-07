@@ -108,9 +108,7 @@ plot_adjacency <- function(adj, pdf_file) {
   invisible(dev.off())
 }
 
-# numbers in the tables to 10 significant digits: matrix products differ in the last digits between BLAS
-# libraries (reference BLAS here, OpenBLAS on the cluster), and that should not change the files' md5
-round_df <- function(d) { d[] <- lapply(d, function(x) if (is.double(x)) signif(x, 10) else x); d }
+# round_df (numbers in the tables to 10 significant digits) is defined in pca24_sigma_direction.R
 
 # ------------------------------------------------------------------ selftest --
 selftest_mlp <- function() {

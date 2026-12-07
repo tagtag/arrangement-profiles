@@ -124,6 +124,8 @@ set_mask <- function(v, cs) if (cs == "all") rep(TRUE, nrow(v)) else v$corpus_se
 
 read_vectors <- function(indir, src) {
   v <- read.delim(gzfile(file.path(indir, src, "vectors.tsv.gz")), stringsAsFactors = FALSE, check.names = FALSE)
+  v <- v[order(paste(v$corpus, v$category, v$index, sep = "|"), method = "radix"), ]; rownames(v) <- NULL
+  # texts in byte order of corpus|category|index: the cross-validation folds hold the same texts whatever the file order
   list(v = v, X = as.matrix(v[, PT$labels]), cz = v$category == "causal")
 }
 
@@ -177,7 +179,7 @@ detail_rows <- function(src, d0, folds, reps, seed, meta) {
     }))
   }))
   # sentence effects
-  gens <- sort(unique(v$generator))
+  gens <- sort(unique(v$generator), method = "radix")       # byte order: the locale's collation differs between nodes
   groups <- c(list(all = rep(TRUE, nrow(X))), setNames(lapply(SETS, function(cs) v$corpus_set == cs), SETS),
               setNames(lapply(gens, function(g) v$generator == g), paste0("gen:", gens)))
   se <- sentence_effects_per_text(X)
@@ -209,7 +211,11 @@ detail_rows <- function(src, d0, folds, reps, seed, meta) {
   out
 }
 
-write_tsv <- function(x, f) write.table(x, f, sep = "\t", quote = FALSE, row.names = FALSE)
+# every table is written with doubles rounded to 10 significant digits: matrix products differ in the
+# last digits between BLAS libraries and CPUs (a table made on a compute node and on the login node of
+# the cluster differed in the 15th digit), and that should not change a file's md5
+round_df <- function(d) { d[] <- lapply(d, function(x) if (is.double(x)) signif(x, 10) else x); d }
+write_tsv <- function(x, f) write.table(round_df(x), f, sep = "\t", quote = FALSE, row.names = FALSE)
 
 SET_COL <- c(sagawa = "#257de0", ours = "#f47230", chatgpt = "#00b894")   # validated (dataviz validator, light)
 SET_PCH <- c(sagawa = 16, ours = 17, chatgpt = 15)
@@ -296,7 +302,7 @@ main_dir <- function() {
   folds <- as.integer(arg("--folds", 10)); reps <- as.integer(arg("--reps", 5)); seed <- as.integer(arg("--seed", 1))
   detail   <- strsplit(arg("--detail", "sigma_LLaDA,sigma_iLLaDA,sigma_bert-base"), ",")[[1]]
   contrast <- strsplit(arg("--contrast", "delta_l2r_LLaDA,delta1_Qwen3-4B"), ",")[[1]]
-  srcs <- sort(list.dirs(indir, recursive = FALSE, full.names = FALSE))
+  srcs <- sort(list.dirs(indir, recursive = FALSE, full.names = FALSE), method = "radix")
   srcs <- srcs[file.exists(file.path(indir, srcs, "vectors.tsv.gz"))]
   srcs <- c(intersect(detail, srcs), setdiff(srcs, detail))
   dir.create(outdir, showWarnings = FALSE, recursive = TRUE)

@@ -1,0 +1,15 @@
+#step	sigblk_decomp
+#date	2026-12-07 14:55:32 JST
+#host	fe1
+#commit	ebb17e4
+#R	R version 4.2.0 (2022-04-22)
+#command	Rscript R/pca24_sigblk_decomp.R
+kind	path	md5
+script	pca24/R/pca24_sigblk_decomp.R	b4a33d352cd71d2daaf8b91d624393a4
+script	pca24/R/pca24_sigma_l2r_r2l.R	5c204531a95092e8d4fa7716e8de3ea5
+script	pca24/R/pca24_sigma_direction.R	45959550dd05cb6419d66384afaa859d
+script	pca24/R/pca24_run.R	8089d7de20e32f74d278394b8cb75287
+input	pca24/out/sigblk/blocks.tsv.gz	gz:142833e1da20fc33e7d1f95663e6a268
+output	pca24/out/sigblk/decomp.tsv	c7d61c0f42b5b4b8b0386f13e6107a44
+output	pca24/out/sigblk/decomp_A.pdf	8af42b760e18ceab7c65c64f1affa5d6
+output	pca24/out/sigblk/decomp_log.txt	cc0c657a08ed3e6cb97515849dd60d4e

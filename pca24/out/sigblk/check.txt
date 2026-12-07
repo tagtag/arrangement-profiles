@@ -1,4 +1,4 @@
-pca24_sigblk_check.R   2026-12-06 20:59:57   host fe1 
+pca24_sigblk_check.R   2026-12-07 14:54:18   host fe1 
 repository: /user1/scl9/tag/LLM/sigma-order-pca24 
 results: /user1/scl9/tag/LLM/sigma-order-pca24/pca24/sigblk_run 
 
@@ -148,4 +148,4 @@ corpus            causal noncausal
 
  ALL MODELS COMPLETE 
 ALL ROWS ok 
-written: blocks.tsv.gz, check.txt, compare.tsv 
+written: blocks.tsv.gz, check.txt, compare.tsv, decomp_A.pdf, decomp_log.txt, decomp.tsv 

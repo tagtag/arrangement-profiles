@@ -156,7 +156,7 @@ main_l2r <- function() {
                   nrow(v), vec, row, tools::md5sum(file.path(vec, row, "vectors.tsv.gz")), dmax))
       if (dmax > 1e-6) stop("sigma differs from the PCA input")
     }
-    gens <- sort(unique(D$meta$generator))
+    gens <- sort(unique(D$meta$generator), method = "radix")
     groups <- c(list(all = rep(TRUE, nrow(D$meta))), setNames(lapply(SETS, function(cs) D$meta$corpus_set == cs), SETS),
                 setNames(lapply(gens, function(g) D$meta$generator == g), paste0("gen:", gens)))
     tabs[[row]] <- direction_table(row, D, groups)

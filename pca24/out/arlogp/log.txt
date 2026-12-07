@@ -1,4 +1,4 @@
-pca24_arlogp.R   2026-12-07 10:38:46   folds 10  reps 5  seed 1 
+pca24_arlogp.R   2026-12-07 14:53:51   folds 10  reps 5  seed 1 
 repository: /user1/scl9/tag/LLM/sigma-order-pca24 
 results: /user1/scl9/tag/LLM/sigma-order-pca24/pca24/arlogp_run 
 

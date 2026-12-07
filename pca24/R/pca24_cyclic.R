@@ -51,6 +51,7 @@ cyclic_contrast <- function(X) rowSums(X[, FWD, drop = FALSE]) - rowSums(X[, REV
 read_vec <- function(indir, src) {
   v <- read.delim(gzfile(file.path(indir, src, "vectors.tsv.gz")), stringsAsFactors = FALSE, check.names = FALSE)
   v$key <- paste(v$corpus, v$category, v$index, sep = "|")
+  v <- v[order(v$key, method = "radix"), ]; rownames(v) <- NULL   # texts in byte order of the key: the bootstrap draws the same texts whatever the file order
   list(v = v, X = as.matrix(v[, PT$labels]), cz = v$category == "causal")
 }
 by_set <- function(fun, v) setNames(lapply(c("all", SETS), function(cs) { k <- if (cs == "all") rep(TRUE, nrow(v)) else v$corpus_set == cs
@@ -83,7 +84,7 @@ settings_rows <- function(indir, B, seed) {
   for (m in MODELS) for (st in names(SETTINGS)) {
     src <- paste0(SETTINGS[[st]], m); if (!file.exists(file.path(indir, src, "vectors.tsv.gz"))) next
     d <- read_vec(indir, src); k0 <- d$v$corpus_set %in% sets2
-    v <- d$v[k0, ]; X <- d$X[k0, , drop = FALSE]; cz <- d$cz[k0]; o <- order(v$key); v <- v[o, ]; X <- X[o, , drop = FALSE]; cz <- cz[o]
+    v <- d$v[k0, ]; X <- d$X[k0, , drop = FALSE]; cz <- d$cz[k0]; o <- order(v$key, method = "radix"); v <- v[o, ]; X <- X[o, , drop = FALSE]; cz <- cz[o]
     if (is.null(keys0)) keys0 <- v$key else if (!identical(v$key, keys0)) stop(src, ": the texts differ from the other settings")
     c <- cyclic_contrast(X); mr <- apply(X, 1, function(r) midrank(r, r[PT$ident]))
     for (cs in sets2) { k <- v$corpus_set == cs; ci <- boot_ci(c[k], cz[k], B, seed)
