@@ -18,6 +18,12 @@
 #                            functions exist; their checksums are current
 #   9. coverage              claims of the outline that no paragraph states
 #                            (a note; an error with --final)
+#  10. paragraph plan        the table "## 段落の設計" of paper/outline.md: every paragraph
+#                            with prose has % para: NAME; the paragraphs follow the plan's
+#                            order (files in the order of main.tex); their claims are the
+#                            plan's; a word the plan first uses in paragraph P appears in no
+#                            paragraph before P, and does appear in P.  Paragraphs of the
+#                            plan not yet written: a note (an error with --final)
 # Tags: see paper_lib.R.  A stale fingerprint or checksum is fixed by re-reading the
 # paragraph and then  Rscript paper/stamp.R FILE:LINE  (which records it in revisions.md).
 #
@@ -80,6 +86,14 @@ check_tex <- function(lines, file, ctx, allowed) {
 
 tex_files <- function(paper) sort(list.files(paper, "^sec_.*\\.tex$", full.names = TRUE), method = "radix")
 
+# the sec_*.tex files in the order main.tex reads them (any others after them)
+tex_files_in_order <- function(paper) {
+  m <- tex_strip_comment(readLines(file.path(paper, "main.tex"), warn = FALSE))
+  inp <- regmatches(m, regexec("\\\\input\\{(sec_[^}]+)\\}", m)); f <- vapply(Filter(length, inp), `[`, "", 2)
+  f <- file.path(paper, paste0(sub("\\.tex$", "", f), ".tex")); f <- f[file.exists(f)]
+  c(f, setdiff(tex_files(paper), f))
+}
+
 load_ctx <- function(R) {
   paper <- file.path(R$pca24, "paper")
   ol <- readLines(file.path(paper, "outline.md"), warn = FALSE, encoding = "UTF-8")
@@ -104,6 +118,10 @@ run_paper_checks <- function(R, final = FALSE) {
     E$latex <- c(E$latex, r$errors); stated <- c(stated, r$stated) }
   missing <- setdiff(ctx$ids, stated)
   if (length(missing)) { m <- sprintf("claims no paragraph states yet: %s", paste(missing, collapse = ", ")); if (final) E$coverage <- m else notes <- c(notes, m) }
+  paras <- unlist(lapply(tex_files_in_order(paper), function(f) tex_paragraphs(readLines(f, warn = FALSE, encoding = "UTF-8"), basename(f))), recursive = FALSE)
+  pr <- check_plan(paras, read_plan(readLines(file.path(paper, "outline.md"), warn = FALSE, encoding = "UTF-8")))
+  E$plan <- pr$errors
+  if (length(pr$unwritten)) { m <- sprintf("paragraphs of the plan not written yet: %s", paste(pr$unwritten, collapse = ", ")); if (final) E$plan <- c(E$plan, m) else notes <- c(notes, m) }
   list(errors = E, notes = notes, n_tex = length(texs))
 }
 
@@ -158,12 +176,31 @@ selftest_paper <- function() {
   writeLines(c("f <- function(x) {", "  x + 2", "}"), file.path(root, "R", "a.R"))
   ok["checksum_own_edit"] <- !identical(fun_md5(file.path(root, "R", "a.R"), "f"), mf)
   ok["python_function"] <- identical(fun_text(file.path(root, "R", "b.py"), "h"), c("def h(a):", "    return a"))
+  # paragraph plan
+  plan <- read_plan(c("## \u6bb5\u843d\u306e\u8a2d\u8a08", "", "| a | b | c | d |", "| --- | --- | --- | --- |",
+                      "| p.one | M1 | x | written text; $x_\\pi$ |", "| p.two | M1, M2 | x | leading space\uff1bsetting 1 |", "| p.three | - | x | |"))
+  P <- function(...) tex_paragraphs(c(...), "t.tex")
+  cp <- function(...) check_plan(unlist(list(...), recursive = FALSE), plan)$errors
+  one <- P("% para: p.one", "% claim: M1", "The written text gives $x_\\pi$.")
+  two <- P("% para: p.two", "% claim: M1, M2", "Setting 1 adds a leading space.")
+  ok["plan_read"] <- identical(plan$id, c("p.one", "p.two", "p.three")) && identical(plan$terms[[2]], c("leading space", "setting 1")) && !length(plan$terms[[3]])
+  ok["plan_good"] <- !length(cp(one, two))
+  ok["plan_early_word"] <- has(cp(P("% para: p.one", "% claim: M1", "The written text gives $x_\\pi$ with a leading space."), two), "uses 'leading space'.*later paragraph p.two")
+  ok["plan_early_symbol"] <- has(cp(P("% para: p.one", "% claim: M1", "The written text gives $x_\\pi$ and setting 1."), two), "uses 'setting 1'")
+  ok["plan_word_missing"] <- has(cp(P("% para: p.one", "% claim: M1", "The written text only."), two), "should first use '\\$x_\\\\pi\\$'")
+  ok["plan_order"] <- has(cp(two, one), "comes after p.two in the text but before it in the plan")
+  ok["plan_claims"] <- has(cp(P("% para: p.one", "% claim: M2", "The written text gives $x_\\pi$."), two), "claims \\(M2\\) differ from the plan \\(M1\\)")
+  ok["plan_no_tag"] <- has(cp(P("% claim: M1", "Prose without a para tag.")), "without % para:")
+  ok["plan_unknown"] <- has(cp(P("% para: p.zz", "% claim: M1", "Text.")), "p.zz is not in the paragraph plan")
+  ok["plan_unwritten"] <- identical(check_plan(unlist(list(one), recursive = FALSE), plan)$unwritten, c("p.two", "p.three"))
+  ok["plan_heading_ignored"] <- !length(cp(P("\\subsection{With a leading space}"), one, two))
   unlink(root, recursive = TRUE)
   print(ok); if (!all(ok)) quit(status = 1); cat("selftest OK\n")
 }
 
 main_paper <- function() {
   a <- commandArgs(trailingOnly = TRUE)
+  Sys.setlocale("LC_CTYPE", "C.UTF-8")
   if ("--selftest" %in% a) return(selftest_paper())
   R <- fresh_root(dirname(PAPER_DIR))
   n <- report_paper(run_paper_checks(R, final = "--final" %in% a))

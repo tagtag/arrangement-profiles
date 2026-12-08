@@ -12,7 +12,7 @@
 | 節 | 内容 | 主張 |
 | --- | --- | --- |
 | 1 序論 | 沙川の Δ_block と前の論文の σ は別々に定義された。どちらもモデルが与える値の一部しか使っていない。並べ方24通りの log P を全部使い、2つの「逆にする」操作で分ける | C1–C4 の予告 |
-| 2 方法 | コーパス、モデル、計算（2.1–2.2）。ℓ、ℓ_ω、m、Δ_ω、σ と4つの部分（2.3）。S_4 の成分と一次の対比（2.4）。巡回の対比、隣り合うことの効果、A を両端に置く効果、文ごとの寄与（2.5）。PCA（2.6）。統計と、事前に決めた解析と探索の区別（2.7） | C1–C3、M1–M6 |
+| 2 方法 | コーパスと、文章を生成した大規模言語モデル（2.1）。文章の解析に使ったモデル、トークン化の設定 ①、②-A、②-B、対数確率（2.2）。ℓ、ℓ_ω、m、Δ_ω、σ と4つの部分（2.3）。S_4 の成分と一次の対比（2.4）。PCA（2.5）。巡回の対比、隣り合うことの効果、A を両端に置く効果、文ごとの寄与、単語の重なり（2.6）。統計と、事前に決めた解析と探索の区別（2.7） | C1–C3、M1–M7 |
 | 3.1 | Δ_block の PCA：第4主成分が巡回の型。巡回の対比はトークン化の設定に左右されない | C5–C7 |
 | 3.2 | どの S_4 の成分が分けているか：Δ_block は二次、σ は24通りの平均と一次 | C8 |
 | 3.3 | 巡回の対比は2つのマスクを外す順序の両方にあり、σ では打ち消し合う | C9、C10 |
@@ -21,7 +21,7 @@
 | 3.6 | 自己回帰モデルの ℓ の対称な部分 | C19–C22 |
 | 3.7 | bert-base | C23 |
 | 3.8 | 単語の重なりとの比較（言語モデルを使わない対照） | C24–C28 |
-| 4 議論 | 4つの部分のうち Δ_block が見るのは反対称な部分だけ。熱力学との対応（エントロピー生成と frenesy）。先行研究の1回の並べ替えの量は成分の混ざったもの。単語の繰り返しでは説明できないが、コーパスによっては単語の重なりだけで分かれる | D1–D5 |
+| 4 議論 | 4つの部分のうち Δ_block が見るのは反対称な部分だけ。熱力学との対応（エントロピー生成と frenesy）。先行研究の1回の並べ替えの量は成分の混ざったもの。単語の繰り返しでは説明できないが、コーパスによっては単語の重なりだけで分かれる | C4、D1–D5 |
 | 5 限界 | 4文だけ、大規模言語モデルが生成した文章だけ、探索で見つけた効果、仕組みが未解明の効果、単語の重なりの対照の範囲 | L1–L7 |
 
 ## 2. 方法と定義（数学の主張）
@@ -31,13 +31,13 @@
 | C1 | MLM の48個の値（ℓ_l2r と ℓ_r2l の24通り）は、マスクを外す順序の入れ替えで m と σ に分かれ、それぞれが逆順に対して対称な部分と反対称な部分に分かれる。4つの部分 m^s、m^a、σ^s、σ^a はそれぞれ12次元で、過不足がない | `pca24_identities.R` → `out/identities/identities.tsv`（代数と、3つの MLM の保存値） | 4つの部分の次元 \V{id.dim}（それぞれ）；行列の計算のずれ（対称、2乗しても同じ、互いの積が0、和が単位行列）の最大 \V{id.algebra.dev}；3つの MLM の \V{id.n.texts} 件で、48個の値を4つの部分から組み直した誤差の最大 \V{id.recon.max}、部分どうしの内積の最大 \V{id.inner.max} | 数学 |  |
 | C2 | Δ_ω = 2 ℓ_ω^a。したがって m^a = (Δ_l2r + Δ_r2l)/4、σ^a = (Δ_l2r − Δ_r2l)/2 で、m^s と σ^s はどの Δ_ω からも決まらない。MLM の Δ_block は Δ_l2r | `pca24_identities.R` → `out/identities/identities.tsv`（代数と、3つの MLM の保存値） | (ℓ_l2r, ℓ_r2l) から (Δ_l2r, Δ_r2l) への写像の階数 \V{id.rank}、対称な部分での値 \V{id.kernel.dev}；m^a と (Δ_l2r + Δ_r2l)/4 の差の最大 \V{id.ma.max}、σ^a と (Δ_l2r − Δ_r2l)/2 の差の最大 \V{id.sa.max}（\V{id.n.texts} 件 × 3モデル）；Δ_l2r と、前の論文のやり方で計算した MLM の Δ_block（PCA の入力、有効数字10桁）の差の最大 \V{id.delta.pca.max} | 数学 |  |
 | C3 | 自己回帰モデルでは、ℓ の24次元が ℓ^s と ℓ^a = Δ_block/2 に分かれ、沙川のブロック単位のエントロピー生成（書かれた順の L Δ_block）は ℓ^a だけを使う | 式。前の論文の Δ_block の定義 | — | 数学 | |
-| C4 | 経路の重みを時間反転で反対称と対称に分けるのは確率熱力学の標準的な分け方で、反対称な部分がエントロピー生成、対称な部分が frenesy にあたる。対応は定義の上の分け方までで、揺らぎの定理などは主張しない | Maes, Phys. Rep. 2020（arXiv:1904.10485）；Maes, Front. Phys. 2020；Basu & Maes 2015 | — | 文献 | 文献の確認 |
-| M1 | コーパスは前の論文と同じ1847件（沙川のコーパス1000件、私たちのコーパス688件、ChatGPT のコーパス159件） | 前の論文；`pca24_run.R` の読み込みの log（`out/*/log.txt` の件数） | \V{n.texts}（沙川 \V{n.sagawa}、私たち \V{n.ours}、ChatGPT \V{n.chatgpt}；因果 \V{n.causal}、非因果 \V{n.noncausal}） | 照合 |  |
+| M1 | コーパスは前の論文と同じ1847件（沙川のコーパス1000件、私たちのコーパス688件、ChatGPT のコーパス159件） | 前の論文；`pca24_run.R` の読み込みの log（`out/*/log.txt` の件数） | \V{n.texts}（沙川 \V{n.sagawa}、私たち \V{n.ours}、ChatGPT \V{n.chatgpt}；因果 \V{n.causal}、非因果 \V{n.noncausal}）；沙川の各コーパスは因果・非因果 \V{n.sagawa.per} 件ずつ；私たちのコーパスは連鎖 \V{n.ours.causal}・空グラフ \V{n.ours.noncausal}（Claude \V{n.ours.claude}、Gemini \V{n.ours.gemini}）；ChatGPT のコーパスは連鎖 \V{n.chatgpt.causal}・空グラフ \V{n.chatgpt.noncausal} | 照合 |  |
 | M2 | 自己回帰モデル5つの ℓ は ① で計算し直した（`block_order_pll.py` に Δ と log P を保存するパッチ） | `pca24/blkord_perms.patch`、`pca24/arlogp/blkord_logp.patch`；`pca24_arlogp.R` → `out/arlogp/compare.tsv` | \V{n.texts}件 × \V{ar.n.models} | 照合 |  |
-| M3 | MLM 3つの ℓ_l2r、ℓ_r2l は、前の論文の σ の計算（`block_sigma_fb.py`、① と同じく先頭空白を付ける、2-S）で保存した値を使う | `sources.tsv` の sigma_* の行；`pca24_sigma_l2r_r2l.R` の照合（σ との差 ≤ 5e-11） | — | 照合 | |
+| M3 | MLM 3つの ℓ_l2r、ℓ_r2l は、前の論文の σ の計算（`block_sigma_fb.py`、① と同じく先頭空白を付ける、2-S；LLaDA と iLLaDA は bfloat16、bert-base は float32）で保存した値を使う | `sources.tsv` の sigma_* の行；走らせたコード `correction/data/runpod_prefix/code/`（LLaDA）、`correction/data/runpod_illada/code/`（iLLaDA）；bert-base の精度は前の論文と、文ごとの寄与の計算し直し（float32）とのずれ（トークンあたり中央値 1.7e-6）；`pca24_sigma_l2r_r2l.R` の照合（σ との差 ≤ 5e-11） | — | 照合 | |
 | M4 | 文ごとの寄与は、トークンの対数確率を保存させて計算し直した（`block_sigma_fb.py` に --save-tokens のパッチ） | `pca24/sigblk/sigfb_tokens.patch`；`pca24_sigblk_check.R` → `out/sigblk/check.txt` | \V{n.texts}件 × \V{blk.n.models} | 照合 |  |
-| M5 | 統計：LDA の交差検証の AUC（10分割 × 5回）、コーパス群をまたぐ当てはめ（片側 Wilcoxon）、Welch の t 検定、層別ブートストラップ（2000回）。AUC と前の論文の r の関係 r = 2 AUC − 1 | `pca24_sigma_direction.R`（lda_cv_auc、detail_rows）、`pca24_cyclic_dirs.R`（boot_auc） | — | — | |
-| M6 | 事前に決めた解析と探索の区別（各主張の「事前/探索」の列のとおり） | 各スクリプトの冒頭の記述と作業の日付 | — | — | 本文の書き方を決める |
+| M5 | 自己回帰モデル5つの ②-A、②-B の Δ_block は計算し直さず、前の論文の計算（`block_order_pll.py`；②-A は 2-T、②-B は 2-S、どちらも先頭空白なし）で保存した24通りの値を使う。私たちのコーパスと ChatGPT のコーパスだけで、Qwen3-4B の ②-B だけは7つのコーパス。保存してあるのは Δ_block だけなので、②-A、②-B は Δ_block の解析にだけ使う。MLM は ① だけ（bert-base のトークン化は、先頭空白にも 2-T、2-S にもよらない） | `sources.tsv` の delta2A_*、delta2B_* の行；`pca24_run.R` の読み込みの log（`out/delta2*/log.txt`：prefix_space FALSE、rearrange blocks（②-A）・text（②-B））；`correction/data/runpod_ab/code/`（走らせたコード：block_order_pll.py は GitHub の版に perms を保存する1行を足したもの、rented_run_delta_ab.sh は float32、cuda、SIGMA_PREFIX_SPACE=0、--rearrange blocks / text。17ファイルすべて `MD5SUMS_runpod_code.txt` と一致）；bert-base は前の論文 | \V{set.n.texts}件 × \V{set.n.models}（Qwen3-4B の ②-B は \V{set.n.2B.qwen}件） | 照合 |  |
+| M6 | 統計：LDA の交差検証の AUC（10分割 × 5回）、コーパス群をまたぐ当てはめ（片側 Wilcoxon）、Welch の t 検定、層別ブートストラップ（2000回）。AUC と前の論文の r の関係 r = 2 AUC − 1 | `pca24_sigma_direction.R`（lda_cv_auc、detail_rows）、`pca24_cyclic_dirs.R`（boot_auc） | — | — | |
+| M7 | 事前に決めた解析と探索の区別（各主張の「事前/探索」の列のとおり） | 各スクリプトの冒頭の記述と作業の日付 | — | — | 本文の書き方を決める |
 
 ## 3. 結果
 
@@ -110,6 +110,7 @@
 
 | 番号 | 主張 | 根拠 | 値 | 事前/探索 | 状態 |
 | --- | --- | --- | --- | --- | --- |
+| C4 | 経路の重みを時間反転で反対称と対称に分けるのは確率熱力学の標準的な分け方で、反対称な部分がエントロピー生成、対称な部分が frenesy にあたる。対応は定義の上の分け方までで、揺らぎの定理などは主張しない | Maes, Phys. Rep. 2020（arXiv:1904.10485）；Maes, Front. Phys. 2020；Basu & Maes 2015 | — | 文献 | 文献の確認 |
 | D1 | 4つの部分のうち、Δ_block（エントロピー生成）が見るのは反対称な部分だけで、σ^s の A を両端に置く効果と m^s の向きを問わない隣り合いは Δ_block には原理的に現れない | C2、C12、C16 | — | — | |
 | D2 | Δ_block の判別力は向きのある隣り合い（巡回の対比）から来ており、frenesy にあたる対称な部分も同じくらい分ける。したがって、因果の文章を分けることを不可逆性の印と読む根拠にはならない | C6、C15、C19、C21 | — | — | 言い過ぎないよう文面を確認 |
 | D3 | 先行研究の、1回の並べ替えによる尤度の変化の量（シャッフル検定、Continuous Structure Rate など）は、並べ方のベクトルの一つの座標で、位置の成分と隣り合いの成分が混ざっている | 文献（プロジェクトの文書 `claude/並べ替え応答ベクトルの先行研究.md`） | — | 文献 | 引用の確認 |
@@ -127,6 +128,24 @@
 | L5 | 計算し直した値は GPU の型と数値の精度によって少し違う（bfloat16 の LLaDA で中央値 6e-3） | C14a、C22 | |
 | L6 | bert-base について（前の論文で MLM の議論から外した理由との関係） | C23 | 要決定 |
 | L7 | 単語の重なりの対照は同じ綴りの単語だけを見ており、言い換えや意味の近さは見ていない。ChatGPT のコーパスでは重なりがほぼ完全に分けるので、言語モデルの対比が別に持つ分は小さい | C25、C27 | |
+
+## 段落の設計
+
+本文の段落を、書く順に並べた表。段落には `% para: 名前` を付ける。「初めて出す言葉」に挙げた言葉は、その段落より前の段落に出てはいけない（`check_paper.R` が止める）。挙げた言葉はその段落に出ていなければならない。言葉は一つずつ `` ` `` で囲み、`；` で区切る。数式の記号は `$...$` で書く。見出しは数えない。
+
+| 段落 | 主張 | 話題 | 初めて出す言葉 |
+| --- | --- | --- | --- |
+| texts.n | M1 | 文章の数（コーパス別、因果・非因果）と、4つの文 A〜D | `written text`；`causal text`；`non-causal text`；`Claude–Gemini corpus`；`ChatGPT corpus`；`sentences A, B, C and D` |
+| texts.sagawa | M1 | 沙川のコーパス5つ（ラベル、それぞれ別の大規模言語モデルが生成、100件ずつ） | `large language model` |
+| texts.ref1 | M1 | 前の論文が作った2つのコーパス（因果のグラフ、生成、判定、件数） | `causal graph`；`chain graph`；`empty graph`；`judge model` |
+| models | M2, M3 | 文章の解析に使ったモデル（どれも文章の生成には使っていない） | `autoregressive model`；`masked language model`；`masked diffusion language model` |
+| proc | M2, M3 | 文への分け方、24通りの並べ方、2つの作り方 2-T と 2-S | `sentence token sequence`；`arrangement`；`$\pi$`；`$x_\pi$`；`procedure 2-T`；`procedure 2-S`；`sentence character string`；`arranged sentence character string` |
+| settings | M2, M3, M5 | 作り方と先頭空白の有無で決まる3つの設定；L | `leading space`；`setting 1`；`setting 2A`；`setting 2B`；`$L$` |
+| ar.calc | M2 | 自己回帰モデルの log P と、① での計算し直し |  |
+| ar.ab | M5 | ②-A と ②-B は前の論文の保存値（Δ_block） | `$\Delta_{\mathrm{block}}$`；`reversed arrangement`；`$\bar{\pi}$` |
+| mlm.def | M3 | MLM の log P_ω（マスクを外す順序；左から組み立てると自己回帰モデルと同じ条件付け） | `unmasking order`；`$\omega$`；`left-to-right unmasking`；`right-to-left unmasking`；`$P_{\mathrm{l2r}}$`；`$P_{\mathrm{r2l}}$` |
+| mlm.stored | M3, M5 | MLM の保存値（① だけ、精度、bert-base のトークン化） |  |
+| mlm.tokens | M4 | 文ごとの寄与のための計算し直し |  |
 
 ## 未決
 

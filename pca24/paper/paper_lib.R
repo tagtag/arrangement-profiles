@@ -50,15 +50,16 @@ tex_paragraphs <- function(lines, file = "x.tex") {
   b <- tex_blocks(lines); out <- list()
   for (i in seq_len(nrow(b))) {
     ln <- b$start[i]:b$end[i]; L <- lines[ln]
-    cl <- grep("^\\s*%\\s*claim:", L); sr <- grep("^\\s*%\\s*src:", L)
+    cl <- grep("^\\s*%\\s*claim:", L); sr <- grep("^\\s*%\\s*src:", L); pa <- grep("^\\s*%\\s*para:", L)
     body <- tex_strip_comment(L); body[grepl(TEX_STRUCT, body)] <- ""
     txt <- paste(body, collapse = "\n")
     bare <- gsub("\\\\(V|ref|eqref|cite|citep|citet|label|url)\\{[^}]*\\}", "", txt)
     prose <- grepl("[A-Za-z]{2,}", gsub("\\\\[A-Za-z]+\\*?", "", bare))
     claims <- if (length(cl)) do.call(rbind, lapply(cl, function(j) cbind(parse_claim_tag(sub("^\\s*%\\s*claim:\\s*", "", L[j])), line = ln[j]))) else NULL
     srcs <- if (length(sr)) do.call(rbind, lapply(sr, function(j) cbind(parse_src_tag(sub("^\\s*%\\s*src:\\s*", "", L[j])), line = ln[j]))) else NULL
+    para <- if (length(pa)) trimws(sub("^\\s*%\\s*para:\\s*", "", L[pa])) else character()
     out[[length(out) + 1]] <- list(file = file, start = b$start[i], end = b$end[i], prose = prose, claims = claims, srcs = srcs,
-                                    text = body, lines = ln)
+                                    para = para, para_line = ln[pa], text = body, lines = ln)
   }
   out
 }
@@ -124,3 +125,77 @@ fun_text <- function(path, fun) {
   NULL
 }
 fun_md5 <- function(path, fun) { t <- fun_text(path, fun); if (is.null(t)) NA_character_ else substr(md5_string(t), 1, 8) }
+
+# ---------------------------------------------------------- paragraph plan --
+# The table under "## \u6bb5\u843d\u306e\u8a2d\u8a08" (paragraph plan) in paper/outline.md lists the paragraphs in the order
+# they are written: | name | claims | topic | words first used |  (each word in `backticks`).  Each paragraph of the
+# text carries  % para: name.  A word of the last column may not appear in any paragraph
+# before the one that lists it, and must appear in that one.  Words are matched without
+# regard to case, with an optional plural s; words written $...$ are symbols, matched in
+# the LaTeX source with case.  Headings are not counted.
+read_plan <- function(lines) {
+  h <- grep("^##\\s*\u6bb5\u843d\u306e\u8a2d\u8a08", lines, perl = TRUE); if (!length(h)) return(NULL)
+  nxt <- grep("^##\\s", lines, perl = TRUE); nxt <- nxt[nxt > h[1]]; end <- if (length(nxt)) nxt[1] - 1 else length(lines)
+  rows <- lines[seq(h[1] + 1, end)]; rows <- rows[grepl("^\\|", rows)]
+  rows <- rows[-1]; rows <- rows[!grepl("^\\|\\s*:?-{3}", rows)]   # the header row and the separator
+  cells <- lapply(rows, function(r) trimws(strsplit(sub("^\\|", "", sub("\\|\\s*$", "", r)), "|", fixed = TRUE)[[1]]))
+  cells <- Filter(function(x) length(x) >= 4 && grepl("^[a-z][a-z0-9.]*$", x[1]), cells)
+  split_list <- function(x, sep) { v <- gsub("^`|`$", "", trimws(strsplit(x, sep, perl = TRUE)[[1]])); v[nzchar(v) & v != "-" & v != "\uff08\u306a\u3057\uff09"] }
+  data.frame(id = vapply(cells, `[`, "", 1), stringsAsFactors = FALSE,
+             claims = I(lapply(cells, function(x) split_list(x[2], ","))),
+             topic = vapply(cells, `[`, "", 3),
+             terms = I(lapply(cells, function(x) split_list(x[4], "[\uff1b;]"))))
+}
+
+plan_text <- function(body) {
+  t <- paste(body, collapse = "\n")
+  t <- gsub("\\\\(V|ref|eqref|cite|citep|citet|label|url)\\{[^}]*\\}", " ", t)
+  t <- gsub("~", " ", t, fixed = TRUE); t <- gsub("--", "\u2013", t, fixed = TRUE, useBytes = TRUE)   # an en dash is -- in LaTeX
+  t <- enc2utf8(t); Encoding(t) <- "UTF-8"
+  list(prose = gsub("\\$[^$]*\\$", " ", t), all = t)
+}
+
+plan_has <- function(term, pt) {
+  u8 <- function(x) { x <- enc2utf8(x); Encoding(x) <- "UTF-8"; x }   # the plan and the text are UTF-8 in any locale
+  term <- u8(term); pt <- lapply(pt, u8)
+  esc <- function(x) u8(gsub("([.\\\\|()\\[\\]{}^$*+?])", "\\\\\\1", x, perl = TRUE, useBytes = TRUE))
+  if (grepl("^\\$.*\\$$", term)) {
+    inner <- sub("^\\$(.*)\\$$", "\\1", term)
+    pre <- if (startsWith(inner, "\\")) "(?<![A-Za-z])" else "(?<![A-Za-z\\\\])"
+    grepl(u8(paste0(pre, esc(inner), "(?![A-Za-z])")), pt$all, perl = TRUE)
+  } else {
+    w <- u8(strsplit(term, "\\s+", useBytes = TRUE)[[1]])
+    core <- paste(vapply(w, esc, ""), collapse = "\\s+")
+    grepl(u8(paste0("(?i)(?<![A-Za-z0-9-])", core, "(?:s|es)?(?![A-Za-z0-9])")), pt$prose, perl = TRUE)
+  }
+}
+
+# paras: the paragraphs of the text, in document order (tex_paragraphs, with $file)
+check_plan <- function(paras, plan) {
+  err <- character(); add <- function(p, ln, msg) err <<- c(err, sprintf("%s:%d: %s", p$file, ln, msg))
+  if (is.null(plan)) return(list(errors = "paper/outline.md has no ## \u6bb5\u843d\u306e\u8a2d\u8a08 table", unwritten = character()))
+  seen <- character(); last <- 0L
+  for (p in paras) {
+    if (!p$prose && !length(p$para)) next
+    if (!length(p$para)) { add(p, p$start, "paragraph without % para: (add it to the paragraph plan in paper/outline.md)"); next }
+    if (length(p$para) > 1) { add(p, p$para_line[2], "more than one % para: tag"); next }
+    id <- p$para; i <- match(id, plan$id)
+    if (is.na(i)) { add(p, p$para_line, sprintf("paragraph %s is not in the paragraph plan (paper/outline.md)", id)); next }
+    if (id %in% seen) { add(p, p$para_line, sprintf("paragraph %s appears twice", id)); next }
+    if (i < last) add(p, p$para_line, sprintf("paragraph %s comes after %s in the text but before it in the plan", id, plan$id[last]))
+    seen <- c(seen, id); last <- max(last, i)
+    tagged <- if (is.null(p$claims)) character() else setdiff(p$claims$claim, c("-", NA))
+    if (!setequal(tagged, plan$claims[[i]]))
+      add(p, p$para_line, sprintf("paragraph %s: its claims (%s) differ from the plan (%s)", id,
+                                  if (length(tagged)) paste(tagged, collapse = ",") else "-",
+                                  if (length(plan$claims[[i]])) paste(plan$claims[[i]], collapse = ",") else "-"))
+    pt <- plan_text(p$text)
+    for (j in seq_len(nrow(plan))) for (t in plan$terms[[j]]) {
+      if (j > i && plan_has(t, pt))
+        add(p, p$start, sprintf("paragraph %s uses '%s', which the plan first uses in the later paragraph %s", id, t, plan$id[j]))
+      if (j == i && !plan_has(t, pt))
+        add(p, p$start, sprintf("paragraph %s should first use '%s' (plan), but it does not appear", id, t))
+    }
+  }
+  list(errors = err, unwritten = setdiff(plan$id, seen))
+}

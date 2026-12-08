@@ -22,6 +22,10 @@
 | delta2A_* 5行 | Δ_block | 同上 | ②-A | correction/data/runpod_ab/results_delta_2a | 私たち・ChatGPT のコーパスのみ |
 | delta2B_* 5行 | Δ_block | 同上 | ②-B | correction/data/runpod_ab/results_delta_2b | gpt2 系は私たち・ChatGPT のコーパスのみ、Qwen3-4B は7つ |
 
+MLM の保存値（σ と Δ_l2r の行）を計算したコード：LLaDA は `correction/data/runpod_prefix/code/`（runpod_prefix.tgz、md5 459f10d3…）、iLLaDA は `correction/data/runpod_illada/code/`（runpod_prefix2.tgz、md5 084aa02d…）。どちらも block_sigma_fb.py を `--dtype bfloat16`、先頭空白ありで走らせた（2026-12-07 に置いた。Python と fixed_text_*.json は order-intervention/ の同じ名前のファイルと同じで、16件・17件すべてが各一式の MD5SUMS.txt と一致する。確かめ方は各 code/README.md）。bert-base の σ は化研で走らせたもので、ジョブのスクリプトは残っていない。前の論文は float32 と書いており、文ごとの寄与の計算し直し（float32）とのずれもトークンあたり中央値 1.7e-6。
+
+②-A・②-B の値は前の論文の計算（RunPod 4 × A100、2026-11-27、float32、先頭空白なし、②-A は --rearrange blocks、②-B は --rearrange text）。走らせたコードのうちリポジトリのほかの場所にない4つ（block_order_pll.py、rented_run_delta_ab.sh、start_ab.sh、status_ab.sh）を `correction/data/runpod_ab/code/` に置いた。残りの13ファイルは order-intervention/ の同じ名前のファイルと同じ。17ファイルすべてが `correction/data/runpod_ab/MD5SUMS_runpod_code.txt` と一致することは、`code/README.md` の1行で確かめられる。
+
 自己回帰モデルの ① の Δ_block は、24通りの値が残っていない（引き継ぎメモの 9：化研・GitHub の block_order_pll.py は "perms" を保存しない）。そのため、"perms" を保存する1行のパッチ `blkord_perms.patch` を当てて、化研の CPU で計算し直す（下の 2）。②-A・②-B の沙川のコーパスの値（化研の results_blkord、results_blkord_retok）も24通りが残っていないが、今回は計算し直さない。
 
 ## 化研での手順
@@ -80,7 +84,7 @@
     bash pca24/submit_delta1.sh submit          # 12コア×8本 + 最後のジョブ1本
     bash pca24/submit_delta1.sh status          # 進み具合
 
-RunPod の 2A・2B で使った block_order_pll.py（md5 0f50f4e4710773808a14e64eb1635d3e、runpod_ab.tgz の中）が見つかれば、パッチの代わりにそれを置いてもよい。ジョブはこの2つの md5 のどちらかでないと動かない。
+RunPod の 2A・2B で使った block_order_pll.py（md5 0f50f4e4710773808a14e64eb1635d3e）は `correction/data/runpod_ab/code/` に置いた（2026-12-07。GitHub の版に perms を保存する1行と2行の注釈を足したもの。パッチを当てた版とは注釈だけが違う）。パッチの代わりにそれを置いてもよい。ジョブはこの2つの md5 のどちらかでないと動かない。
 
 `check` で確かめること：
 
@@ -403,13 +407,13 @@ block_sigma_fb.py の結果に並べ方ごとに保存してある ll_l2r と ll
                                   Methods の段落が書き起こしたコード（pca24/ からのパスと関数。- はファイル全体）。@ はその関数の本文の md5 の先頭8文字
     % src: -                      コードによらない Methods の段落
 
-    Rscript paper/check_paper.R [--final]     # 検査を全部（下の1〜9）。誤りがあれば終了コード 1
+    Rscript paper/check_paper.R [--final]     # 検査を全部（下の1〜10）。誤りがあれば終了コード 1
     Rscript paper/stamp.R sec_results.tex:42 --note "読み直した"   # 読み直したあとに印を付け替え、paper/revisions.md に記録
     Rscript paper/stamp.R --claim C16          # C16 の印のある段落を全部
     Rscript paper/stamp.R --new                # 指紋や md5 がまだない印だけ（書いたばかりの段落。記録しない）
     Rscript paper/build.R [--final]            # 数値のマクロ → 検査 → LaTeX（paper/build/main.pdf）
 
-check_paper.R の検査：(1) 用語集、(2) 使わない言い方（outline.md、revisions.md、sec_*.tex）、(3) 古い表（check_fresh.R）、(4) 数値のマクロが今の表と仕様のとおりか（make_numbers.R --check）、(5) sec_*.tex の `\V{名前}` が定義されているか、(6) 打ち込んだ数（paper/allowed_numbers.tsv の型と理由に当たるもの、数式の中の整数は許す）、(7) 文のある段落に % claim: があるか、主張があらすじにあるか、指紋が今の値のものか、段落の `\V{名前}` がその段落の主張のものか、(8) sec_methods.tex の段落に % src: があるか、ファイルと関数があるか、md5 が今のものか、(9) どの段落も述べていない主張（ふだんは NOTE、--final では誤り）。
+check_paper.R の検査：(1) 用語集、(2) 使わない言い方（outline.md、revisions.md、sec_*.tex）、(3) 古い表（check_fresh.R）、(4) 数値のマクロが今の表と仕様のとおりか（make_numbers.R --check）、(5) sec_*.tex の `\V{名前}` が定義されているか、(6) 打ち込んだ数（paper/allowed_numbers.tsv の型と理由に当たるもの、数式の中の整数は許す）、(7) 文のある段落に % claim: があるか、主張があらすじにあるか、指紋が今の値のものか、段落の `\V{名前}` がその段落の主張のものか、(8) sec_methods.tex の段落に % src: があるか、ファイルと関数があるか、md5 が今のものか、(9) どの段落も述べていない主張（ふだんは NOTE、--final では誤り）。(10) 段落の設計（2026-12-08）：outline.md の「## 段落の設計」の表に、段落を書く順に、名前・主張・話題・その段落で初めて出す言葉を並べる。本文の段落には `% para: 名前` を付ける。検査は、段落が表の順に並んでいるか（ファイルは main.tex が読む順）、段落の % claim: が表の主張と同じか、表の「初めて出す言葉」が表のそれより前の段落に出ていないか、その段落には出ているかを見る。言葉は大文字小文字を区別せず、複数形の s も同じとみなす。`$...$` で書いた記号は LaTeX のまま区別して探す。見出しは数えない。まだ書いていない表の段落は NOTE（--final では誤り）。きっかけは、先頭空白の話を、それを扱う段落（settings）より前の段落（proc）に書いてしまったこと。表の話題と言葉を先に了承してもらい、本文がそこから外れたら検査が止める。本文の言葉と記号を表に合わせて直すときは、表も同時に直す。
 
 build.R はページの下に「commit（+ は未コミットの変更あり）/ numbers fresh か STALE / checks passed か FAILED / 日付」を印刷する（paper/build_info.tex、コミットしない）。--final は、古い表、検査の誤り、本文のない主張、未コミットの変更のどれかがあれば LaTeX の前で止まる。latexmk がない計算機では build_info.tex だけ書く（Overleaf で組む）。
 

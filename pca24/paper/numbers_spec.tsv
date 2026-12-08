@@ -7,8 +7,18 @@ n.ours	out/summary.tsv	source == "delta1_gpt2"	n_ours		%d		M1
 n.chatgpt	out/summary.tsv	source == "delta1_gpt2"	n_chatgpt		%d		M1	
 n.causal	out/sigma_direction/isotypic.tsv	grepl("^(sigma_|delta1_|delta_l2r_)", source)	n_causal	x[1]	%d	all(x == v)	M1	
 n.noncausal	out/sigma_direction/isotypic.tsv	grepl("^(sigma_|delta1_|delta_l2r_)", source)	n	x[1] - sel$n_causal[1]	%d	all(x - sel$n_causal == v) && v + V("n.causal") == V("n.texts")	M1	
+n.sagawa.per	out/sigma_LLaDA/scores.tsv	corpus_set == "sagawa"	PC1	as.vector(table(sel$corpus, sel$category))[1]	%d	length(unique(as.vector(table(sel$corpus, sel$category)))) == 1 && length(unique(sel$corpus)) * 2 * v == V("n.sagawa")	M1	every corpus of Ref. [sagawa2026] has this many causal and this many non-causal texts
+n.ours.causal	out/sigma_LLaDA/scores.tsv	corpus == "graphcorpus" & category == "causal"	PC1	length(x)	%d		M1	
+n.ours.noncausal	out/sigma_LLaDA/scores.tsv	corpus == "graphcorpus" & category == "noncausal"	PC1	length(x)	%d	v + V("n.ours.causal") == V("n.ours")	M1	
+n.ours.claude	out/sigma_LLaDA/scores.tsv	corpus == "graphcorpus" & generator == "claude"	PC1	length(x)	%d		M1	
+n.ours.gemini	out/sigma_LLaDA/scores.tsv	corpus == "graphcorpus" & generator == "gemini"	PC1	length(x)	%d	v + V("n.ours.claude") == V("n.ours")	M1	
+n.chatgpt.causal	out/sigma_LLaDA/scores.tsv	corpus == "graphcorpus_gpt" & category == "causal"	PC1	length(x)	%d		M1	
+n.chatgpt.noncausal	out/sigma_LLaDA/scores.tsv	corpus == "graphcorpus_gpt" & category == "noncausal"	PC1	length(x)	%d	v + V("n.chatgpt.causal") == V("n.chatgpt")	M1	
 ar.n.models	out/arlogp/compare.tsv		n_matched	length(x)	%d	all(x == V("n.texts")) && all(sel$n_new == V("n.texts"))	M2	every text recomputed for every autoregressive model
 blk.n.models	out/sigblk/compare.tsv		n_matched	length(x)	%d	all(x == V("n.texts"))	M4	every text recomputed token by token for every MLM
+set.n.texts	out/summary.tsv	setting %in% c("2A", "2B") & source != "delta2B_Qwen3-4B"	n_ours	sel$n_sagawa[1] + sel$n_ours[1] + sel$n_chatgpt[1]	%d	all(sel$n_sagawa == 0) && all(sel$n_sagawa + sel$n_ours + sel$n_chatgpt == v) && v == V("n.ours") + V("n.chatgpt")	M5,C7	settings 2A and 2B: the Claude-Gemini and ChatGPT corpora only (Qwen3-4B-Base in setting 2B aside)
+set.n.models	out/summary.tsv	setting == "2A"	n_ours	length(unique(sel$evaluator))	%d	v == V("ar.n.models") && setequal(sel$evaluator, tab$evaluator[tab$setting == "2B"])	M5,C7	every autoregressive model has settings 2A and 2B
+set.n.2B.qwen	out/summary.tsv	source == "delta2B_Qwen3-4B"	n_sagawa	sel$n_sagawa + sel$n_ours + sel$n_chatgpt	%d	v == V("n.texts")	M5	Qwen3-4B-Base in setting 2B has every text
 id.dim	out/identities/identities.tsv	check == "dimension"	value	min(x)	%d	all(x == 12) && length(x) == 4 && all(sel$ok)	C1	each of the four parts is 12-dimensional
 id.algebra.dev	out/identities/identities.tsv	source == "-" & check %in% c("symmetric and idempotent", "products of two different parts", "sum of the four parts minus the identity")	value	max(x)	sci1	v < 1e-12 && all(sel$ok)	C1	projectors: symmetric, idempotent, mutually orthogonal, complete
 id.n.texts	out/identities/identities.tsv	check == "48 values rebuilt from the four parts"	n	x[1]	%d	all(x == V("n.texts")) && length(x) == 3	C1,C2	

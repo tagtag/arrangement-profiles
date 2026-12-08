@@ -3,7 +3,7 @@ C1	238770ac	id.algebra.dev,id.dim,id.inner.max,id.n.texts,id.recon.max
 C2	031b1767	id.delta.pca.max,id.kernel.dev,id.ma.max,id.n.texts,id.rank,id.sa.max
 C5	fdceaaee	pc4.cor.2B.max,pc4.cor.2B.min,pc4.cor.bert,pc4.cor.max,pc4.cor.min
 C6	a3b37c59	cyc.auc.LLaDA,cyc.auc.Qwen3-4B,cyc.auc.bert,cyc.auc.gpt2,cyc.auc.gpt2-large,cyc.auc.gpt2-medium,cyc.auc.gpt2-xl,cyc.auc.iLLaDA
-C7	83ae427b	set.mid.1.max,set.mid.1.min,set.mid.2A.max,set.mid.2A.min,set.spread.max,set.spread.over.halfwidth
+C7	0dc27f5b	set.mid.1.max,set.mid.1.min,set.mid.2A.max,set.mid.2A.min,set.n.models,set.n.texts,set.spread.max,set.spread.over.halfwidth
 C8	ef20a7c0	iso.211.cv.Qwen3-4B,iso.31.cv.Qwen3-4B,iso.delta.211gt31.n,iso.delta.d31.max,iso.delta.d31.min,iso.delta.n,iso.delta.var31.max,iso.delta.var31.min,iso.full.cv.Qwen3-4B,iso.sigma.211.cv.illada,iso.sigma.31.cv.illada,iso.sigma.best.n,iso.sigma.dshare.4.31.min,iso.sigma.n
 C9	9f580d0b	cbd.auc.illada.l2r,cbd.auc.illada.mean,cbd.auc.illada.r2l,cbd.auc.illada.sigma,cbd.auc.llada.l2r,cbd.auc.llada.mean,cbd.auc.llada.r2l,cbd.auc.llada.sigma,cbd.meancausal.llada.l2r,cbd.meancausal.llada.r2l
 C10	d4bb51ff	mvl.ci_hi.illada,mvl.ci_hi.llada,mvl.ci_lo.illada,mvl.ci_lo.llada,mvl.ci_lo.sets.min,mvl.diff.illada,mvl.diff.llada
@@ -26,6 +26,7 @@ C25	8ecdb144	vl.ar.auc.max,vl.ar.auc.min,vl.ar.cor.max,vl.ar.cor.min,vl.ar.remov
 C26	0e691a3f	ov.auc.gen.GPT54,ov.auc.gen.Gemini31,ov.auc.gen.gemini,vl.ar.auc.GPT54.max,vl.ar.auc.GPT54.min,vl.ar.auc.Gemini31.max,vl.ar.auc.Gemini31.min,vl.ar.auc.gemini.max,vl.ar.auc.gemini.min,vl.auc.GPT54.illada,vl.auc.GPT54.llada,vl.auc.Gemini31.illada,vl.auc.Gemini31.llada,vl.auc.gemini.illada,vl.auc.gemini.llada
 C27	10054567	vl.ar.chatgpt.removed.max,vl.ar.chatgpt.removed.min,vl.ar.chatgpt.z_lm.max,vl.ar.chatgpt.z_lm.min,vl.chatgpt.removed.illada,vl.chatgpt.removed.llada,vl.chatgpt.z_lm.illada,vl.chatgpt.z_lm.llada
 C28	ccf52f8b	vl.ar.cyc.removed.max,vl.ar.cyc.removed.min,vl.cyc.removed.illada,vl.cyc.removed.llada
-M1	4fd8a418	n.causal,n.chatgpt,n.noncausal,n.ours,n.sagawa,n.texts
+M1	152c4c7b	n.causal,n.chatgpt,n.chatgpt.causal,n.chatgpt.noncausal,n.noncausal,n.ours,n.ours.causal,n.ours.claude,n.ours.gemini,n.ours.noncausal,n.sagawa,n.sagawa.per,n.texts
 M2	9afca17b	ar.n.models,n.texts
 M4	6293bb70	blk.n.models,n.texts
+M5	2367e613	set.n.2B.qwen,set.n.models,set.n.texts
