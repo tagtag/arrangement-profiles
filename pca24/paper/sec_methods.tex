@@ -82,7 +82,7 @@ In setting 2A and setting 2B, we did not recompute the autoregressive models.
 Instead, we used the values of $\Delta_{\mathrm{block}}(\pi)$ stored for every arrangement by the computation of Ref.~\cite{taguchi2026}, where $\Delta_{\mathrm{block}}(\pi) = [\log P(x_\pi) - \log P(x_{\bar{\pi}})]/L$ and $\bar{\pi}$ is the reversed arrangement.
 That computation ran the script of Ref.~\cite{taguchi2026}, changed only so that it stores $\Delta_{\mathrm{block}}(\pi)$ for every arrangement, in single precision.
 These values exist for all \V{set.n.models} autoregressive models for the \V{set.n.texts} written texts of the Claude--Gemini corpus and the ChatGPT corpus, and, for Qwen3-4B-Base in setting 2B, for all \V{set.n.2B.qwen} written texts.
-Because only $\Delta_{\mathrm{block}}$ was stored, settings 2A and 2B enter only the analyses of $\Delta_{\mathrm{block}}$.
+Because only the values of $\Delta_{\mathrm{block}}(\pi)$ were stored, settings 2A and 2B enter only the analyses of these values.
 
 % para: mlm.def
 % claim: M3
@@ -92,6 +92,7 @@ For a masked language model, the log-probability depends on the unmasking order 
 Starting from $x_\pi$ with every token masked, the tokens are unmasked one at a time, and $\log P_\omega(x_\pi) = \sum_k \log p(x_{o_k} \mid x_{o_{<k}})$, where $x_{o_{<k}}$ are the tokens already unmasked, at the positions $o_1, \ldots, o_{k-1}$, and the other positions stay masked.
 The positions are taken from left to right ($o_k = k$; left-to-right unmasking, $P_{\mathrm{l2r}}$) or from right to left (right-to-left unmasking, $P_{\mathrm{r2l}}$).
 With left-to-right unmasking, each token is thus conditioned on the tokens to its left, as in an autoregressive model, while the positions to its right are present as masked tokens.
+With right-to-left unmasking, each token is conditioned on the tokens to its right, and the positions to its left are masked; an autoregressive model that generates from left to right has no counterpart of this.
 
 % para: mlm.stored
 % claim: M3, M5 @2367e613
@@ -110,3 +111,90 @@ The tokenizer of bert-base-uncased removes the spaces before tokenization, so th
 % src: sigblk/rented_run_sigblk.sh - @32c50d23
 For the per-sentence contributions (described below), we recomputed the three masked language models with the same script and in the same precisions, changed only so that it also stores, for every arrangement, the token log-probability of every token in both unmasking orders and the number of tokens of each sentence token sequence.
 The recomputation covered all \V{n.texts} written texts and all \V{blk.n.models} masked language models.
+
+\subsection{Arrangement vectors and their four parts}
+\label{sec:parts}
+
+% para: vec.ell
+% claim: -
+% src: R/pca24_arlogp.R read_logp @a837a649
+% src: R/pca24_sigma_l2r_r2l.R extract_dirs @0898cdcd
+For each written text, we divide every log-probability by $L$ and call the result the log-probability per token: $\ell(\pi) = \log P(x_\pi)/L$ for an autoregressive model, and $\ell_\omega(\pi) = \log P_\omega(x_\pi)/L$ for a masked language model, with $\omega = \mathrm{l2r}, \mathrm{r2l}$.
+The same $L$ divides all 24 arrangements of a written text.
+We call the 24 values of such a quantity for one written text, ordered by arrangement, its arrangement vector, and write it in bold: $\bm{\ell}$ has the 24 components $\ell(\pi)$, and $\bm{\ell}_\omega$ has the 24 components $\ell_\omega(\pi)$.
+An autoregressive model thus gives one arrangement vector, $\bm{\ell}$, of 24 values, and a masked language model gives two, $\bm{\ell}_{\mathrm{l2r}}$ and $\bm{\ell}_{\mathrm{r2l}}$, of 24 values each, 48 values in all.
+
+% para: vec.msigma
+% claim: -
+% src: R/pca24_identities.R data_rows @8a63f370
+% src: ../order-intervention/block_sigma_fb.py sigma_fb @a138f80a
+We recombine the two arrangement vectors of a masked language model according to the exchange of the unmasking order, $\omega \to \bar{\omega}$, which swaps $\mathrm{l2r}$ and $\mathrm{r2l}$.
+The mean over the two unmasking orders, $\bm{m} = (\bm{\ell}_{\mathrm{l2r}} + \bm{\ell}_{\mathrm{r2l}})/2$, is unchanged by the exchange.
+The difference $\bm{\sigma} = \bm{\ell}_{\mathrm{l2r}} - \bm{\ell}_{\mathrm{r2l}}$ changes sign under the exchange; its component $\sigma(\pi)$ is the quantity $\sigma(x) = [\log P_{\mathrm{l2r}}(x) - \log P_{\mathrm{r2l}}(x)]/L$ of Ref.~\cite{taguchi2026} at $x = x_\pi$.
+Since $\bm{\ell}_{\mathrm{l2r}} = \bm{m} + \bm{\sigma}/2$ and $\bm{\ell}_{\mathrm{r2l}} = \bm{m} - \bm{\sigma}/2$, the 24 values of $\bm{m}$ and the 24 values of $\bm{\sigma}$ together determine the 48 values of $\bm{\ell}_{\mathrm{l2r}}$ and $\bm{\ell}_{\mathrm{r2l}}$, and are determined by them.
+
+% para: vec.delta
+% claim: -
+% src: R/pca24_identities.R data_rows @8a63f370
+For each unmasking order, we write $\bm{\Delta}_\omega$ for the arrangement vector with the components $\Delta_\omega(\pi) = \ell_\omega(\pi) - \ell_\omega(\bar{\pi})$.
+For a masked language model, Ref.~\cite{taguchi2026} computed $\Delta_{\mathrm{block}}(\pi)$ with $\log P_{\mathrm{l2r}}$ in place of $\log P$, so that its arrangement vector $\bm{\Delta}_{\mathrm{block}}$ is $\bm{\Delta}_{\mathrm{l2r}}$; for an autoregressive model, $\Delta_{\mathrm{block}}(\pi) = \ell(\pi) - \ell(\bar{\pi})$ (Section~\ref{sec:models}).
+$\bm{\Delta}_{\mathrm{r2l}}$ is the same difference for right-to-left unmasking, which has no counterpart in a left-to-right autoregressive model (Section~\ref{sec:models}); it is therefore not a $\bm{\Delta}_{\mathrm{block}}$.
+
+% para: parts.sa
+% claim: -
+% src: R/pca24_identities.R projectors @017aeae0
+For any arrangement vector $\bm{f}$, we write $\bm{f}^{\mathrm{s}}$ for its reversal-symmetric part and $\bm{f}^{\mathrm{a}}$ for its reversal-antisymmetric part, the arrangement vectors with the components $f^{\mathrm{s}}(\pi) = [f(\pi) + f(\bar{\pi})]/2$ and $f^{\mathrm{a}}(\pi) = [f(\pi) - f(\bar{\pi})]/2$, so that $\bm{f} = \bm{f}^{\mathrm{s}} + \bm{f}^{\mathrm{a}}$.
+In matrix form, $\bm{f}^{\mathrm{s}} = S\bm{f}$ and $\bm{f}^{\mathrm{a}} = A\bm{f}$ with $S = (I + R)/2$ and $A = (I - R)/2$, where $I$ is the $24 \times 24$ identity matrix and $R$ is the $24 \times 24$ matrix of reversal, $(R\bm{f})(\pi) = f(\bar{\pi})$.
+Reversal pairs every arrangement with a different one, so each of the two parts ranges over a 12-dimensional subspace of the 24-dimensional space of arrangement vectors.
+
+% para: parts.four
+% claim: C1 @238770ac
+% src: R/pca24_identities.R projectors @017aeae0
+% src: R/pca24_identities.R algebra_rows @35b2e3ef
+% src: R/pca24_identities.R data_rows @8a63f370
+Splitting $\bm{m}$ and $\bm{\sigma}$ in this way divides the 48 values of a masked language model into four parts, the arrangement vectors $\bm{m}^{\mathrm{s}}$, $\bm{m}^{\mathrm{a}}$, $\bm{\sigma}^{\mathrm{s}}$ and $\bm{\sigma}^{\mathrm{a}}$.
+To see that the split is exact, we stack the two arrangement vectors of a masked language model into one 48-dimensional column vector; since $\bm{\ell}_{\mathrm{l2r}} = \bm{m} + \bm{\sigma}/2$ and $\bm{\ell}_{\mathrm{r2l}} = \bm{m} - \bm{\sigma}/2$,
+\begin{equation}
+\begin{pmatrix} \bm{\ell}_{\mathrm{l2r}} \\ \bm{\ell}_{\mathrm{r2l}} \end{pmatrix}
+= \begin{pmatrix} \bm{m}^{\mathrm{s}} \\ \bm{m}^{\mathrm{s}} \end{pmatrix}
++ \begin{pmatrix} \bm{m}^{\mathrm{a}} \\ \bm{m}^{\mathrm{a}} \end{pmatrix}
++ \frac{1}{2} \begin{pmatrix} \bm{\sigma}^{\mathrm{s}} \\ -\bm{\sigma}^{\mathrm{s}} \end{pmatrix}
++ \frac{1}{2} \begin{pmatrix} \bm{\sigma}^{\mathrm{a}} \\ -\bm{\sigma}^{\mathrm{a}} \end{pmatrix}.
+\label{eq:fourparts}
+\end{equation}
+The four terms are obtained from the left-hand side by the $48 \times 48$ matrices
+\begin{equation}
+P_{m\mathrm{s}} = \frac{1}{2} \begin{pmatrix} S & S \\ S & S \end{pmatrix}, \quad
+P_{m\mathrm{a}} = \frac{1}{2} \begin{pmatrix} A & A \\ A & A \end{pmatrix}, \quad
+P_{\sigma\mathrm{s}} = \frac{1}{2} \begin{pmatrix} S & -S \\ -S & S \end{pmatrix}, \quad
+P_{\sigma\mathrm{a}} = \frac{1}{2} \begin{pmatrix} A & -A \\ -A & A \end{pmatrix},
+\label{eq:projectors}
+\end{equation}
+in that order.
+Since $S$ and $A$ are symmetric, $S^2 = S$, $A^2 = A$, $SA = 0$ and $S + A = I$, each of these matrices is a projector: it is symmetric and idempotent with trace \V{id.dim}, the product of any two of them is zero, and the four sum to the $48 \times 48$ identity matrix.
+The four parts therefore range over four mutually orthogonal \V{id.dim}-dimensional subspaces of the 48-dimensional space, the images of the projectors, which together make up the whole space; for each written text, the four terms of Eq.~\eqref{eq:fourparts} are mutually orthogonal 48-dimensional vectors.
+Numerically, the largest deviation from these identities was \V{id.algebra.dev}.
+On the stored values of the three masked language models for all \V{id.n.texts} written texts, the 48 values rebuilt from the four terms of Eq.~\eqref{eq:fourparts} differed from the stored values by at most \V{id.recon.max} in every component, and the inner products between the four terms for a written text were at most \V{id.inner.max} in absolute value.
+
+% para: parts.delta
+% claim: C2 @031b1767
+% src: R/pca24_identities.R projectors @017aeae0
+% src: R/pca24_identities.R algebra_rows @35b2e3ef
+% src: R/pca24_identities.R data_rows @8a63f370
+Since $\Delta_\omega(\pi) = \ell_\omega(\pi) - \ell_\omega(\bar{\pi}) = 2\ell_\omega^{\mathrm{a}}(\pi)$, that is, $\bm{\Delta}_\omega = 2\bm{\ell}_\omega^{\mathrm{a}}$, the two $\bm{\Delta}_\omega$ contain only reversal-antisymmetric parts: $\bm{m}^{\mathrm{a}} = (\bm{\Delta}_{\mathrm{l2r}} + \bm{\Delta}_{\mathrm{r2l}})/4$ and $\bm{\sigma}^{\mathrm{a}} = (\bm{\Delta}_{\mathrm{l2r}} - \bm{\Delta}_{\mathrm{r2l}})/2$.
+In the stacked form,
+\begin{equation}
+\begin{pmatrix} \bm{\Delta}_{\mathrm{l2r}} \\ \bm{\Delta}_{\mathrm{r2l}} \end{pmatrix}
+= \begin{pmatrix} 2A & 0 \\ 0 & 2A \end{pmatrix}
+\begin{pmatrix} \bm{\ell}_{\mathrm{l2r}} \\ \bm{\ell}_{\mathrm{r2l}} \end{pmatrix};
+\label{eq:deltamap}
+\end{equation}
+the matrix has rank \V{id.rank} and maps the terms of $\bm{m}^{\mathrm{s}}$ and $\bm{\sigma}^{\mathrm{s}}$ in Eq.~\eqref{eq:fourparts} to zero (largest value \V{id.kernel.dev}), so no $\bm{\Delta}_\omega$ determines $\bm{m}^{\mathrm{s}}$ or $\bm{\sigma}^{\mathrm{s}}$.
+On the stored values, $\bm{m}^{\mathrm{a}}$ and $(\bm{\Delta}_{\mathrm{l2r}} + \bm{\Delta}_{\mathrm{r2l}})/4$ differed by at most \V{id.ma.max} in every component, and $\bm{\sigma}^{\mathrm{a}}$ and $(\bm{\Delta}_{\mathrm{l2r}} - \bm{\Delta}_{\mathrm{r2l}})/2$ by at most \V{id.sa.max}, for all \V{id.n.texts} written texts and the three masked language models.
+$\bm{\Delta}_{\mathrm{l2r}}$ also agreed with the $\bm{\Delta}_{\mathrm{block}}$ computed from the same stored values in the way of Ref.~\cite{taguchi2026} to within \V{id.delta.pca.max} in every component, which comes from writing the latter to ten significant digits.
+
+% para: parts.ar
+% claim: C3
+% src: -
+For an autoregressive model, the same split gives $\bm{\ell} = \bm{\ell}^{\mathrm{s}} + \bm{\ell}^{\mathrm{a}}$ with $\bm{\ell}^{\mathrm{a}} = \bm{\Delta}_{\mathrm{block}}/2$.
+The block-level entropy production of Ref.~\cite{sagawa2026} is $L\,\Delta_{\mathrm{block}}(\mathrm{ABCD})$, the value at the written arrangement ABCD, and therefore depends only on $\bm{\ell}^{\mathrm{a}}$; the reversal-symmetric part $\bm{\ell}^{\mathrm{s}}$ does not enter it.

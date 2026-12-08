@@ -146,6 +146,13 @@
 | mlm.def | M3 | MLM の log P_ω（マスクを外す順序；左から組み立てると自己回帰モデルと同じ条件付け） | `unmasking order`；`$\omega$`；`left-to-right unmasking`；`right-to-left unmasking`；`$P_{\mathrm{l2r}}$`；`$P_{\mathrm{r2l}}$` |
 | mlm.stored | M3, M5 | MLM の保存値（① だけ、精度、bert-base のトークン化） |  |
 | mlm.tokens | M4 | 文ごとの寄与のための計算し直し |  |
+| vec.ell | - | トークンあたりの対数確率 ℓ（自己回帰モデル）、ℓ_ω（MLM）と、並べ方のベクトル（1件の書かれた文章の24個の値） | `log-probability per token`；`arrangement vector`；`$\ell$`；`$\ell_\omega$` |
+| vec.msigma | - | マスクを外す順序の入れ替え ω → ω̄。m と σ（σ は前の論文の量）。MLM の48個の値と、m と σ の48個は同じものを表す | `exchange of the unmasking order`；`$\bar{\omega}$`；`mean over the two unmasking orders`；`$m$`；`$\sigma$` |
+| vec.delta | - | Δ_ω。Δ_l2r は MLM の Δ_block で、自己回帰モデルの Δ_block も ℓ で書ける。Δ_r2l には自己回帰モデルの生成に対応するものがないので、Δ_block ではない | `$\Delta_\omega$`；`$\bm{\Delta}_{\mathrm{l2r}}$`；`$\bm{\Delta}_{\mathrm{r2l}}$` |
+| parts.sa | - | 逆順に対して対称な部分と反対称な部分（それぞれ12次元、f = f^s + f^a）と、それを取る行列 S、A、R | `reversal-symmetric part`；`reversal-antisymmetric part` |
+| parts.four | C1 | 4つの部分 m^s、m^a、σ^s、σ^a。それぞれ12次元で、過不足がない。代数と、3つの MLM の保存値での確かめ | `four parts`；`$\bm{m}^{\mathrm{s}}$`；`$\bm{m}^{\mathrm{a}}$`；`$\bm{\sigma}^{\mathrm{s}}$`；`$\bm{\sigma}^{\mathrm{a}}$` |
+| parts.delta | C2 | Δ_ω = 2ℓ_ω^a。m^a と σ^a は Δ_l2r と Δ_r2l から決まり、m^s と σ^s はどの Δ_ω からも決まらない。確かめ |  |
+| parts.ar | C3 | 自己回帰モデルでは ℓ = ℓ^s + ℓ^a、ℓ^a = Δ_block/2。沙川のブロック単位のエントロピー生成（書かれた順の L Δ_block）は ℓ^a だけを使う | `written arrangement`；`entropy production`；`block-level entropy production` |
 
 ## 未決
 
