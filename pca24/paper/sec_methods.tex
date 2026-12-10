@@ -50,6 +50,7 @@ None of these models generated any of the written texts.
 % src: ../order-intervention/aoar_core.py split_into_blocks @813a51c5
 For each written text, the token sequence of the written text is split into four sentence token sequences after every token whose text ends with ``.'', ``!'' or ``?''.
 The four sentences have 24 ($= 4!$) arrangements.
+We write an arrangement by listing the letters of the sentences in the order of the places they take: ABCD, the written arrangement, is the order of the written text, and BCDA, for example, has B at the first place and A at the fourth.
 For each arrangement, $\pi$, the token sequence $x_\pi$ is made by one of the two procedures of Ref.~\cite{taguchi2026}.
 Procedure 2-T joins the four sentence token sequences in the order $\pi$.
 Procedure 2-S decodes each sentence token sequence into a sentence character string, joins the four sentence character strings in the order $\pi$ with single spaces into the arranged sentence character string, and tokenizes it afresh.
@@ -112,7 +113,7 @@ The tokenizer of bert-base-uncased removes the spaces before tokenization, so th
 For the per-sentence contributions (described below), we recomputed the three masked language models with the same script and in the same precisions, changed only so that it also stores, for every arrangement, the token log-probability of every token in both unmasking orders and the number of tokens of each sentence token sequence.
 The recomputation covered all \V{n.texts} written texts and all \V{blk.n.models} masked language models.
 
-\subsection{Arrangement vectors and their four parts}
+\subsection{Arrangement profiles and their four parts}
 \label{sec:parts}
 
 % para: vec.ell
@@ -121,14 +122,15 @@ The recomputation covered all \V{n.texts} written texts and all \V{blk.n.models}
 % src: R/pca24_sigma_l2r_r2l.R extract_dirs @0898cdcd
 For each written text, we divide every log-probability by $L$ and call the result the log-probability per token: $\ell(\pi) = \log P(x_\pi)/L$ for an autoregressive model, and $\ell_\omega(\pi) = \log P_\omega(x_\pi)/L$ for a masked language model, with $\omega = \mathrm{l2r}, \mathrm{r2l}$.
 The same $L$ divides all 24 arrangements of a written text.
-We call the 24 values of such a quantity for one written text, ordered by arrangement, its arrangement vector, and write it in bold: $\bm{\ell}$ has the 24 components $\ell(\pi)$, and $\bm{\ell}_\omega$ has the 24 components $\ell_\omega(\pi)$.
-An autoregressive model thus gives one arrangement vector, $\bm{\ell}$, of 24 values, and a masked language model gives two, $\bm{\ell}_{\mathrm{l2r}}$ and $\bm{\ell}_{\mathrm{r2l}}$, of 24 values each, 48 values in all.
+We call the 24 values of such a quantity for one written text, ordered by arrangement, its arrangement profile, and treat it as a 24-dimensional vector, written in bold: $\bm{\ell}$ has the 24 components $\ell(\pi)$, and $\bm{\ell}_\omega$ has the 24 components $\ell_\omega(\pi)$.
+In general, we write an arrangement profile as $\bm{f}$ and its component for arrangement $\pi$ as $f(\pi)$; an arrangement profile may also hold weights, one for each arrangement, rather than the values of a quantity (Sections~\ref{sec:isotypic}--\ref{sec:contrasts}).
+An autoregressive model thus gives one arrangement profile, $\bm{\ell}$, of 24 values, and a masked language model gives two, $\bm{\ell}_{\mathrm{l2r}}$ and $\bm{\ell}_{\mathrm{r2l}}$, of 24 values each, 48 values in all.
 
 % para: vec.msigma
 % claim: -
 % src: R/pca24_identities.R data_rows @8a63f370
 % src: ../order-intervention/block_sigma_fb.py sigma_fb @a138f80a
-We recombine the two arrangement vectors of a masked language model according to the exchange of the unmasking order, $\omega \to \bar{\omega}$, which swaps $\mathrm{l2r}$ and $\mathrm{r2l}$.
+We recombine the two arrangement profiles of a masked language model according to the exchange of the unmasking order, $\omega \to \bar{\omega}$, which swaps $\mathrm{l2r}$ and $\mathrm{r2l}$.
 The mean over the two unmasking orders, $\bm{m} = (\bm{\ell}_{\mathrm{l2r}} + \bm{\ell}_{\mathrm{r2l}})/2$, is unchanged by the exchange.
 The difference $\bm{\sigma} = \bm{\ell}_{\mathrm{l2r}} - \bm{\ell}_{\mathrm{r2l}}$ changes sign under the exchange; its component $\sigma(\pi)$ is the quantity $\sigma(x) = [\log P_{\mathrm{l2r}}(x) - \log P_{\mathrm{r2l}}(x)]/L$ of Ref.~\cite{taguchi2026} at $x = x_\pi$.
 Since $\bm{\ell}_{\mathrm{l2r}} = \bm{m} + \bm{\sigma}/2$ and $\bm{\ell}_{\mathrm{r2l}} = \bm{m} - \bm{\sigma}/2$, the 24 values of $\bm{m}$ and the 24 values of $\bm{\sigma}$ together determine the 48 values of $\bm{\ell}_{\mathrm{l2r}}$ and $\bm{\ell}_{\mathrm{r2l}}$, and are determined by them.
@@ -136,24 +138,24 @@ Since $\bm{\ell}_{\mathrm{l2r}} = \bm{m} + \bm{\sigma}/2$ and $\bm{\ell}_{\mathr
 % para: vec.delta
 % claim: -
 % src: R/pca24_identities.R data_rows @8a63f370
-For each unmasking order, we write $\bm{\Delta}_\omega$ for the arrangement vector with the components $\Delta_\omega(\pi) = \ell_\omega(\pi) - \ell_\omega(\bar{\pi})$.
-For a masked language model, Ref.~\cite{taguchi2026} computed $\Delta_{\mathrm{block}}(\pi)$ with $\log P_{\mathrm{l2r}}$ in place of $\log P$, so that its arrangement vector $\bm{\Delta}_{\mathrm{block}}$ is $\bm{\Delta}_{\mathrm{l2r}}$; for an autoregressive model, $\Delta_{\mathrm{block}}(\pi) = \ell(\pi) - \ell(\bar{\pi})$ (Section~\ref{sec:models}).
+For each unmasking order, we write $\bm{\Delta}_\omega$ for the arrangement profile with the components $\Delta_\omega(\pi) = \ell_\omega(\pi) - \ell_\omega(\bar{\pi})$.
+For a masked language model, Ref.~\cite{taguchi2026} computed $\Delta_{\mathrm{block}}(\pi)$ with $\log P_{\mathrm{l2r}}$ in place of $\log P$, so that its arrangement profile $\bm{\Delta}_{\mathrm{block}}$ is $\bm{\Delta}_{\mathrm{l2r}}$; for an autoregressive model, $\Delta_{\mathrm{block}}(\pi) = \ell(\pi) - \ell(\bar{\pi})$ (Section~\ref{sec:models}).
 $\bm{\Delta}_{\mathrm{r2l}}$ is the same difference for right-to-left unmasking, which has no counterpart in a left-to-right autoregressive model (Section~\ref{sec:models}); it is therefore not a $\bm{\Delta}_{\mathrm{block}}$.
 
 % para: parts.sa
 % claim: -
 % src: R/pca24_identities.R projectors @017aeae0
-For any arrangement vector $\bm{f}$, we write $\bm{f}^{\mathrm{s}}$ for its reversal-symmetric part and $\bm{f}^{\mathrm{a}}$ for its reversal-antisymmetric part, the arrangement vectors with the components $f^{\mathrm{s}}(\pi) = [f(\pi) + f(\bar{\pi})]/2$ and $f^{\mathrm{a}}(\pi) = [f(\pi) - f(\bar{\pi})]/2$, so that $\bm{f} = \bm{f}^{\mathrm{s}} + \bm{f}^{\mathrm{a}}$.
+For any arrangement profile $\bm{f}$, we write $\bm{f}^{\mathrm{s}}$ for its reversal-symmetric part and $\bm{f}^{\mathrm{a}}$ for its reversal-antisymmetric part, the arrangement profiles with the components $f^{\mathrm{s}}(\pi) = [f(\pi) + f(\bar{\pi})]/2$ and $f^{\mathrm{a}}(\pi) = [f(\pi) - f(\bar{\pi})]/2$, so that $\bm{f} = \bm{f}^{\mathrm{s}} + \bm{f}^{\mathrm{a}}$.
 In matrix form, $\bm{f}^{\mathrm{s}} = S\bm{f}$ and $\bm{f}^{\mathrm{a}} = A\bm{f}$ with $S = (I + R)/2$ and $A = (I - R)/2$, where $I$ is the $24 \times 24$ identity matrix and $R$ is the $24 \times 24$ matrix of reversal, $(R\bm{f})(\pi) = f(\bar{\pi})$.
-Reversal pairs every arrangement with a different one, so each of the two parts ranges over a 12-dimensional subspace of the 24-dimensional space of arrangement vectors.
+Reversal pairs every arrangement with a different one, so each of the two parts ranges over a 12-dimensional subspace of the 24-dimensional space of arrangement profiles.
 
 % para: parts.four
 % claim: C1 @238770ac
 % src: R/pca24_identities.R projectors @017aeae0
 % src: R/pca24_identities.R algebra_rows @35b2e3ef
 % src: R/pca24_identities.R data_rows @8a63f370
-Splitting $\bm{m}$ and $\bm{\sigma}$ in this way divides the 48 values of a masked language model into four parts, the arrangement vectors $\bm{m}^{\mathrm{s}}$, $\bm{m}^{\mathrm{a}}$, $\bm{\sigma}^{\mathrm{s}}$ and $\bm{\sigma}^{\mathrm{a}}$.
-To see that the split is exact, we stack the two arrangement vectors of a masked language model into one 48-dimensional column vector; since $\bm{\ell}_{\mathrm{l2r}} = \bm{m} + \bm{\sigma}/2$ and $\bm{\ell}_{\mathrm{r2l}} = \bm{m} - \bm{\sigma}/2$,
+Splitting $\bm{m}$ and $\bm{\sigma}$ in this way divides the 48 values of a masked language model into four parts, the arrangement profiles $\bm{m}^{\mathrm{s}}$, $\bm{m}^{\mathrm{a}}$, $\bm{\sigma}^{\mathrm{s}}$ and $\bm{\sigma}^{\mathrm{a}}$.
+To see that the split is exact, we stack the two arrangement profiles of a masked language model into one 48-dimensional column vector; since $\bm{\ell}_{\mathrm{l2r}} = \bm{m} + \bm{\sigma}/2$ and $\bm{\ell}_{\mathrm{r2l}} = \bm{m} - \bm{\sigma}/2$,
 \begin{equation}
 \begin{pmatrix} \bm{\ell}_{\mathrm{l2r}} \\ \bm{\ell}_{\mathrm{r2l}} \end{pmatrix}
 = \begin{pmatrix} \bm{m}^{\mathrm{s}} \\ \bm{m}^{\mathrm{s}} \end{pmatrix}
@@ -198,3 +200,344 @@ $\bm{\Delta}_{\mathrm{l2r}}$ also agreed with the $\bm{\Delta}_{\mathrm{block}}$
 % src: -
 For an autoregressive model, the same split gives $\bm{\ell} = \bm{\ell}^{\mathrm{s}} + \bm{\ell}^{\mathrm{a}}$ with $\bm{\ell}^{\mathrm{a}} = \bm{\Delta}_{\mathrm{block}}/2$.
 The block-level entropy production of Ref.~\cite{sagawa2026} is $L\,\Delta_{\mathrm{block}}(\mathrm{ABCD})$, the value at the written arrangement ABCD, and therefore depends only on $\bm{\ell}^{\mathrm{a}}$; the reversal-symmetric part $\bm{\ell}^{\mathrm{s}}$ does not enter it.
+
+\subsection{Isotypic components and first-order contrasts}
+\label{sec:isotypic}
+
+% para: s4.def
+% claim: -
+% src: R/pca24_sigma_direction.R right_mat @6bcd3735
+% src: R/pca24_sigma_direction.R proj_iso @471d0bc9
+% src: R/pca24_sigma_direction.R - @97e3eda5
+We regard an arrangement $\pi$ as the map that assigns to each place $p = 1, 2, 3, 4$ the sentence $\pi(p)$ that comes at that place; for example, the written arrangement ABCD has $\pi(1) = \mathrm{A}$, $\pi(2) = \mathrm{B}$, $\pi(3) = \mathrm{C}$ and $\pi(4) = \mathrm{D}$.
+The symmetric group $S_4$, the group of all bijections of $\{1, 2, 3, 4\}$ onto itself, acts on the places: for $\tau \in S_4$, $\pi \circ \tau$ is the arrangement with $(\pi \circ \tau)(p) = \pi(\tau(p))$, which puts at place $p$ the sentence that $\pi$ puts at place $\tau(p)$.
+For example, if $\pi = \mathrm{ABCD}$ and $\tau$ exchanges the first and second places, then $\pi \circ \tau = \mathrm{BACD}$.
+Each $\tau$ thus defines a $24 \times 24$ matrix $R_\tau$ by $(R_\tau \bm{f})(\pi) = f(\pi \circ \tau)$, which rearranges the 24 components of an arrangement profile.
+Under this action the 24-dimensional space of arrangement profiles splits into five isotypic components $V_\lambda$, labelled by the five partitions of four, $\lambda = (4)$, $(3,1)$, $(2,2)$, $(2,1,1)$ and $(1,1,1,1)$, which no relabelling mixes~\cite{diaconis1988}.
+The projector onto $V_\lambda$ is $P_\lambda = (d_\lambda/24) \sum_{\tau \in S_4} \chi_\lambda(\tau) R_\tau$, where the character $\chi_\lambda(\tau)$ is a number that depends only on the cycle type of $\tau$, that is, on whether $\tau$ is the identity, one swap of two places, two swaps of two disjoint pairs of places, a three-cycle or a four-cycle; it is listed in Table~\ref{tab:isotypic}~\cite{diaconis1988}, and $d_\lambda = \chi_\lambda(e)$ is its value at the identity $e$.
+Since $R_\tau$ only rearranges the components, $R_\tau^{\mathsf{T}} = R_\tau^{-1} = R_{\tau^{-1}}$, and since $\chi_\lambda(\tau^{-1}) = \chi_\lambda(\tau)$, $P_\lambda$ is symmetric; by the orthogonality relations of the characters, $P_\lambda^2 = P_\lambda$, $P_\lambda P_\mu = 0$ for $\lambda \neq \mu$, and $\sum_\lambda P_\lambda = I$~\cite{diaconis1988}.
+Each $P_\lambda$ is thus an orthogonal projector, symmetric and idempotent, and the five components are mutually orthogonal.
+The component $V_\lambda$ has dimension $d_\lambda^2$ (Table~\ref{tab:isotypic}).
+Relabelling the sentences instead of the places gives the same five components.
+
+% para: tab.s4
+% claim: -
+% src: R/pca24_sigma_direction.R - @97e3eda5
+\begin{table}[t]
+\centering
+\caption{The isotypic components $V_\lambda$ of $S_4$ on the space of arrangement profiles: $d_\lambda$, the dimension of $V_\lambda$, the dimensions of its reversal-symmetric and reversal-antisymmetric parts, and the character $\chi_\lambda(\tau)$ for each cycle type of $\tau$; the number of $\tau$ of each cycle type is given in parentheses~\cite{diaconis1988}.}
+\label{tab:isotypic}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{ccccc|ccccc}
+\hline
+ & & & \multicolumn{2}{c|}{reversal-} & \multicolumn{5}{c}{$\chi_\lambda(\tau)$ by the cycle type of $\tau$} \\
+$\lambda$ & $d_\lambda$ & $\dim V_\lambda$ & symmetric & antisymmetric & identity & one swap & two swaps & three-cycle & four-cycle \\
+ & & & & & $(1)$ & $(6)$ & $(3)$ & $(8)$ & $(6)$ \\
+\hline
+$(4)$ & $1$ & $1$ & $1$ & $0$ & $1$ & $1$ & $1$ & $1$ & $1$ \\
+$(3,1)$ & $3$ & $9$ & $3$ & $6$ & $3$ & $1$ & $-1$ & $0$ & $-1$ \\
+$(2,2)$ & $2$ & $4$ & $4$ & $0$ & $2$ & $0$ & $2$ & $-1$ & $0$ \\
+$(2,1,1)$ & $3$ & $9$ & $3$ & $6$ & $3$ & $-1$ & $-1$ & $0$ & $1$ \\
+$(1,1,1,1)$ & $1$ & $1$ & $1$ & $0$ & $1$ & $-1$ & $1$ & $1$ & $-1$ \\
+\hline
+\end{tabular}
+\end{table}
+
+% para: s4.meaning
+% claim: -
+% src: R/pca24_sigma_direction.R first_order_table @45841a17
+% src: R/pca24_sigma_direction.R proj_iso @471d0bc9
+The components have simple meanings~\cite{diaconis1988}.
+$V_{(4)}$ consists of the constant arrangement profiles and carries the mean over the 24 arrangements.
+$V_{(3,1)}$, the first-order component, is the part of an arrangement profile that is determined by which sentence comes at which place: it is fixed by the $4 \times 4$ table whose entry for sentence $i$ and place $p$ is the mean of $f(\pi)$ over the six arrangements that put sentence $i$ at place $p$, minus the mean over the 24 arrangements.
+Since every sentence comes at some place and every place holds some sentence, the rows and the columns of this table sum to zero, so that it has $(4-1)^2 = 9$ free entries, the dimension of $V_{(3,1)}$.
+$V_{(2,2)}$ and $V_{(2,1,1)}$, the second-order components, are what pairs of sentences at pairs of places add to the first-order component: $V_{(2,2)}$ is the part that unordered pairs add, and $V_{(2,1,1)}$ the further part that ordered pairs add.
+$V_{(1,1,1,1)}$ is spanned by the arrangement profile whose component is $+1$ for the arrangements obtained from the written arrangement by an even number of swaps of two sentences and $-1$ for those obtained by an odd number.
+
+% para: s4.rev
+% claim: -
+% src: R/pca24_sigma_direction.R proj_iso @471d0bc9
+% src: R/pca24_identities.R projectors @017aeae0
+Reversal relabels the places by $p \to 5 - p$, so the matrix $R$ of Section~\ref{sec:parts} is one of the $R_\tau$, and every $V_\lambda$ is closed under reversal.
+$V_{(4)}$, $V_{(2,2)}$ and $V_{(1,1,1,1)}$ lie entirely in the reversal-symmetric subspace, whereas $V_{(3,1)}$ and $V_{(2,1,1)}$ each split into a 3-dimensional reversal-symmetric part and a 6-dimensional reversal-antisymmetric part (Table~\ref{tab:isotypic}).
+Every $\bm{\Delta}_\omega$, and hence $\bm{m}^{\mathrm{a}}$ and $\bm{\sigma}^{\mathrm{a}}$ (Section~\ref{sec:parts}), therefore lies in the sum $V_{(3,1)} \oplus V_{(2,1,1)}$.
+
+% para: s4.share
+% claim: -
+% src: R/pca24_sigma_direction.R iso_rows @8f4a5d47
+For a quantity and a model, let $\bm{f}_t$ be the arrangement profile of written text $t$ and $\bar{\bm{f}}$ the mean of $\bm{f}_t$ over the written texts.
+The variance share of a component $V_\lambda$ is $\sum_t \| P_\lambda (\bm{f}_t - \bar{\bm{f}}) \|^2 / \sum_t \| \bm{f}_t - \bar{\bm{f}} \|^2$, the fraction of the spread of the arrangement profiles around their mean that falls in that component.
+The mean-difference share of a component $V_\lambda$ is $\| P_\lambda \bm{d} \|^2 / \| \bm{d} \|^2$, where $\bm{d}$ is the mean arrangement profile of the causal texts minus that of the non-causal texts.
+Since the five projectors are orthogonal and sum to the identity, the five shares of each kind add up to one.
+
+% para: fo.basis
+% claim: -
+% src: R/pca24_sigma_direction.R poly_rows @ae9c1db0
+% src: R/pca24_sigma_direction.R - @97e3eda5
+The first-order component has an orthogonal basis that can be read directly.
+Let $q_1$, $q_2$ and $q_3$ be the linear, quadratic and cubic contrasts on $1, 2, 3, 4$, normalized to unit length:
+\begin{equation*}
+q_1 = (-3, -1, 1, 3)/\sqrt{20}, \quad q_2 = (1, -1, -1, 1)/2, \quad q_3 = (-1, 3, -3, 1)/\sqrt{20}.
+\end{equation*}
+For $a, b = 1, 2, 3$, the first-order contrast $\bm{\phi}_{ab}$ is the arrangement profile with the components $\phi_{ab}(\pi) = \sum_{i=1}^{4} q_a(i)\, q_b(p_\pi(i))$, where $i = 1, \ldots, 4$ stands for sentences A, B, C and D and $p_\pi(i)$ is the place of sentence $i$ in $\pi$; $q_a$ thus acts on the sentences and $q_b$ on the places.
+The nine $\bm{\phi}_{ab}$ are mutually orthogonal, each has squared length $8$, and together they span $V_{(3,1)}$.
+The first-order component of an arrangement profile $\bm{f}$ is therefore $\sum_{a,b} c_{ab} \bm{\phi}_{ab}$ with the coefficients $c_{ab} = \langle \bm{f}, \bm{\phi}_{ab} \rangle / 8$.
+
+% para: fo.meaning
+% claim: -
+% src: R/pca24_sigma_direction.R - @97e3eda5
+The contrasts over the four places have simple meanings: the quadratic one ($b = 2$) compares the two ends, the first and fourth places, with the middle, the second and third places, and is reversal-symmetric, whereas the linear and cubic ones ($b = 1, 3$) are reversal-antisymmetric.
+Likewise, the quadratic contrast over sentences A--D ($a = 2$) compares the outer sentences, A and D, with the inner sentences, B and C.
+A positive coefficient $c_{22}$ therefore means that $f(\pi)$ is larger, on average, when the outer sentences come at the two ends and the inner sentences in the middle.
+
+\subsection{Principal component analysis}
+\label{sec:pca}
+
+% para: pca.rows
+% claim: -
+% src: sources.tsv - @185df5b5
+% src: R/pca24_run.R extract_source @0f606d92
+We ran principal component analysis (PCA) on the arrangement profiles once for each quantity, model and setting: on $\bm{\sigma}$ and on $\bm{\Delta}_{\mathrm{block}}$ ($= \bm{\Delta}_{\mathrm{l2r}}$) for each of the three masked language models, and on $\bm{\Delta}_{\mathrm{block}}$ for each of the five autoregressive models in each of settings 1, 2A and 2B.
+Each PCA used the arrangement profiles of all the written texts for which the values exist (Section~\ref{sec:models}).
+
+% para: pca.proc
+% claim: -
+% src: R/pca24_run.R run_pca @693f40eb
+In each PCA, the arrangement profiles of the written texts are the rows of a data matrix with 24 columns, one for each arrangement.
+We subtracted from each column its mean over the written texts, did not rescale the columns, and did not subtract from an arrangement profile the mean of its own 24 components.
+The principal components are the eigenvectors of the covariance matrix of the columns, in decreasing order of their eigenvalues; the eigenvalue of a principal component is its variance, and we call the $k$th principal component PC$k$.
+The loadings of a principal component are the 24 components of its eigenvector, normalized to unit length, that is, its weights on the 24 arrangements; the score of a written text on it is the inner product of the loadings with the arrangement profile of the written text minus the column means.
+Since $\Delta_{\mathrm{block}}(\bar{\pi}) = -\Delta_{\mathrm{block}}(\pi)$, every $\bm{\Delta}_{\mathrm{block}}$ lies in the 12-dimensional reversal-antisymmetric subspace (Section~\ref{sec:parts}), so that at most $12$ principal components of $\bm{\Delta}_{\mathrm{block}}$ have nonzero variance, whereas all 24 principal components of $\bm{\sigma}$ can have nonzero variance; we count a variance as nonzero when it exceeds $10^{-10}$ times the sum of all the variances.
+The sign of a principal component, which PCA leaves open, was chosen so that its loading on the written arrangement ABCD is positive, or, if that loading is smaller than $10^{-8}$ in absolute value, so that its loading of largest absolute value is positive.
+
+% para: pca.cyc
+% claim: -
+% src: R/pca24_cyclic.R - @3e0d6874
+% src: R/pca24_cyclic.R pc4_rows @e997c0d7
+In the PCA of $\bm{\Delta}_{\mathrm{block}}$, we noticed that, for most models and settings, the loadings of PC4 were large and positive for the four arrangements in which the sentences follow the written order cyclically, with A coming after D (ABCD, BCDA, CDAB and DABC), and large and negative for their reversed arrangements (DCBA, ADCB, BADC and CBAD).
+To look for this shape in every principal component of every quantity, model and setting, we fixed it, after running the PCA, as the cyclic pattern $\bm{\gamma}$, the arrangement profile whose component $\gamma(\pi)$ is $+1$ for the former four arrangements, $-1$ for the latter four and $0$ for the other $16$ arrangements.
+For each PCA, we computed the Pearson correlation coefficient between the 24 loadings of each principal component with nonzero variance and the 24 components of $\bm{\gamma}$.
+We report this correlation for PC4 and for the principal component with the largest absolute correlation; when the scores of the latter are compared between causal and non-causal texts, they are first multiplied by the sign of its correlation.
+
+\subsection{Contrasts between arrangements, per-sentence contributions and word overlap}
+\label{sec:contrasts}
+
+% para: con.cyc
+% claim: -
+% src: R/pca24_cyclic.R cyclic_contrast @474bb3b3
+% src: R/pca24_cyclic_dirs.R quantities @d880b70e
+For any arrangement profile $\bm{f}$, the cyclic contrast is $c = \langle \bm{f}, \bm{\gamma} \rangle$, the inner product of $\bm{f}$ with the cyclic pattern (Section~\ref{sec:pca}); that is, $c$ is the sum of the values of $\bm{f}$ at ABCD, BCDA, CDAB and DABC minus the sum of its values at their reversed arrangements, DCBA, ADCB, BADC and CBAD.
+In the four arrangements ABCD, BCDA, CDAB and DABC, every sentence comes at every place exactly once, and the same holds for their reversed arrangements, so that any effect of which sentence comes at which place cancels in $c$.
+What remains concerns adjacent sentence pairs, where a sentence pair is two of the sentences A, B, C and D, and two sentences are adjacent when they come at consecutive places: across ABCD, BCDA, CDAB and DABC, the four orderings A followed by B, B followed by C, C followed by D and D followed by A each occur three times, and across the reversed arrangements, the opposite orderings each occur three times.
+The cyclic contrast therefore measures directed adjacency, in which one sentence followed by another is distinguished from the other way round; accordingly, the cyclic pattern lies entirely in the reversal-antisymmetric part of $V_{(2,1,1)}$ (Section~\ref{sec:isotypic}).
+For a reversal-antisymmetric arrangement profile, such as $\bm{\Delta}_{\mathrm{block}}$, $c$ is twice the sum of its values at ABCD, BCDA, CDAB and DABC.
+
+% para: con.adj
+% claim: -
+% src: R/pca24_meanlogp.R adjacency_per_text @9c2d2bfe
+% src: R/pca24_meanlogp.R - @12140c37
+For a sentence pair $ij$, the adjacency effect is
+\begin{equation*}
+\theta_{ij}(\bm{f}) = \frac{1}{12} \sum_{\pi:\, |\pi^{-1}(i) - \pi^{-1}(j)| = 1} f(\pi) \; - \; \frac{1}{12} \sum_{\pi:\, |\pi^{-1}(i) - \pi^{-1}(j)| \ge 2} f(\pi),
+\end{equation*}
+where $\pi^{-1}(i)$ is the place of sentence $i$ in $\pi$: the mean of $f(\pi)$ over the $12$ arrangements in which the two sentences are adjacent minus the mean over the other $12$ arrangements.
+It measures undirected adjacency: whether the two sentences are adjacent, in either order.
+Of the six sentence pairs, AB, BC and CD are the consecutive pairs, which follow each other in the written order, and AC, BD and AD are the other pairs.
+The consecutive-pair contrast is the mean of the adjacency effects of the consecutive pairs minus that of the other pairs,
+\begin{equation*}
+\kappa(\bm{f}) = \tfrac{1}{3} \bigl[ \theta_{\mathrm{AB}}(\bm{f}) + \theta_{\mathrm{BC}}(\bm{f}) + \theta_{\mathrm{CD}}(\bm{f}) \bigr] - \tfrac{1}{3} \bigl[ \theta_{\mathrm{AC}}(\bm{f}) + \theta_{\mathrm{BD}}(\bm{f}) + \theta_{\mathrm{AD}}(\bm{f}) \bigr].
+\end{equation*}
+
+% para: con.second
+% claim: -
+% src: R/pca24_meanlogp.R adjacency_rows @680f856e
+% src: R/pca24_sigma_direction.R proj_iso @471d0bc9
+An adjacency effect $\theta_{ij}(\bm{f})$ is a weighted sum of the 24 values $f(\pi)$, and its weights, taken as an arrangement profile, are reversal-symmetric and lie in $V_{(3,1)} \oplus V_{(2,2)}$.
+Therefore $\theta_{ij}(\bm{\Delta}_\omega) = 0$ for any $\bm{\Delta}_\omega$, and an adjacency effect depends on $\bm{f}$ only through its first-order component and its component in $V_{(2,2)}$.
+The second-order part of an adjacency effect is $\theta_{ij}(P_{(2,2)} \bm{f})$, the adjacency effect computed from $P_{(2,2)} \bm{f}$ instead of $\bm{f}$; it contains no effect of which sentence comes at which place.
+In the second-order part, a sentence pair and the pair of the other two sentences have the same value, $\theta_{\mathrm{AB}}(P_{(2,2)} \bm{f}) = \theta_{\mathrm{CD}}(P_{(2,2)} \bm{f})$, $\theta_{\mathrm{BC}}(P_{(2,2)} \bm{f}) = \theta_{\mathrm{AD}}(P_{(2,2)} \bm{f})$ and $\theta_{\mathrm{AC}}(P_{(2,2)} \bm{f}) = \theta_{\mathrm{BD}}(P_{(2,2)} \bm{f})$, so that only the three ways of dividing the four sentences into two pairs are distinguished.
+
+% para: con.ends
+% claim: -
+% src: R/pca24_sigma_direction.R sentence_effects_per_text @4d3c3007
+% src: R/pca24_sigma_l2r_r2l.R pos_effects @4414ff58
+The ends-minus-middle effect of sentence A is
+\begin{equation*}
+\psi_{\mathrm{A}}(\bm{f}) = \frac{1}{12} \sum_{\pi:\, \pi^{-1}(\mathrm{A}) \in \{1, 4\}} f(\pi) \; - \; \frac{1}{12} \sum_{\pi:\, \pi^{-1}(\mathrm{A}) \in \{2, 3\}} f(\pi),
+\end{equation*}
+the mean of $f(\pi)$ over the $12$ arrangements in which A comes at one of the two ends minus the mean over the $12$ arrangements in which A comes in the middle.
+Its weights, taken as an arrangement profile, depend only on the place of A and are unchanged by reversal, which maps the two ends to each other and the middle to itself; they therefore lie in the reversal-symmetric part of the first-order component $V_{(3,1)}$.
+Hence $\psi_{\mathrm{A}}(\bm{\Delta}_\omega) = 0$ for any $\bm{\Delta}_\omega$, and $\psi_{\mathrm{A}}(\bm{\sigma}) = \psi_{\mathrm{A}}(\bm{\sigma}^{\mathrm{s}})$.
+
+% para: con.tok
+% claim: -
+% src: R/pca24_sigblk_decomp.R comp_matrix @99e70ef9
+% src: R/pca24_sigblk_decomp.R effects_A @e5f860b8
+% src: sigblk/sigfb_tokens.patch - @023d1aea
+For a masked language model, $\log P_\omega(x_\pi)$ is the sum of the token log-probabilities of all tokens of $x_\pi$ (Section~\ref{sec:models}); we write $\log p_{\omega,k}(\pi)$ for the token log-probability of the $k$th token of $x_\pi$.
+We split $x_\pi$ into four sentence token sequences by the rule of Section~\ref{sec:models}, let $\mathcal{K}_s(\pi)$ be the set of indices $k$ of the tokens of sentence $s$, and call
+\begin{equation*}
+\ell^{(s)}_\omega(\pi) = \frac{1}{L} \sum_{k \in \mathcal{K}_s(\pi)} \log p_{\omega,k}(\pi)
+\end{equation*}
+the per-sentence contribution of sentence $s$; the four per-sentence contributions add up to $\ell_\omega(\pi)$, so that $\bm{\ell}_\omega = \bm{\ell}^{(\mathrm{A})}_\omega + \bm{\ell}^{(\mathrm{B})}_\omega + \bm{\ell}^{(\mathrm{C})}_\omega + \bm{\ell}^{(\mathrm{D})}_\omega$.
+Since $\psi_{\mathrm{A}}$ is linear,
+\begin{equation*}
+\psi_{\mathrm{A}}(\bm{\ell}_\omega) = \psi_{\mathrm{A}}(\bm{\ell}^{(\mathrm{A})}_\omega) + \bigl[ \psi_{\mathrm{A}}(\bm{\ell}^{(\mathrm{B})}_\omega) + \psi_{\mathrm{A}}(\bm{\ell}^{(\mathrm{C})}_\omega) + \psi_{\mathrm{A}}(\bm{\ell}^{(\mathrm{D})}_\omega) \bigr],
+\end{equation*}
+and we call the first term the part carried by the tokens of sentence A and the term in brackets the part carried by the tokens of the other sentences.
+For $\bm{\sigma} = \bm{\ell}_{\mathrm{l2r}} - \bm{\ell}_{\mathrm{r2l}}$, each part is the part for left-to-right unmasking minus that for right-to-left unmasking.
+
+% para: ov.words
+% claim: -
+% src: R/pca24_overlap.R split_sentences @20daa61d
+% src: R/pca24_overlap.R words_of @bde3514e
+% src: R/pca24_overlap.R stem_of @8666a40b
+A language model might favour the arrangements in which the consecutive pairs are adjacent simply because consecutive sentences of a causal text share words, for example when the result named in one sentence is named again in the next.
+To measure this without any language model, we computed the word overlap between the sentences of each written text from the written text alone.
+We split the written text into four sentences after every ``.'', ``!'' or ``?'' followed by a space, and took as the set $\mathcal{W}_s$ of words of sentence $s$ the maximal runs of the letters a--z in the lower-cased sentence that have two letters or more, excluding the function words listed in Appendix~\ref{app:fw}.
+We used two versions: the word forms as they are, and stemmed words, in which the first of the following endings that a word has is removed, provided that at least three letters remain: -ing; -ed; -ies, replaced by -y; -es after s, x, z, ch or sh; and -s not preceded by s.
+
+% para: ov.contrast
+% claim: -
+% src: R/pca24_overlap.R jaccard @72e11cbd
+% src: R/pca24_overlap.R overlap_matrix @c7ce89da
+For a sentence pair $ij$, the word overlap is the Jaccard index of the two sets of words,
+\begin{equation*}
+J_{ij} = \frac{|\mathcal{W}_i \cap \mathcal{W}_j|}{|\mathcal{W}_i \cup \mathcal{W}_j|},
+\end{equation*}
+with $J_{ij} = 0$ when neither sentence has a word.
+The overlap contrast of a written text is the mean word overlap of the consecutive pairs minus that of the other pairs,
+\begin{equation*}
+\kappa_{\mathrm{ov}} = \tfrac{1}{3} (J_{\mathrm{AB}} + J_{\mathrm{BC}} + J_{\mathrm{CD}}) - \tfrac{1}{3} (J_{\mathrm{AC}} + J_{\mathrm{BD}} + J_{\mathrm{AD}});
+\end{equation*}
+it has the same form as the consecutive-pair contrast $\kappa(\bm{f})$, but uses no language model.
+
+\subsection{Statistics, and pre-specified and exploratory analyses}
+\label{sec:stats}
+
+% para: st.groups
+% claim: -
+% src: R/pca24_sigma_direction.R detail_rows @a9e4b156
+% src: R/pca24_run.R CORPUS_SET @b6606f4c
+We compared causal texts with non-causal texts over all the written texts and within each of three corpus groups: the five corpora of Ref.~\cite{sagawa2026} together, the Claude--Gemini corpus and the ChatGPT corpus.
+For some quantities, we also compared them within the written texts of each generating large language model, that is, of each of the five large language models of Ref.~\cite{sagawa2026}, of Claude, of Gemini and of ChatGPT.
+
+% para: st.diff
+% claim: M6 @ec0b0ae5
+% src: R/pca24_sigma_direction.R welch @581f1c25
+% src: R/pca24_cyclic.R auc_of @2e586412
+For a quantity with one value per written text, such as a contrast, an effect, a coefficient $c_{ab}$ or a score on a principal component, the causal minus non-causal difference is the mean over the causal texts minus the mean over the non-causal texts; we tested it with Welch's t-test and give its 95\% confidence interval.
+The AUC of such a quantity is the probability that its value for a causal text exceeds its value for a non-causal text, with ties counted as one half; it is $1/2$ when the quantity does not separate the two kinds of written texts, and below $1/2$ when the quantity tends to be smaller for causal texts.
+
+% para: st.boot
+% claim: M6 @ec0b0ae5
+% src: R/pca24_cyclic.R boot_ci @6f2be5f2
+% src: R/pca24_cyclic_dirs.R boot_auc @c3341da7
+% src: R/pca24_cyclic_dirs.R direction_rows @99e39df3
+For the AUC of a contrast, we give a 95\% interval from a stratified bootstrap: the causal texts and the non-causal texts were resampled with replacement separately, each keeping its number of written texts, \V{st.boot.B} times, and the interval is the central 95\% of the resampled AUCs.
+For the difference between two AUCs on the same written texts, such as the AUCs of the cyclic contrasts of $\bm{m}$ and of $\bm{\ell}_{\mathrm{l2r}}$, both AUCs were computed on the same resamples, and the interval is that of their difference.
+
+% para: st.ref1
+% claim: M6 @ec0b0ae5
+% src: R/pca24_run.R midrank @1a5093fe
+% src: R/pca24_cyclic.R settings_rows @381eb808
+Ref.~\cite{taguchi2026} reported the rank-biserial correlation $r$ between a quantity and the kind of written text, which is related to the AUC by $r = 2\,\mathrm{AUC} - 1$.
+The quantity of Ref.~\cite{taguchi2026} for a written text is the midrank of the written arrangement: the fraction of the 24 values of $\bm{\Delta}_{\mathrm{block}}$ that are smaller than the value at ABCD, with the values equal to it, including itself, counted as one half.
+
+% para: st.lda
+% claim: M6 @ec0b0ae5
+% src: R/pca24_sigma_direction.R lda_fit @fbd95ab4
+% src: R/pca24_sigma_direction.R lda_score @c375d880
+We also separated causal texts from non-causal texts with linear discriminant analysis (LDA), fitted to $K$ numbers per written text: the $K = 24$ values of an arrangement profile, or its coordinates in an orthonormal basis of one of the $K$-dimensional subspaces listed below.
+For written text $t$, let $\bm{y}_t$ be the $K$-dimensional vector of these numbers, let $\bar{\bm{y}}$ be its mean over the $n$ written texts used in fitting, and let $Y$ be the $n \times K$ matrix whose rows are $(\bm{y}_t - \bar{\bm{y}})^{\mathsf{T}}$, with the singular value decomposition
+\begin{equation*}
+Y = \sum_{j=1}^{K} \eta_j \bm{a}_j \bm{e}_j^{\mathsf{T}}, \qquad \eta_1 \ge \eta_2 \ge \cdots \ge \eta_K \ge 0,
+\end{equation*}
+where the $n$-dimensional vectors $\bm{a}_j$ are orthonormal, and so are the $K$-dimensional vectors $\bm{e}_j$.
+With $k$ the number of singular values that satisfy $\eta_j^2 > 10^{-10}\, T$, where $T = \sum_t \| \bm{f}_t - \bar{\bm{f}} \|^2$ is the total sum of squares of the arrangement profiles over all the written texts compared (when the LDA is fitted to one corpus group, as described below, $T = \sum_j \eta_j^2$), let $Q = (\bm{e}_1, \ldots, \bm{e}_k)$ be the $K \times k$ matrix of the corresponding right singular vectors.
+The projected numbers $\bm{v}_t = Q^{\mathsf{T}} (\bm{y}_t - \bar{\bm{y}})$ then have $k \le K$ components, one for each dimension in which the numbers vary (for the 24 values of $\bm{\Delta}_{\mathrm{block}}$, which is reversal-antisymmetric, $k = 12$).
+With $\mathcal{C}$ and $\mathcal{N}$ the sets of causal and non-causal texts used in fitting, and $\bar{\bm{v}}_{\mathcal{C}}$ and $\bar{\bm{v}}_{\mathcal{N}}$ the means of $\bm{v}_t$ over them, the $k$-dimensional vector $\bm{u} = \bar{\bm{v}}_{\mathcal{C}} - \bar{\bm{v}}_{\mathcal{N}}$ and the $k \times k$ pooled within-group covariance matrix
+\begin{equation*}
+W = \frac{1}{n - 2} \Bigl[ \sum_{t \in \mathcal{C}} (\bm{v}_t - \bar{\bm{v}}_{\mathcal{C}})(\bm{v}_t - \bar{\bm{v}}_{\mathcal{C}})^{\mathsf{T}} + \sum_{t \in \mathcal{N}} (\bm{v}_t - \bar{\bm{v}}_{\mathcal{N}})(\bm{v}_t - \bar{\bm{v}}_{\mathcal{N}})^{\mathsf{T}} \Bigr]
+\end{equation*}
+give the $k$-dimensional weight vector of the LDA, $\bm{w} = W^{-1}\bm{u}$, and the score of written text $t$,
+\begin{equation*}
+g_t = \bm{w}^{\mathsf{T}} \bm{v}_t,
+\end{equation*}
+whose mean over the causal texts exceeds that over the non-causal texts by $\bm{w}^{\mathsf{T}}\bm{u} = D^2$, where $D = (\bm{u}^{\mathsf{T}} W^{-1} \bm{u})^{1/2}$ is the Mahalanobis distance between the two group means.
+
+% para: st.cv
+% claim: M6 @ec0b0ae5
+% src: R/pca24_sigma_direction.R lda_cv_auc @a4773939
+The cross-validated AUC of an LDA is the AUC of the scores of written texts that were not used in fitting it.
+The written texts were divided at random into \V{st.folds} folds, with the causal texts and the non-causal texts each spread as evenly as possible over the folds; each fold was left out in turn, the LDA was fitted to the other written texts, and the left-out written texts were scored.
+The AUC of the scores $g_t$ so obtained for all written texts was averaged over \V{st.reps} such divisions.
+
+% para: st.sub
+% claim: -
+% src: R/pca24_sigma_direction.R iso_rows @8f4a5d47
+% src: R/pca24_sigma_direction.R - @97e3eda5
+The subspaces used for the LDA are each isotypic component $V_\lambda$ alone ($V_\lambda$ only), unless the arrangement profiles have no variance in $V_\lambda$; the sum of the other four components ($V_\lambda$ removed); the reversal-symmetric subspace; its 11-dimensional part orthogonal to $V_{(4)}$, which leaves out the mean over the 24 arrangements; and the reversal-antisymmetric subspace.
+Their orthogonal projectors are $P_\lambda$, $I - P_\lambda$, $S$, $S - P_{(4)}$ and $A$: $S$ and $A$ are symmetric and idempotent (Section~\ref{sec:parts}), and $S - P_{(4)}$ is an orthogonal projector because $V_{(4)}$, which consists of the constant arrangement profiles, lies in the reversal-symmetric subspace.
+An orthogonal projector $P$ onto a $K$-dimensional subspace has only the eigenvalues $1$ and $0$, the eigenvalue $1$ with multiplicity $K$, and since $P$ is symmetric, it has $K$ orthonormal eigenvectors with eigenvalue $1$, which form an orthonormal basis $\bm{b}_1, \ldots, \bm{b}_K$ of the subspace:
+\begin{equation*}
+P \bm{b}_j = \bm{b}_j, \qquad \langle \bm{b}_i, \bm{b}_j \rangle = \delta_{ij} \qquad (i, j = 1, \ldots, K).
+\end{equation*}
+We computed them by the eigendecomposition of $P$ for each subspace except the sum of four components, whose basis consists of the basis vectors of those four components, orthonormal because the components are mutually orthogonal.
+The coordinates of an arrangement profile $\bm{f}$ in the subspace are the $K$ inner products $\langle \bm{f}, \bm{b}_j \rangle$.
+Another orthonormal basis of the same subspace changes the coordinates by an orthogonal matrix, which leaves $k$, $D$ and the scores $g_t$ of the LDA unchanged, so that the results do not depend on the choice of the basis.
+
+% para: st.cross
+% claim: M6 @ec0b0ae5
+% src: R/pca24_sigma_direction.R detail_rows @a9e4b156
+In the cross-group evaluation, the LDA was fitted to the written texts of one corpus group, the corpora of Ref.~\cite{sagawa2026} or the Claude--Gemini corpus, and its scores were used, unchanged, on each of the other corpus groups; we give the AUC there and the $p$-value of the one-sided Wilcoxon rank-sum test of whether the scores of the causal texts are larger.
+
+% para: st.len
+% claim: -
+% src: R/pca24_sigma_direction.R detail_rows @a9e4b156
+To see whether the ends-minus-middle effect of sentence A in $\bm{\sigma}$ depends on the length of A, we fitted, for each masked language model and over all written texts, the least-squares regression
+\begin{equation*}
+\psi_{\mathrm{A}}(\bm{\sigma}_t) = \alpha_{g(t)} + \beta_{\mathrm{causal}}\, \xi_t + \beta_{\mathrm{length}}\, \rho_t + \varepsilon_t,
+\end{equation*}
+where $\bm{\sigma}_t$ is $\bm{\sigma}$ of written text $t$, $\alpha_{g(t)}$ is an intercept for the corpus group $g(t)$ of written text $t$, $\xi_t$ is $1$ for causal texts and $0$ for non-causal texts, and $\rho_t$ is the relative length of A,
+\begin{equation*}
+\rho_t = \frac{N_{t,\mathrm{A}}}{(N_{t,\mathrm{A}} + N_{t,\mathrm{B}} + N_{t,\mathrm{C}} + N_{t,\mathrm{D}})/4},
+\end{equation*}
+with $N_{t,s}$ the number of words of sentence $s$ of written text $t$; the written text is split into sentences as in Section~\ref{sec:contrasts}, and the words are the strings separated by spaces.
+We give the $t$-value of $\beta_{\mathrm{causal}}$.
+
+% para: st.ov
+% claim: -
+% src: R/pca24_overlap.R versus_rows @173696c7
+For a contrast $h_t$ of written text $t$ computed with a language model, such as the consecutive-pair contrast $\kappa(\bm{m}_t)$ of $\bm{m}$ of written text $t$, we fitted over all written texts the least-squares regression
+\begin{equation*}
+h_t = \mu_{g(t)} + \nu_{g(t)}\, \kappa_{\mathrm{ov},t} + \varepsilon_t,
+\end{equation*}
+with an intercept $\mu_g$ and a slope $\nu_g$ for each corpus group $g$, where $\kappa_{\mathrm{ov},t}$ is the overlap contrast of written text $t$; the AUC with the overlap contrast regressed out is the AUC of the residuals $\hat{\varepsilon}_t$.
+We also fitted, within each set of written texts compared, the logistic regression
+\begin{equation*}
+\log \frac{\Pr(\xi_t = 1)}{\Pr(\xi_t = 0)} = \zeta_0 + \zeta_h\, \tilde{h}_t + \zeta_{\mathrm{ov}}\, \tilde{\kappa}_{\mathrm{ov},t},
+\end{equation*}
+where a tilde denotes standardization to zero mean and unit variance within that set, and $\zeta_0$ is replaced by an intercept $\zeta_{g(t)}$ for each corpus group when all written texts are used; we give the $z$-values of $\zeta_h$ and $\zeta_{\mathrm{ov}}$.
+
+% para: st.prereg
+% claim: M7
+% src: -
+We call an analysis a pre-specified analysis when its procedure and its contrasts were fixed before its results were seen, and an exploratory analysis when they were chosen after its results were seen.
+The pre-specified analyses are the following, where $\bm{f}$ is $\bm{m}$ or $\bm{\ell}$ of an autoregressive model:
+\begin{itemize}
+\item the LDA of $\bm{f}$ on the coordinates in each $V_\lambda$ ($V_\lambda$ only and $V_\lambda$ removed), in the reversal-symmetric subspace and its 11-dimensional part orthogonal to $V_{(4)}$, and in the reversal-antisymmetric subspace, with the cross-group evaluation;
+\item the consecutive-pair contrast $\kappa(\bm{f})$, the same contrast $\kappa(P_{(2,2)} \bm{f})$ of the second-order part, and the coefficients $c_{ab}$ of $\bm{m}$;
+\item the cyclic contrasts $\langle \bm{\ell}_{\mathrm{l2r}}, \bm{\gamma} \rangle$, $\langle \bm{\ell}_{\mathrm{r2l}}, \bm{\gamma} \rangle$, $\langle \bm{\sigma}, \bm{\gamma} \rangle$ and $\langle \bm{m}, \bm{\gamma} \rangle$, and the difference between the AUCs of $\langle \bm{m}, \bm{\gamma} \rangle$ and $\langle \bm{\ell}_{\mathrm{l2r}}, \bm{\gamma} \rangle$, computed after $\bm{\gamma}$ had been fixed;
+\item the split of $\psi_{\mathrm{A}}(\bm{\ell}_\omega)$ into the part carried by the tokens of sentence A and the part carried by the tokens of the other sentences.
+\end{itemize}
+The exploratory analyses are the following:
+\begin{itemize}
+\item the PCA of $\bm{\sigma}$ and of $\bm{\Delta}_{\mathrm{block}}$, the cyclic pattern $\bm{\gamma}$ read off from it, and the cyclic contrast $\langle \bm{\Delta}_{\mathrm{block}}, \bm{\gamma} \rangle$ in every model and setting;
+\item the LDA of $\bm{\sigma}$ and of $\bm{\Delta}_{\mathrm{block}}$ on the coordinates in each $V_\lambda$, and of $\bm{\sigma}$ in the reversal-symmetric and reversal-antisymmetric subspaces, with the cross-group evaluation;
+\item $\psi_{\mathrm{A}}(\bm{\sigma})$, $\psi_{\mathrm{A}}(\bm{\ell}_{\mathrm{l2r}})$ and $\psi_{\mathrm{A}}(\bm{\ell}_{\mathrm{r2l}})$, the regression of $\psi_{\mathrm{A}}(\bm{\sigma}_t)$ that includes the relative length of A, and the sizes of the two parts of $\psi_{\mathrm{A}}(\bm{\sigma})$;
+\item $\kappa(\bm{\sigma})$ and $\kappa(\bm{\ell}_{\mathrm{l2r}})$, and the choice of $c_{22}$ among the coefficients $c_{ab}$ of $\bm{m}$;
+\item the word overlap $J_{ij}$, the overlap contrast $\kappa_{\mathrm{ov}}$ and the regressions that include it.
+\end{itemize}
+We did not correct the $p$-values for multiple comparisons, and we mark each result in Section~\ref{sec:results} as pre-specified or exploratory.

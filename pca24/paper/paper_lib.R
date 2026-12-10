@@ -155,7 +155,20 @@ plan_text <- function(body) {
   list(prose = gsub("\\$[^$]*\\$", " ", t), all = t)
 }
 
-plan_has <- function(term, pt) {
+# the regex of a plan word (not a $...$ symbol): words separated by any white space, any case,
+# optional plural ending, not part of a longer word
+plan_word_regex <- function(term) {
+  u8 <- function(x) { x <- enc2utf8(x); Encoding(x) <- "UTF-8"; x }
+  esc <- function(x) u8(gsub("([.\\\\|()\\[\\]{}^$*+?])", "\\\\\\1", x, perl = TRUE, useBytes = TRUE))
+  w <- u8(strsplit(u8(term), "\\s+", useBytes = TRUE)[[1]])
+  core <- paste(vapply(w, esc, ""), collapse = "\\s+")
+  u8(paste0("(?i)(?<![A-Za-z0-9-])", core, "(?:s|es)?(?![A-Za-z0-9])"))
+}
+
+# longer: plan words that contain term (such as "principal component analysis" for "principal
+# component"); their occurrences are removed first, so that they do not count as uses of term
+# (used for the early-use check only: a longer word may introduce a shorter one in the same paragraph)
+plan_has <- function(term, pt, longer = character()) {
   u8 <- function(x) { x <- enc2utf8(x); Encoding(x) <- "UTF-8"; x }   # the plan and the text are UTF-8 in any locale
   term <- u8(term); pt <- lapply(pt, u8)
   esc <- function(x) u8(gsub("([.\\\\|()\\[\\]{}^$*+?])", "\\\\\\1", x, perl = TRUE, useBytes = TRUE))
@@ -164,9 +177,9 @@ plan_has <- function(term, pt) {
     pre <- if (startsWith(inner, "\\")) "(?<![A-Za-z])" else "(?<![A-Za-z\\\\])"
     grepl(u8(paste0(pre, esc(inner), "(?![A-Za-z])")), pt$all, perl = TRUE)
   } else {
-    w <- u8(strsplit(term, "\\s+", useBytes = TRUE)[[1]])
-    core <- paste(vapply(w, esc, ""), collapse = "\\s+")
-    grepl(u8(paste0("(?i)(?<![A-Za-z0-9-])", core, "(?:s|es)?(?![A-Za-z0-9])")), pt$prose, perl = TRUE)
+    prose <- pt$prose
+    for (l in longer) prose <- gsub(plan_word_regex(l), " ", prose, perl = TRUE)
+    grepl(plan_word_regex(term), prose, perl = TRUE)
   }
 }
 
@@ -174,7 +187,7 @@ plan_has <- function(term, pt) {
 check_plan <- function(paras, plan) {
   err <- character(); add <- function(p, ln, msg) err <<- c(err, sprintf("%s:%d: %s", p$file, ln, msg))
   if (is.null(plan)) return(list(errors = "paper/outline.md has no ## \u6bb5\u843d\u306e\u8a2d\u8a08 table", unwritten = character()))
-  seen <- character(); last <- 0L
+  seen <- character(); last <- 0L; all_terms <- unique(unlist(plan$terms))
   for (p in paras) {
     if (!p$prose && !length(p$para)) next
     if (!length(p$para)) { add(p, p$start, "paragraph without % para: (add it to the paragraph plan in paper/outline.md)"); next }
@@ -191,7 +204,9 @@ check_plan <- function(paras, plan) {
                                   if (length(plan$claims[[i]])) paste(plan$claims[[i]], collapse = ",") else "-"))
     pt <- plan_text(p$text)
     for (j in seq_len(nrow(plan))) for (t in plan$terms[[j]]) {
-      if (j > i && plan_has(t, pt))
+      lg <- if (grepl("^\\$.*\\$$", t)) character() else
+        Filter(function(o) o != t && !grepl("^\\$.*\\$$", o) && grepl(plan_word_regex(t), o, perl = TRUE), all_terms)
+      if (j > i && plan_has(t, pt, lg))
         add(p, p$start, sprintf("paragraph %s uses '%s', which the plan first uses in the later paragraph %s", id, t, plan$id[j]))
       if (j == i && !plan_has(t, pt))
         add(p, p$start, sprintf("paragraph %s should first use '%s' (plan), but it does not appear", id, t))

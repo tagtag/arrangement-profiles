@@ -5,8 +5,11 @@ pattern	reason
 \[[0-9](,[0-9])*\]	labels of the S_4 components, such as [3,1] and [2,1,1]
 S_\{?4\}?	the symmetric group S_4
 \b(24|48)\b	the 24 arrangements of four sentences, and the 48 values of a masked language model (fixed by the design)
-\b(1|3|4|9|11|12|24)-dimensional\b	dimensions of subspaces of the 24-dimensional space (fixed by the design)
+\b(1|3|4|6|9|11|12|24)-dimensional\b	dimensions of subspaces of the 24-dimensional space (fixed by the design)
 \b(gpt2(-medium|-large|-xl)?|GPT-2|Qwen3-4B(-Base)?|i?LLaDA-8B(-Base)?)\b	names of the language models
 \b(GPT54|GPT56|Gemini31|Opus46|Fable5)\b	names of the large language models that generated the Sagawa corpora
 \b([Ss]etting(s)? (1|2A|2B)|[Pp]rocedure(s)? 2-[ST]|2A|2B|2-[ST])\b	names of the settings of Ref. [taguchi2026] (paper/glossary.md)
 \bbfloat16\b	name of a floating-point format
+\\(multicolumn|multirow)\{[0-9]+\}|\{[0-9.]+(pt|mm|cm|em|ex)\}	LaTeX layout arguments (column spans, lengths), not numbers of the paper
+\bPC[0-9]+\b	names of principal components (PC1, PC2, ...), not numbers of the paper
+\b95\s?\\%	the level of every interval (95%), fixed in the code (quantiles 0.025 and 0.975; the default of t.test)

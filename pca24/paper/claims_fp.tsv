@@ -6,6 +6,7 @@ C6	a3b37c59	cyc.auc.LLaDA,cyc.auc.Qwen3-4B,cyc.auc.bert,cyc.auc.gpt2,cyc.auc.gpt
 C7	0dc27f5b	set.mid.1.max,set.mid.1.min,set.mid.2A.max,set.mid.2A.min,set.n.models,set.n.texts,set.spread.max,set.spread.over.halfwidth
 C8	ef20a7c0	iso.211.cv.Qwen3-4B,iso.31.cv.Qwen3-4B,iso.delta.211gt31.n,iso.delta.d31.max,iso.delta.d31.min,iso.delta.n,iso.delta.var31.max,iso.delta.var31.min,iso.full.cv.Qwen3-4B,iso.sigma.211.cv.illada,iso.sigma.31.cv.illada,iso.sigma.best.n,iso.sigma.dshare.4.31.min,iso.sigma.n
 C9	9f580d0b	cbd.auc.illada.l2r,cbd.auc.illada.mean,cbd.auc.illada.r2l,cbd.auc.illada.sigma,cbd.auc.llada.l2r,cbd.auc.llada.mean,cbd.auc.llada.r2l,cbd.auc.llada.sigma,cbd.meancausal.llada.l2r,cbd.meancausal.llada.r2l
+C9a	e020cd43	spca.best.auc.max,spca.best.auc.min,spca.best.cor.max,spca.best.cor.min,spca.best.pct.max,spca.pc1.const.LLaDA,spca.pc1.const.bert,spca.pc1.const.iLLaDA,spca.pc1.pct.max,spca.pc1.pct.min,spca.pc4.cor.max
 C10	d4bb51ff	mvl.ci_hi.illada,mvl.ci_hi.llada,mvl.ci_lo.illada,mvl.ci_lo.llada,mvl.ci_lo.sets.min,mvl.diff.illada,mvl.diff.llada
 C11	3c052fb1	ho.11.ours2sag.bert,ho.11.ours2sag.illada,ho.11.ours2sag.llada,ho.11.p.max,ho.11.sag2ours.bert,ho.11.sag2ours.illada,ho.11.sag2ours.llada,ho.anti.illada.max,ho.anti.illada.min,ho.level.bert.sag2chatgpt
 C12	06bb6cb0	lc.causal.t.bert,lc.causal.t.illada,lc.causal.t.llada,se.A.diff.bert,se.A.diff.illada,se.A.diff.llada,se.A.gen.n,se.A.gen.nneg,se.A.sets.n,se.A.sets.nneg,se.A.t.bert,se.A.t.illada,se.A.t.llada
@@ -30,3 +31,4 @@ M1	152c4c7b	n.causal,n.chatgpt,n.chatgpt.causal,n.chatgpt.noncausal,n.noncausal,
 M2	9afca17b	ar.n.models,n.texts
 M4	6293bb70	blk.n.models,n.texts
 M5	2367e613	set.n.2B.qwen,set.n.models,set.n.texts
+M6	ec0b0ae5	st.boot.B,st.boot.B.dirs,st.folds,st.folds.arlogp,st.folds.meanlogp,st.reps,st.reps.arlogp,st.reps.meanlogp

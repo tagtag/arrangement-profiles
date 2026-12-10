@@ -194,6 +194,12 @@ selftest_paper <- function() {
   ok["plan_unknown"] <- has(cp(P("% para: p.zz", "% claim: M1", "Text.")), "p.zz is not in the paragraph plan")
   ok["plan_unwritten"] <- identical(check_plan(unlist(list(one), recursive = FALSE), plan)$unwritten, c("p.two", "p.three"))
   ok["plan_heading_ignored"] <- !length(cp(P("\\subsection{With a leading space}"), one, two))
+  plan2 <- read_plan(c("## \u6bb5\u843d\u306e\u8a2d\u8a08", "", "| a | b | c | d |", "| --- | --- | --- | --- |",
+                       "| q.one | - | x | `principal component analysis` |", "| q.two | - | x | `principal component` |"))
+  cp2 <- function(...) check_plan(unlist(list(...), recursive = FALSE), plan2)$errors
+  q2 <- P("% para: q.two", "% claim: -", "Each principal component has loadings.")
+  ok["plan_longer_word"] <- !length(cp2(P("% para: q.one", "% claim: -", "We ran principal component analysis."), q2))
+  ok["plan_shorter_word_early"] <- has(cp2(P("% para: q.one", "% claim: -", "We ran principal component analysis on the principal components."), q2), "uses 'principal component'.*later paragraph q.two")
   unlink(root, recursive = TRUE)
   print(ok); if (!all(ok)) quit(status = 1); cat("selftest OK\n")
 }

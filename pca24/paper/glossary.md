@@ -1,4 +1,4 @@
-# 用語集（並べ方のベクトルの論文、pca24）
+# 用語集（並べ方のプロファイルの論文、pca24）
 
 下書き 2026-12-07。日本語と記号は決定（記号は読みにくければ後で変える）。英語の列は案（要確認）。
 
@@ -76,7 +76,7 @@
 
 ### 2-1. 並べ方ごとの値とベクトル
 
-新しく作る記号は ℓ、ℓ_ω、m、Δ_ω（この節）と上付きの s と a（2-3）だけ。並べ方のベクトルは太字（𝓵、𝓵_ω、m、σ、Δ_ω、f を太字で）、並べ方 π での値（成分）は細字に (π) を付けて書く。MLM の48個の値は、2つの並べ方のベクトルを縦に積んだ48次元の列ベクトルとして扱う（2026-12-08）。σ と Δ_block は前の論文の定義のまま、これらで書き直せることを示す（σ の行と Δ_block の行）。
+新しく作る記号は ℓ、ℓ_ω、m、Δ_ω（この節）と上付きの s と a（2-3）、巡回の型の γ（2-6、2026-12-09）と、2.6・2.7 の量を式で書くための θ_ij、κ、ψ_A、ℓ_ω^(s)、J_ij、κ_ov（2026-12-10）だけ。回帰の係数などその段落の中だけで使う記号（α、β、ξ、ρ、μ、ν、ζ、LDA の Q、u、W、w、g_t）は用語集に入れない。並べ方のプロファイルは太字（𝓵、𝓵_ω、m、σ、Δ_ω、f を太字で）、並べ方 π での値（成分）は細字に (π) を付けて書く。MLM の48個の値は、2つの並べ方のプロファイルを縦に積んだ48次元の列ベクトルとして扱う（2026-12-08）。σ と Δ_block は前の論文の定義のまま、これらで書き直せることを示す（σ の行と Δ_block の行）。
 
 「トークンあたりの対数確率」（ℓ、L で割ったもの）と「トークンの対数確率」（1つのトークンの値）を混同しないよう、英語は "log-probability per token" と "token log-probability" に固定し、"per-token log-probability" は使わない。
 
@@ -85,7 +85,7 @@
 | トークンあたりの対数確率 | ℓ(π)、ℓ_ω(π) | log-probability per token | 自己回帰モデルでは ℓ(π) = log P(x_π) / L（24個）。MLM では ℓ_ω(π) = log P_ω(x_π) / L（ω = l2r、r2l。24個ずつ、合わせて48個） | 今回 | X、logp、L(π)、R(π)；per-token log-probability, normalized log-likelihood |
 | 2つのマスクを外す順序の平均 | m(π) | the mean over the two unmasking orders | m(π) = [ℓ_l2r(π) + ℓ_r2l(π)] / 2 | 今回 | M、2方向の平均；average of both directions |
 | Δ_ω | Δ_ω(π) | Δ_ω | Δ_ω(π) = ℓ_ω(π) − ℓ_ω(π̄)。Δ_l2r は MLM の Δ_block。Δ_r2l は前の論文の D_r2l。自己回帰モデルでは Δ_block(π) = ℓ(π) − ℓ(π̄) | 今回 | D_r2l |
-| 並べ方のベクトル | | arrangement vector | 1件の書かれた文章について、ある量の24通りの並べ方の値を並べた24次元のベクトル | 今回 | 状態ベクトル、応答ベクトル、並べ替え応答ベクトル；response vector, state vector, permutation vector |
+| 並べ方のプロファイル | f、f(π)（プロファイルは太字、成分は細字に (π)） | arrangement profile | 1件の書かれた文章について、ある量の24通りの並べ方の値を並べたもの。24次元のベクトルとして扱う。一般のものを太字の f、並べ方 π での成分を f(π) と書く。巡回の型、一次の対比、隣り合うことの効果の重みのように、並べ方ごとに一つずつの重みを持つものも並べ方のプロファイルとして扱う（2026-12-09、「並べ方のベクトル」から改名） | 今回 | 並べ方のベクトル、状態ベクトル、応答ベクトル、並べ替え応答ベクトル；arrangement vector, response vector, state vector, permutation vector |
 | トークンの対数確率 | | token log-probability | 1つのトークンの対数確率（文ごとの寄与を求めるときに使う） | 今回 | per-token log-probability |
 
 ### 2-2. 並べ方の中の場所と隣り合うこと
@@ -97,26 +97,26 @@
 | 隣り合う | | adjacent | 二つの文が、並べ方の中で続く番目（1と2、2と3、3と4）にあること。向きは問わない | 今回 | 隣接する；neighbouring, next to each other, contiguous |
 | 文の組 | | sentence pair | A–D のうちの二つの文。6組（AB、BC、CD、AC、BD、AD） | 今回 | ペア；pair of blocks |
 | 書かれた順で続く組、ほかの組 | | the consecutive pairs; the other pairs | 書かれた順で続く組 = AB、BC、CD。ほかの組 = AC、BD、AD | 今回 | 続く組（略して）；chain pairs, linked pairs |
-| 隣り合うことの効果 | | adjacency effect | 文の組ごとに、その組が隣り合う12通りの並べ方の値の平均 − 隣り合わない12通りの平均 | 今回 | 隣接の効果；neighbour effect |
-| 続く組の対比 | | consecutive-pair contrast | 書かれた順で続く組の隣り合うことの効果の平均 − ほかの組の平均（事前に決めた主な対比） | 今回 | chain_vs_other；chain contrast |
+| 隣り合うことの効果 | θ_ij(f)（2026-12-10） | adjacency effect | 文の組ごとに、その組が隣り合う12通りの並べ方の値の平均 − 隣り合わない12通りの平均。式：θ_ij(f) = (1/12)Σ_{i と j が隣り合う π} f(π) − (1/12)Σ_{隣り合わない π} f(π)（本文では番目の差 π⁻¹(i) − π⁻¹(j) の絶対値が1かどうかで書く。π⁻¹(i) は文 i の番目） | 今回 | 隣接の効果；neighbour effect |
+| 続く組の対比 | κ(f)（2026-12-10） | consecutive-pair contrast | 書かれた順で続く組の隣り合うことの効果の平均 − ほかの組の平均（事前に決めた主な対比）。式：κ(f) = ⅓[θ_AB + θ_BC + θ_CD] − ⅓[θ_AC + θ_BD + θ_AD] | 今回 | chain_vs_other；chain contrast |
 | 巡回の対比 | c | cyclic contrast | 並べ方 ABCD、BCDA、CDAB、DABC の値の和 − その順を逆にした並べ方 DCBA、ADCB、BADC、CBAD の値の和。4つの巡回では各文が各番目に一度ずつ来るので、どの文が何番目にあるかの効果は打ち消される | 今回 | 巡回の型（対比の意味で）；cycle contrast, rotation contrast |
 | 向きのある隣り合い、向きを問わない隣り合い | | directed adjacency; undirected adjacency | 向きのある = ある文の次にある文が来ること（X の次が Y と Y の次が X を区別する）。向きを問わない = 隣り合うかどうかだけ | 今回 | 向きのある隣接、向きを問わない隣接；ordered adjacency, unordered adjacency |
-| A を両端に置く効果 | | ends-minus-middle effect of sentence A | A を両端に置いた12通りの並べ方の値の平均 − 真ん中に置いた12通りの平均 | 今回 | A の両端の効果、両端効果；edge effect, end effect |
+| A を両端に置く効果 | ψ_A(f)（2026-12-10） | ends-minus-middle effect of sentence A | A を両端に置いた12通りの並べ方の値の平均 − 真ん中に置いた12通りの平均。式：ψ_A(f) = (1/12)Σ_{π⁻¹(A)∈{1,4}} f(π) − (1/12)Σ_{π⁻¹(A)∈{2,3}} f(π) | 今回 | A の両端の効果、両端効果；edge effect, end effect |
 | 端の文、中の文 | | the outer sentences; the inner sentences | 端の文 = A と D、中の文 = B と C（書かれた順で） | 今回 | edge sentences |
 
 ### 2-3. 分解
 
 | 言葉 | 記号 | 英語 | 意味 | 出どころ | 使わない言い方 |
 | --- | --- | --- | --- | --- | --- |
-| 逆順に対して対称な部分、反対称な部分 | f^s、f^a | reversal-symmetric part; reversal-antisymmetric part | 並べ方のベクトル f について、f^s(π) = [f(π) + f(π̄)] / 2、f^a(π) = [f(π) − f(π̄)] / 2。それぞれ12次元。f = f^s + f^a。Δ_ω は反対称な部分だけからなる（Δ_ω = 2 ℓ_ω^a） | 今回 | 逆順で対称な半分、対称な半分；symmetric half, even part, odd part |
+| 逆順に対して対称な部分、反対称な部分 | f^s、f^a | reversal-symmetric part; reversal-antisymmetric part | 並べ方のプロファイル f について、f^s(π) = [f(π) + f(π̄)] / 2、f^a(π) = [f(π) − f(π̄)] / 2。それぞれ12次元。f = f^s + f^a。Δ_ω は反対称な部分だけからなる（Δ_ω = 2 ℓ_ω^a） | 今回 | 逆順で対称な半分、対称な半分；symmetric half, even part, odd part |
 | 4つの部分 | m^s、m^a、σ^s、σ^a | the four parts | MLM の48個の値を m と σ に分け、それぞれを逆順に対して対称な部分と反対称な部分に分けたもの。m^a = (Δ_l2r + Δ_r2l) / 4、σ^a = (Δ_l2r − Δ_r2l) / 2。σ^s は A を両端に置く効果を含む。m^s はどの Δ_ω にも σ^a にも入らない | 今回 | 4つの象限；quadrants, sectors |
-| 24通りの平均 | | the mean over the 24 arrangements | 並べ方のベクトルの24個の値の平均。対称な部分に入る | 今回 | 水準、全体の水準、レベル；level（24通りの平均の意味で）, baseline |
+| 24通りの平均 | | the mean over the 24 arrangements | 並べ方のプロファイルの24個の値の平均。対称な部分に入る | 今回 | 水準、全体の水準、レベル；level（24通りの平均の意味で）, baseline |
 | 対称群 S_4 | S_4 | symmetric group S_4 | 4つの文の並べ方全体のなす群 | 一般（数学） | |
-| S_4 の成分 | [4]、[3,1]、[2,2]、[2,1,1]、[1,1,1,1] | isotypic component | 24次元の空間を、並べ方の付け替えで互いに混ざらない5つの部分空間に分けたもの（Diaconis 1988）。次元は 1、9、4、9、1 | 一般（数学） | 既約成分；irreducible component, irrep |
-| 一次の成分、二次の成分 | [3,1]；[2,2] と [2,1,1] | first-order component; second-order components | 一次 = どの文が何番目に来るかで決まる部分。二次 = 二つの文の組と二つの番目の組で決まる部分のうち、一次で説明できない部分。本文で意味を説明する | 今回 | linear component, pairwise component |
-| 成分の分散の割合 | | variance share of a component | 文章ごとの並べ方のベクトルから全文章の平均を引いたものの2乗和のうち、その S_4 の成分に入る割合 | 今回 | |
+| S_4 の成分 | V_(4)、V_(3,1)、V_(2,2)、V_(2,1,1)、V_(1,1,1,1)（本文。添字は4の分割 λ。あらすじと出力の表では [4]、[3,1] … とも書く。本文で角括弧を使わないのは文献番号と紛れるため、2026-12-09） | isotypic component | 24次元の空間を、並べ方の付け替えで互いに混ざらない5つの部分空間に分けたもの（Diaconis 1988）。次元は 1、9、4、9、1 | 一般（数学） | 既約成分；irreducible component, irrep |
+| 一次の成分、二次の成分 | V_(3,1)；V_(2,2) と V_(2,1,1)（あらすじと出力の表では [3,1] など） | first-order component; second-order components | 一次 = どの文が何番目に来るかで決まる部分。二次 = 二つの文の組と二つの番目の組で決まる部分のうち、一次で説明できない部分。本文で意味を説明する | 今回 | linear component, pairwise component |
+| 成分の分散の割合 | | variance share of a component | 文章ごとの並べ方のプロファイルから全文章の平均を引いたものの2乗和のうち、その S_4 の成分に入る割合 | 今回 | |
 | 成分の平均の差の割合 | | mean-difference share of a component | 因果の文章の平均と非因果の文章の平均の差（24次元のベクトル）の長さの2乗のうち、その S_4 の成分に入る割合 | 今回 | |
-| 二次の部分（隣り合うことの効果の） | | second-order part of the adjacency effect | 隣り合うことの効果を、並べ方のベクトルの [2,2] の成分だけから求めたもの。どの文が何番目に来るかの効果を含まない。組とその残りの組（AB と CD、BC と AD、AC と BD）は同じ値になる | 今回 | 位置の効果を除いた部分；position-free part |
+| 二次の部分（隣り合うことの効果の） | θ_ij(P_(2,2) f) | second-order part of the adjacency effect | 隣り合うことの効果を、並べ方のプロファイルの V_(2,2) の成分だけから求めたもの。どの文が何番目に来るかの効果を含まない。組とその残りの組（AB と CD、BC と AD、AC と BD）は同じ値になる | 今回 | 位置の効果を除いた部分；position-free part |
 | 一次の対比 | | first-order contrasts | 一次の成分を「文の一次・二次・三次の対比」×「番目の一次・二次・三次の対比」の9つの直交する基底で表したもの。文の二次 × 番目の二次 = 端の文が両端、中の文が真ん中 | 今回 | item_quad × pos_quad；polynomial coefficients |
 | 文の一次・二次・三次の対比 | | the linear, quadratic and cubic contrasts over sentences A–D | 書かれた順の番号 1〜4 についての直交多項式の対比 | 今回 | item contrast |
 | 番目の一次・二次・三次の対比 | | the linear, quadratic and cubic contrasts over the four places | 並べ方の番目 1〜4 についての直交多項式の対比。番目の二次 = 両端か真ん中か（逆順に対して対称） | 今回 | position contrast |
@@ -125,7 +125,7 @@
 
 | 言葉 | 記号 | 英語 | 意味 | 出どころ | 使わない言い方 |
 | --- | --- | --- | --- | --- | --- |
-| 文ごとの寄与 | | per-sentence contribution | log P_l2r(x_π)（log P_r2l(x_π)）を、各文（トークン列として）のトークンの対数確率の和に分けたもの。4つの和の合計がもとの値 | 今回 | 文ごとの分解、ブロックごと；block contribution |
+| 文ごとの寄与 | ℓ_ω^(s)（2026-12-10） | per-sentence contribution | log P_l2r(x_π)（log P_r2l(x_π)）を、各文（トークン列として）のトークンの対数確率の和に分けたもの。4つの和の合計がもとの値。式：ℓ_ω^(s)(π) = (1/L)Σ_{k∈𝒦_s(π)} log p_{ω,k}(π)、ℓ_ω = Σ_s ℓ_ω^(s) | 今回 | 文ごとの分解、ブロックごと；block contribution |
 | A 自身のトークン、ほかの文のトークン | | the tokens of sentence A; the tokens of the other sentences | A を両端に置く効果を文ごとの寄与に分けたときの、A のトークンの和の分と、B、C、D のトークンの和の分 | 今回 | ほか（単独で）；others |
 
 ### 2-5. 統計
@@ -148,8 +148,8 @@
 
 | 言葉 | 記号 | 英語 | 意味 | 出どころ | 使わない言い方 |
 | --- | --- | --- | --- | --- | --- |
-| 単語の重なり | | word overlap | 文の組ごとの、2つの文の単語の集合の Jaccard 指数。単語は小文字にした a–z の連なりで2文字以上、機能語を除く（pca24_overlap.R の定義） | 今回 | 語彙の重なり、単語の一致；lexical overlap, word repetition |
-| 重なりの対比 | | overlap contrast | 書かれた順で続く組の単語の重なりの平均 − ほかの組の平均。言語モデルを使わず、書かれた文章だけから求める | 今回 | |
+| 単語の重なり | J_ij（単語の集合は 𝒲_s、2026-12-10） | word overlap | 文の組ごとの、2つの文の単語の集合の Jaccard 指数。単語は小文字にした a–z の連なりで2文字以上、機能語を除く（pca24_overlap.R の定義）。式：J_ij = #(𝒲_i ∩ 𝒲_j) / #(𝒲_i ∪ 𝒲_j)（# は要素の数。本文では絶対値の記号。どちらにも単語がなければ0） | 今回 | 語彙の重なり、単語の一致；lexical overlap, word repetition |
+| 重なりの対比 | κ_ov（2026-12-10） | overlap contrast | 書かれた順で続く組の単語の重なりの平均 − ほかの組の平均。言語モデルを使わず、書かれた文章だけから求める。式：κ_ov = ⅓(J_AB + J_BC + J_CD) − ⅓(J_AC + J_BD + J_AD) | 今回 | |
 | 機能語 | | function word | 冠詞、前置詞、接続詞、代名詞、助動詞など。一覧は pca24_overlap.R の FUNCTION_WORDS | 一般 | stop word |
 | Jaccard 指数 | | Jaccard index | 2つの集合の共通部分の大きさ ÷ 和集合の大きさ | 一般 | |
 | 語形のまま、語尾を削った版 | | word forms; stemmed words | 単語の重なりの2つの版。語尾を削った版は -ing、-ed、-ies → -y、-es（s、x、z、ch、sh の後）、-s（-ss でない）を一つ削る | 今回 | |
@@ -159,15 +159,15 @@
 
 | 言葉 | 記号 | 英語 | 意味 | 出どころ | 使わない言い方 |
 | --- | --- | --- | --- | --- | --- |
-| 主成分分析 | PCA | principal component analysis (PCA) | 量（σ、Δ_block）ごと、モデルごとに、全1847件の並べ方のベクトルで1回。並べ方ごとの平均を引くだけで、尺度はそろえない | 一般 | |
+| 主成分分析 | PCA | principal component analysis (PCA) | 量（σ、Δ_block）・モデル・設定ごとに、その値があるすべての書かれた文章の並べ方のプロファイルで1回（2026-12-09 に直した）。並べ方ごとの平均を引くだけで、尺度はそろえない | 一般 | |
 | 主成分、第 k 主成分 | PC1、PC2、… | principal component; PCk | — | 一般 | 軸；axis |
 | 負荷量、得点 | | loading; score | 負荷量 = 主成分の24個の並べ方への重み。得点 = 各文章の主成分の値 | 一般 | |
 | マハラノビス距離 | D | Mahalanobis distance D | 因果の文章と非因果の文章の平均の、まとめた群内共分散で測った距離（LDA と同じ基準） | 一般 | |
-| 巡回の型 | | cyclic pattern | Δ_block の第4主成分の負荷量の形：ABCD、BCDA、CDAB、DABC が正、その逆順が負。この形を固定した量が巡回の対比 | 今回 | 循環；cyclic mode |
+| 巡回の型 | γ（太字） | cyclic pattern | Δ_block の第4主成分の負荷量の形を固定した並べ方のプロファイル：ABCD、BCDA、CDAB、DABC で +1、その逆順で −1、ほかの16通りで0。巡回の対比は c = ⟨f, γ⟩（記号は 2026-12-09） | 今回 | 循環；cyclic mode |
 
 ### 2-7. 熱力学との対応
 
 | 言葉 | 記号 | 英語 | 意味 | 出どころ | 使わない言い方 |
 | --- | --- | --- | --- | --- | --- |
-| frenesy | | frenesy | Maes の用語。経路の作用のうち時間反転で対称な部分。この論文では、並べ方のベクトルの逆順に対して対称な部分との対応を述べるときだけ使う | 文献（Maes） | 動的活動；dynamical activity, traffic |
+| frenesy | | frenesy | Maes の用語。経路の作用のうち時間反転で対称な部分。この論文では、並べ方のプロファイルの逆順に対して対称な部分との対応を述べるときだけ使う | 文献（Maes） | 動的活動；dynamical activity, traffic |
 | 時間反転 | | time reversal | 確率熱力学の用語。この論文では、逆順が沙川の枠組みで時間反転にあたることを述べるときだけ使う | 今回 | time inversion |

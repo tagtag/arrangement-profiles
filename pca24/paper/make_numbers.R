@@ -5,7 +5,11 @@
 # paper/numbers_spec.tsv has one row per number (lines starting with # are comments):
 #   key        the name used in the text: \V{key} in the LaTeX files and in paper/outline.md.
 #              Letters, digits and . _ : - only.
-#   table      an output table, relative to pca24/ (out/<step>/<name>.tsv)
+#   table      an output table, relative to pca24/ (out/<step>/<name>.tsv), or a log of a step
+#              (out/<step>/<name>.txt), read as a table with one row per line in the column
+#              "line"; its agg must turn the selected lines into the number, e.g.
+#              log_num(x, "folds"): the number after the word "folds" or "folds:" (the settings
+#              a script ran with, such as the number of folds, written to its log)
 #   rows       an R expression on the table's columns that selects rows (empty: every row)
 #   column     the column the number is read from
 #   agg        empty: exactly one row must be selected, and the number is its value.
@@ -56,7 +60,15 @@ read_spec <- function(f) {
   s[SPEC_COLS]
 }
 
-read_table_mn <- function(f) read.delim(f, stringsAsFactors = FALSE, check.names = FALSE, quote = "", na.strings = "NA")
+read_table_mn <- function(f) {
+  if (grepl("\\.txt$", f)) return(data.frame(line = readLines(f, warn = FALSE, encoding = "UTF-8"), stringsAsFactors = FALSE))
+  read.delim(f, stringsAsFactors = FALSE, check.names = FALSE, quote = "", na.strings = "NA")
+}
+# the number after a label in lines of a log ("folds: 10", "B 2000"); NA where the label is missing
+log_num <- function(x, label) {
+  m <- regmatches(x, regexec(paste0("(^|\\s)", label, ":?\\s+([-+]?[0-9.]+([eE][-+]?[0-9]+)?)(\\s|$)"), x, perl = TRUE))
+  vapply(m, function(g) if (length(g)) as.numeric(g[3]) else NA_real_, 0)
+}
 
 split_claims <- function(x) { v <- trimws(strsplit(x, ",", fixed = TRUE)[[1]]); v[nzchar(v)] }
 
@@ -102,11 +114,12 @@ build_numbers <- function(root, spec) {
     if (!is.logical(idx) || length(idx) != nrow(tab) || anyNA(idx)) { add_err(k, "rows must give TRUE/FALSE for every row"); next }
     if (!s$column %in% names(tab)) { add_err(k, sprintf("no column '%s' in %s", s$column, s$table)); next }
     x <- tab[[s$column]][idx]; sel <- tab[idx, , drop = FALSE]
-    if (!is.numeric(x)) { add_err(k, sprintf("column '%s' is not numeric", s$column)); next }
+    is_log <- grepl("\\.txt$", s$table)
+    if (!is.numeric(x) && !(is_log && nzchar(s$agg))) { add_err(k, sprintf("column '%s' is not numeric%s", s$column, if (is_log) " (the lines of a log need an agg, such as log_num(x, \"folds\"))" else "")); next }
     if (!length(x)) { add_err(k, "no row selected"); next }
     if (anyNA(x)) { add_err(k, "a selected value is NA"); next }
     if (!nzchar(s$agg)) { if (length(x) != 1) { add_err(k, sprintf("%d rows selected, but no agg", length(x))); next }; v <- x }
-    else { v <- tryCatch(eval(parse(text = s$agg), list(x = x, sel = sel, tab = tab), env0), error = function(e) e)
+    else { v <- tryCatch(eval(parse(text = s$agg), list(x = x, sel = sel, tab = tab, log_num = log_num), env0), error = function(e) e)
       if (inherits(v, "error")) { add_err(k, paste("agg:", conditionMessage(v))); next } }
     if (!is.numeric(v) && !is.logical(v) || length(v) != 1 || !is.finite(v)) { add_err(k, "the number is not one finite value"); next }
     v <- as.numeric(v)
@@ -257,6 +270,13 @@ selftest_numbers <- function() {
   ok["duplicate_key"] <- any(grepl("more than once", run(S(one, one))$errors))
   ok["bad_key"] <- any(grepl("may only contain", run(mk(key = "a b", table = "out/s1/t.tsv", rows = 'model == "a" & group == "all"', column = "AUC", format = "%.3f"))$errors))
   ok["bad_format"] <- any(grepl("unknown format", run(mk(key = "k", table = "out/s1/t.tsv", rows = 'model == "a" & group == "all"', column = "AUC", format = "%s"))$errors))
+  writeLines(c("script.R   2026-01-01   folds 10  reps 5  seed 1", "in: /a/b  bootstrap: 2000  seed: 1", "other line"), file.path(p, "out", "s1", "log.txt"))
+  rl <- run(S(mk(key = "folds", table = "out/s1/log.txt", rows = 'grepl("folds", line)', column = "line", agg = 'log_num(x, "folds")', format = "%d", condition = 'v == V("boot") / 200'),
+              mk(key = "boot", table = "out/s1/log.txt", rows = 'grepl("bootstrap", line)', column = "line", agg = 'log_num(x, "bootstrap")', format = "%d")))
+  ok["log_number"] <- !length(rl$errors) && identical(setNames(rl$values$value, rl$values$key)[c("folds", "boot")], c(folds = "10", boot = "2000"))
+  ok["log_needs_agg"] <- any(grepl("need an agg", run(mk(key = "k", table = "out/s1/log.txt", rows = 'grepl("folds", line)', column = "line", format = "%d"))$errors))
+  ok["log_label_missing"] <- any(grepl("not one finite value", run(mk(key = "k", table = "out/s1/log.txt", rows = 'grepl("other", line)', column = "line", agg = 'log_num(x, "folds")', format = "%d"))$errors))
+  ok["log_two_lines"] <- any(grepl("not one finite value", run(mk(key = "k", table = "out/s1/log.txt", rows = 'grepl("seed", line)', column = "line", agg = 'log_num(x, "seed")', format = "%d"))$errors))
   ok["not_whole"] <- any(grepl("not a whole number", run(mk(key = "k", table = "out/s1/t.tsv", rows = 'model == "a" & group == "all"', column = "AUC", format = "%d"))$errors))
   # fingerprints: change with the printed value only
   fp <- function() claim_fingerprints(run(one)$values)$fingerprint

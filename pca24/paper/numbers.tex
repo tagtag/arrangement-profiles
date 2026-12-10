@@ -3,27 +3,35 @@
 %   out/arlogp/adjacency.tsv  bf5303c32e25fa48f6a12c14b8d64067
 %   out/arlogp/compare.tsv  0a68fc94a24030cdaf73eb2d034feb0a
 %   out/arlogp/holdout.tsv  5fc0e33a4b43ba956b233df7a683a5a8
+%   out/arlogp/log.txt  4354a5661fdeefbfa40679f2b4aab36e
 %   out/arlogp/sym_anti.tsv  0ad890cbeec73a2f0fd793764210d7bc
 %   out/cyclic/cyclic_contrast.tsv  22f060e184c593c8fff9d96ef748cbba
+%   out/cyclic/log.txt  4c9fbd7d67d125abbcbbbedd875ea312
 %   out/cyclic/pc4.tsv  32b0d3a161d1536841d007c310152196
 %   out/cyclic/settings.tsv  5aa9825d9da7ded7c267facb4d05fb16
 %   out/cyclic/settings_spread.tsv  ef5e2439e2324d72017d08fb2d035bbc
 %   out/cyclic_dirs/cyclic_by_direction.tsv  1f9deaa3456ba3551b2535b737bb8844
+%   out/cyclic_dirs/log.txt  11f324c8cb6adaa9fe4517943433dee4
 %   out/cyclic_dirs/mean_vs_l2r.tsv  ac302fc5ed29c16947756b5b9878c9e6
 %   out/identities/identities.tsv  f1945da1f5230bbdc5f3f5ef28f80901
 %   out/meanlogp/adjacency.tsv  7a02648b4dfbb4c1c0b03bf2de2210c9
 %   out/meanlogp/holdout.tsv  2cd1c878a70fd77453b8b10a6226a57b
+%   out/meanlogp/log.txt  7a46f0e59cec27f23ce835956227a086
 %   out/meanlogp/poly_coef.tsv  1a2da790356a2e2e904cb8a6c977347a
 %   out/meanlogp/sym_anti.tsv  1c89112d40fbb9c8dbb72b50b10a1bd3
 %   out/overlap/overlap_effect.tsv  a706d796aacd7bf2b82c9bc9ec5ab1b8
 %   out/overlap/versus_lm.tsv  5d1edc4dcdf40b66085a1f84ce6eaa56
 %   out/sigblk/compare.tsv  e987d477443c95ee594d572da717c094
 %   out/sigblk/decomp.tsv  c7d61c0f42b5b4b8b0386f13e6107a44
+%   out/sigma_LLaDA/loadings.tsv  6989410de4d157845e18e7ca988fb2c2
 %   out/sigma_LLaDA/scores.tsv  6444388b0d03806f3db142757038845c
+%   out/sigma_bert-base/loadings.tsv  32760b38c1b9667bd0fcbd8bc1f97cd0
 %   out/sigma_direction/holdout.tsv  06a73f9fc9ddebb5f0a077d1aba0639f
 %   out/sigma_direction/isotypic.tsv  f2e6cdb5c83af922af9895ad74d609e9
 %   out/sigma_direction/length_control.tsv  7d7dfeac93d78e149570aba57c35e4a9
+%   out/sigma_direction/log.txt  00e96c6eeeaa54a85cdffb4b98433461
 %   out/sigma_direction/sentence_effects.tsv  2a831fa2e24d5a7f7ecd6cb517dd4054
+%   out/sigma_iLLaDA/loadings.tsv  52a57e8b1fa12a05fb2eeba15d23ecd1
 %   out/sigma_l2r_r2l/direction_effects.tsv  2cd6fb9af8e57760b925ff97cc3d5bb7
 %   out/summary.tsv  5859d00b51bb839e05292e7469e8ce66
 \makeatletter
@@ -47,6 +55,17 @@
 \@namedef{pcv@set.n.texts}{847}% M5,C7
 \@namedef{pcv@set.n.models}{5}% M5,C7
 \@namedef{pcv@set.n.2B.qwen}{1847}% M5
+\@namedef{pcv@spca.pc1.pct.min}{51}% C9a
+\@namedef{pcv@spca.pc1.pct.max}{63}% C9a
+\@namedef{pcv@spca.pc1.const.LLaDA}{0.9999}% C9a
+\@namedef{pcv@spca.pc1.const.iLLaDA}{0.9997}% C9a
+\@namedef{pcv@spca.pc1.const.bert}{0.9996}% C9a
+\@namedef{pcv@spca.pc4.cor.max}{0.008}% C9a
+\@namedef{pcv@spca.best.cor.min}{0.70}% C9a
+\@namedef{pcv@spca.best.cor.max}{0.98}% C9a
+\@namedef{pcv@spca.best.pct.max}{1.4}% C9a
+\@namedef{pcv@spca.best.auc.min}{0.499}% C9a
+\@namedef{pcv@spca.best.auc.max}{0.526}% C9a
 \@namedef{pcv@id.dim}{12}% C1
 \@namedef{pcv@id.algebra.dev}{0}% C1
 \@namedef{pcv@id.n.texts}{1847}% C1,C2
@@ -266,4 +285,12 @@
 \@namedef{pcv@vl.ar.chatgpt.z_lm.max}{1.2}% C27
 \@namedef{pcv@vl.ar.cyc.removed.min}{0.587}% C28
 \@namedef{pcv@vl.ar.cyc.removed.max}{0.702}% C28
+\@namedef{pcv@st.folds}{10}% M6
+\@namedef{pcv@st.folds.meanlogp}{10}% M6
+\@namedef{pcv@st.folds.arlogp}{10}% M6
+\@namedef{pcv@st.reps}{5}% M6
+\@namedef{pcv@st.reps.meanlogp}{5}% M6
+\@namedef{pcv@st.reps.arlogp}{5}% M6
+\@namedef{pcv@st.boot.B}{2000}% M6
+\@namedef{pcv@st.boot.B.dirs}{2000}% M6
 \makeatother
