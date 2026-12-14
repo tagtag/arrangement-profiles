@@ -17,7 +17,8 @@
 #              (the selected rows) and tab (the whole table), e.g. min(x), max(abs(x)),
 #              sum(x < 0), length(x), or a comparison with other rows of the same table.
 #   format     a sprintf format (%.3f, %+.3f, %.1f, %d) or sciN (N significant digits,
-#              written as 1.7e-6 / 1.7\times10^{-6})
+#              written as 1.7e-6 / 1.7\times10^{-6}), or pval (a p-value: %.3f from 0.001
+#              up, sci1 below 0.001, so that 0.013 and 3e-4 are both readable)
 #   condition  empty, or an R expression that must be TRUE: of x, sel, v (the number),
 #              tab (the whole table) and V("other key") (another number, unrounded).
 #              Words in a claim that rest on the numbers ("all nine are negative",
@@ -74,6 +75,7 @@ split_claims <- function(x) { v <- trimws(strsplit(x, ",", fixed = TRUE)[[1]]); 
 
 # the printed value: plain (outline, tsv) and LaTeX
 format_value <- function(v, fmt) {
+  if (fmt == "pval") return(format_value(v, if (v >= 0.001) "%.3f" else "sci1"))
   if (grepl("^sci[1-9]$", fmt)) {
     if (v == 0) return(list(plain = "0", latex = "0"))
     s <- formatC(v, format = "e", digits = as.integer(sub("sci", "", fmt)) - 1)
@@ -253,6 +255,8 @@ selftest_numbers <- function() {
              mk(key = "d.a", table = "out/s1/t.tsv", rows = 'model == "a" & group == "all"', column = "diff", format = "%+.3f"),
              mk(key = "d.tiny", table = "out/s1/t.tsv", rows = 'model == "b" & group == "x"', column = "diff", format = "%.3f"),
              mk(key = "p.b", table = "out/s1/t.tsv", rows = 'model == "b" & group == "all"', column = "p", format = "sci2"),
+             mk(key = "p.pv", table = "out/s1/t.tsv", rows = 'model == "b" & group == "all"', column = "p", format = "pval"),
+             mk(key = "a.pv", table = "out/s1/t.tsv", rows = 'model == "a" & group == "all"', column = "AUC", format = "pval"),
              mk(key = "span", table = "out/s1/t.tsv", column = "AUC", agg = "max(sel$AUC - sel$diff)", format = "%.3f"),
              mk(key = "vs.other", table = "out/s1/t.tsv", rows = 'group == "x"', column = "AUC", agg = 'sum(x < tab$AUC[tab$group == "all"][match(sel$model, tab$model[tab$group == "all"])])', format = "%d")))
   v <- setNames(r$values$value, r$values$key); lx <- setNames(r$values$latex, r$values$key)
@@ -261,6 +265,7 @@ selftest_numbers <- function() {
   ok["minus_sign"] <- identical(v[["d.a"]], paste0(MINUS, "0.011")) && identical(lx[["d.a"]], "\\ensuremath{-}0.011")
   ok["no_minus_on_zero"] <- identical(v[["d.tiny"]], "0.000")
   ok["sci"] <- identical(v[["p.b"]], "1.0e-6") && identical(lx[["p.b"]], "\\ensuremath{1.0\\times10^{-6}}")
+  ok["pval"] <- identical(v[["p.pv"]], "1e-6") && identical(lx[["p.pv"]], "\\ensuremath{1\\times10^{-6}}") && grepl("^0[.][0-9]{3}$", v[["a.pv"]])
   ok["agg_uses_rows"] <- identical(v[["span"]], "0.751")
   ok["agg_uses_table"] <- identical(v[["vs.other"]], "2")
   ok["condition_holds"] <- !length(run(mk(key = "k", table = "out/s1/t.tsv", rows = 'group == "all"', column = "diff", agg = "max(x)", format = "%.3f", condition = "all(x < 0)"))$errors)

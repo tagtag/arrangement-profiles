@@ -48,3 +48,10 @@
 
 主張への影響：なし。
 
+
+## 段落の印の付け替え
+
+読み直して文がまだ正しいことを確かめたあと、paper/stamp.R で付け替えた印（日付、段落、主張や出典、前 → 後、メモ）。
+
+- 2026-12-14 sec_methods.tex:155–182：src R/pca24_identities.R algebra_rows @35b2e3ef → @4ff8fec2（pca24_identities.R algebra_rows gained the check of kappa = (4/9) c_22 + kappa(P_(2,2) f); the paragraph is unchanged）
+- 2026-12-14 sec_methods.tex:184–199：src R/pca24_identities.R algebra_rows @35b2e3ef → @4ff8fec2（pca24_identities.R algebra_rows gained the check of kappa = (4/9) c_22 + kappa(P_(2,2) f); the paragraph is unchanged）

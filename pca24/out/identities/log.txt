@@ -1,10 +1,12 @@
-pca24_identities.R   2026-12-07 16:32:24 
+pca24_identities.R   2026-12-14 13:40:48 
 repository: /user1/scl9/tag/LLM/sigma-order-pca24 
 
-       algebra_all_ok               dims_12           data_all_ok 
-                 TRUE                  TRUE                  TRUE 
-    pca_mismatch_seen    missing_text_stops wrong_reversal_breaks 
-                 TRUE                  TRUE                  TRUE 
+        algebra_all_ok                dims_12            data_all_ok 
+                  TRUE                   TRUE                   TRUE 
+     pca_mismatch_seen     missing_text_stops  wrong_reversal_breaks 
+                  TRUE                   TRUE                   TRUE 
+kappa_split_nontrivial 
+                  TRUE 
 selftest OK
 
 == sigma_LLaDA 
@@ -95,6 +97,7 @@ selftest OK
                               rank of the map to (Delta_l2r, Delta_r2l)         all               -   NA 2.400000e+01 2.4e+01 TRUE
                    map to (Delta_l2r, Delta_r2l) on the symmetric parts m_s+sigma_s               -   NA 0.000000e+00 1.0e-12 TRUE
  map to (Delta_l2r, Delta_r2l) on the antisymmetric parts minus the map m_a+sigma_a               -   NA 0.000000e+00 1.0e-12 TRUE
+ consecutive-pair contrast minus (4/9) c_22 minus its second-order part       kappa               -   NA 0.000000e+00 1.0e-12 TRUE
                                   48 values rebuilt from the four parts         all     sigma_LLaDA 1847 1.332268e-15 1.0e-10 TRUE
             inner products of the four parts of a text (48-dimensional)         all     sigma_LLaDA 1847 5.963112e-19 1.0e-10 TRUE
                                               Delta_l2r minus 2 l_l2r^a   Delta_l2r     sigma_LLaDA 1847 0.000000e+00 1.0e-10 TRUE
@@ -114,4 +117,4 @@ selftest OK
                                 sigma^a minus (Delta_l2r - Delta_r2l)/2     sigma_a sigma_bert-base 1847 0.000000e+00 1.0e-10 TRUE
   Delta_l2r minus the MLM Delta_block of the previous paper (PCA input)   Delta_l2r sigma_bert-base 1847 4.999723e-11 1.0e-08 TRUE
 
-ALL IDENTITIES HOLD: 31 checks, 0 failed
+ALL IDENTITIES HOLD: 32 checks, 0 failed

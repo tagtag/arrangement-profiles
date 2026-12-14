@@ -12,6 +12,7 @@ sum of the four parts minus the identity	all	-	NA	0	1e-12	TRUE
 rank of the map to (Delta_l2r, Delta_r2l)	all	-	NA	24	24	TRUE
 map to (Delta_l2r, Delta_r2l) on the symmetric parts	m_s+sigma_s	-	NA	0	1e-12	TRUE
 map to (Delta_l2r, Delta_r2l) on the antisymmetric parts minus the map	m_a+sigma_a	-	NA	0	1e-12	TRUE
+consecutive-pair contrast minus (4/9) c_22 minus its second-order part	kappa	-	NA	0	1e-12	TRUE
 48 values rebuilt from the four parts	all	sigma_LLaDA	1847	1.33226763e-15	1e-10	TRUE
 inner products of the four parts of a text (48-dimensional)	all	sigma_LLaDA	1847	5.963111949e-19	1e-10	TRUE
 Delta_l2r minus 2 l_l2r^a	Delta_l2r	sigma_LLaDA	1847	0	1e-10	TRUE

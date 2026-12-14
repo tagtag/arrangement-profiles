@@ -2,3 +2,509 @@
 % 3.1 C5-C7   3.2 C8   3.3 C9-C10   3.4 C11-C14a   3.5 C15-C18   3.6 C19-C22   3.7 C23   3.8 C24-C28
 \section{Results}
 \label{sec:results}
+
+\subsection{The PCA of \texorpdfstring{$\bm{\Delta}_{\mathrm{block}}$}{Delta block} and the cyclic contrast}
+\label{sec:res-cyclic}
+
+% para: res.pc4
+% claim: C5 @f5ff35ad
+The cyclic pattern $\bm{\gamma}$, read off the loadings of PC4 of $\bm{\Delta}_{\mathrm{block}}$ (Section~\ref{sec:pca}), describes PC4 in almost every model and setting (exploratory).
+For the five autoregressive models in each of settings 1, 2A and 2B and for LLaDA-8B-Base and iLLaDA-8B-Base, the correlation between the loadings of PC4 and $\bm{\gamma}$ was between \V{pc4.cor.min} and \V{pc4.cor.max}, and PC4 was the principal component with the largest absolute correlation.
+There were two exceptions.
+For gpt2, gpt2-medium and gpt2-large in setting 2B, the correlation for PC4 was between \V{pc4.cor.2B.min} and \V{pc4.cor.2B.max}, and $\bm{\gamma}$ appeared instead in PC\V{pc4.best.2B}, with correlations between \V{pc4.best.2B.cor.min} and \V{pc4.best.2B.cor.max}.
+For bert-base-uncased, the correlation for PC4 was \V{pc4.cor.bert}, and $\bm{\gamma}$ appeared in PC\V{pc4.best.bert}, with a correlation of \V{pc4.best.bert.cor}.
+
+% para: res.cyc
+% claim: C6 @859fe687
+The cyclic contrast $\langle \bm{\Delta}_{\mathrm{block}}, \bm{\gamma} \rangle$ separated causal texts from non-causal texts over all the written texts in setting 1 (Table~\ref{tab:cyclic}; exploratory, since $\bm{\gamma}$ was chosen after the PCA).
+Its AUC was between \V{cyc.auc.ar.min} and \V{cyc.auc.ar.max} for the five autoregressive models, \V{cyc.auc.LLaDA} for LLaDA-8B-Base and \V{cyc.auc.iLLaDA} for iLLaDA-8B-Base, but only \V{cyc.auc.bert} for bert-base-uncased.
+All eight 95\% intervals lie above $1/2$; the lowest lower end, \V{cyc.lo.min}, is that of bert-base-uncased.
+
+% para: tab.cyc
+% claim: C6 @859fe687
+\begin{table}[t]
+\centering
+\caption{AUC of the cyclic contrast $\langle \bm{\Delta}_{\mathrm{block}}, \bm{\gamma} \rangle$ over all the written texts in setting 1, with the 95\% interval from the stratified bootstrap (Section~\ref{sec:stats}). For the masked language models, $\bm{\Delta}_{\mathrm{block}} = \bm{\Delta}_{\mathrm{l2r}}$.}
+\label{tab:cyclic}
+\begin{tabular}{lcc}
+\hline
+Model & AUC & 95\% interval \\
+\hline
+gpt2 & \V{cyc.auc.gpt2} & \V{cyc.lo.gpt2}--\V{cyc.hi.gpt2} \\
+gpt2-medium & \V{cyc.auc.gpt2-medium} & \V{cyc.lo.gpt2-medium}--\V{cyc.hi.gpt2-medium} \\
+gpt2-large & \V{cyc.auc.gpt2-large} & \V{cyc.lo.gpt2-large}--\V{cyc.hi.gpt2-large} \\
+gpt2-xl & \V{cyc.auc.gpt2-xl} & \V{cyc.lo.gpt2-xl}--\V{cyc.hi.gpt2-xl} \\
+Qwen3-4B-Base & \V{cyc.auc.Qwen3-4B} & \V{cyc.lo.Qwen3-4B}--\V{cyc.hi.Qwen3-4B} \\
+LLaDA-8B-Base & \V{cyc.auc.LLaDA} & \V{cyc.lo.LLaDA}--\V{cyc.hi.LLaDA} \\
+iLLaDA-8B-Base & \V{cyc.auc.iLLaDA} & \V{cyc.lo.iLLaDA}--\V{cyc.hi.iLLaDA} \\
+bert-base-uncased & \V{cyc.auc.bert} & \V{cyc.lo.bert}--\V{cyc.hi.bert} \\
+\hline
+\end{tabular}
+\end{table}
+
+% para: res.set
+% claim: C7 @0dc27f5b
+On the \V{set.n.texts} written texts of the Claude--Gemini corpus and the ChatGPT corpus, the AUC of the cyclic contrast of each autoregressive model changed little between settings 1, 2A and 2B (exploratory).
+Within each model and corpus group, the largest difference between the three settings was \V{set.spread.max}, for Qwen3-4B-Base on the ChatGPT corpus, and the difference was at most \V{set.spread.over.halfwidth} times the half-width of the narrowest of the three 95\% intervals.
+In contrast, the quantity of Ref.~\cite{taguchi2026}, the midrank of the written arrangement (Section~\ref{sec:stats}), changed with the setting.
+Over the five models and the two corpus groups, its median over the non-causal texts minus $1/2$ was between \V{set.mid.1.min} and \V{set.mid.1.max} in setting 1 but between \V{set.mid.2A.min} and \V{set.mid.2A.max} in setting 2A, so that in setting 2A the value of $\bm{\Delta}_{\mathrm{block}}$ at the written arrangement exceeded most of its other values even for non-causal texts.
+
+\subsection{Which isotypic components separate the written texts}
+\label{sec:res-iso}
+
+% para: res.iso.delta
+% claim: C8 @8b1f5f7b
+Since $\bm{\Delta}_{\mathrm{block}}$ is reversal-antisymmetric, it has components only in the reversal-antisymmetric subspaces of $V_{(3,1)}$ and $V_{(2,1,1)}$, each 6-dimensional (Table~\ref{tab:isotypic}).
+For the five autoregressive models in setting 1 and the three masked language models, the variance share of $V_{(3,1)}$ was between \V{iso.delta.var31.min} and \V{iso.delta.var31.max} and its mean-difference share between \V{iso.delta.d31.min} and \V{iso.delta.d31.max}, but $V_{(3,1)}$ separated causal texts from non-causal texts less well than $V_{(2,1,1)}$ (Table~\ref{tab:iso-delta}; exploratory).
+For Qwen3-4B-Base, for example, the cross-validated AUC was \V{iso.31.cv.Qwen3-4B} with $V_{(3,1)}$ only and \V{iso.211.cv.Qwen3-4B} with $V_{(2,1,1)}$ only, against \V{iso.full.cv.Qwen3-4B} with all 24 values.
+Both $D$ and the cross-validated AUC were larger with $V_{(2,1,1)}$ only than with $V_{(3,1)}$ only for \V{iso.delta.211gt31.n} of the \V{iso.delta.n} models, all except bert-base-uncased.
+Since the cyclic pattern $\bm{\gamma}$ lies in $V_{(2,1,1)}$ (Section~\ref{sec:contrasts}), this agrees with Section~\ref{sec:res-cyclic}.
+
+% para: tab.iso
+% claim: C8 @8b1f5f7b
+\begin{table}[t]
+\centering
+\caption{Isotypic components of $\bm{\Delta}_{\mathrm{block}}$ in setting 1: the variance share and the mean-difference share of $V_{(3,1)}$ (those of $V_{(2,1,1)}$ are the remainders to one), the Mahalanobis distance $D$ and the cross-validated AUC of the LDA on $V_{(3,1)}$ only and on $V_{(2,1,1)}$ only, and the cross-validated AUC of the LDA on all 24 values (Section~\ref{sec:stats}). For the masked language models, $\bm{\Delta}_{\mathrm{block}} = \bm{\Delta}_{\mathrm{l2r}}$.}
+\label{tab:iso-delta}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccc}
+\hline
+ & \multicolumn{2}{c}{share of $V_{(3,1)}$} & \multicolumn{2}{c}{$D$} & \multicolumn{3}{c}{cross-validated AUC} \\
+Model & variance & mean difference & $V_{(3,1)}$ & $V_{(2,1,1)}$ & $V_{(3,1)}$ & $V_{(2,1,1)}$ & all \\
+\hline
+gpt2 & \V{iso.t3.gpt2.var31} & \V{iso.t3.gpt2.d31} & \V{iso.t3.gpt2.D31} & \V{iso.t3.gpt2.D211} & \V{iso.t3.gpt2.cv31} & \V{iso.t3.gpt2.cv211} & \V{iso.t3.gpt2.cvfull} \\
+gpt2-medium & \V{iso.t3.gpt2-medium.var31} & \V{iso.t3.gpt2-medium.d31} & \V{iso.t3.gpt2-medium.D31} & \V{iso.t3.gpt2-medium.D211} & \V{iso.t3.gpt2-medium.cv31} & \V{iso.t3.gpt2-medium.cv211} & \V{iso.t3.gpt2-medium.cvfull} \\
+gpt2-large & \V{iso.t3.gpt2-large.var31} & \V{iso.t3.gpt2-large.d31} & \V{iso.t3.gpt2-large.D31} & \V{iso.t3.gpt2-large.D211} & \V{iso.t3.gpt2-large.cv31} & \V{iso.t3.gpt2-large.cv211} & \V{iso.t3.gpt2-large.cvfull} \\
+gpt2-xl & \V{iso.t3.gpt2-xl.var31} & \V{iso.t3.gpt2-xl.d31} & \V{iso.t3.gpt2-xl.D31} & \V{iso.t3.gpt2-xl.D211} & \V{iso.t3.gpt2-xl.cv31} & \V{iso.t3.gpt2-xl.cv211} & \V{iso.t3.gpt2-xl.cvfull} \\
+Qwen3-4B-Base & \V{iso.t3.Qwen3-4B.var31} & \V{iso.t3.Qwen3-4B.d31} & \V{iso.t3.Qwen3-4B.D31} & \V{iso.t3.Qwen3-4B.D211} & \V{iso.t3.Qwen3-4B.cv31} & \V{iso.t3.Qwen3-4B.cv211} & \V{iso.t3.Qwen3-4B.cvfull} \\
+LLaDA-8B-Base & \V{iso.t3.LLaDA.var31} & \V{iso.t3.LLaDA.d31} & \V{iso.t3.LLaDA.D31} & \V{iso.t3.LLaDA.D211} & \V{iso.t3.LLaDA.cv31} & \V{iso.t3.LLaDA.cv211} & \V{iso.t3.LLaDA.cvfull} \\
+iLLaDA-8B-Base & \V{iso.t3.iLLaDA.var31} & \V{iso.t3.iLLaDA.d31} & \V{iso.t3.iLLaDA.D31} & \V{iso.t3.iLLaDA.D211} & \V{iso.t3.iLLaDA.cv31} & \V{iso.t3.iLLaDA.cv211} & \V{iso.t3.iLLaDA.cvfull} \\
+bert-base-uncased & \V{iso.t3.bert.var31} & \V{iso.t3.bert.d31} & \V{iso.t3.bert.D31} & \V{iso.t3.bert.D211} & \V{iso.t3.bert.cv31} & \V{iso.t3.bert.cv211} & \V{iso.t3.bert.cvfull} \\
+\hline
+\end{tabular}
+\end{table}
+
+% para: res.iso.sigma
+% claim: C8 @8b1f5f7b
+For $\bm{\sigma}$ of the three masked language models, the mean difference between causal and non-causal texts lay mostly in $V_{(4)}$, the mean over the 24 arrangements, and in $V_{(3,1)}$: the sum of the mean-difference shares of the two components was at least \V{iso.sigma.dshare.4.31.min} (Table~\ref{tab:iso-sigma}; exploratory).
+These components, however, separated causal texts from non-causal texts only moderately: the cross-validated AUC with $V_{(4)}$ or $V_{(3,1)}$ alone was at most \V{iso.sigma.cv.4.31.max}.
+Of the single components, $V_{(4)}$ or $V_{(3,1)}$ gave the largest cross-validated AUC for all \V{iso.sigma.best.n} masked language models, although for iLLaDA-8B-Base $V_{(2,1,1)}$ alone gave nearly the same value, \V{iso.sigma.211.cv.illada}, as $V_{(3,1)}$ alone, \V{iso.sigma.31.cv.illada}.
+
+% para: tab.iso.sigma
+% claim: C8 @8b1f5f7b
+\begin{table}[t]
+\centering
+\caption{Isotypic components of $\bm{\sigma}$: for each component $V_\lambda$ and each masked language model, the mean-difference share and the cross-validated AUC of the LDA on $V_\lambda$ only; the last row gives the cross-validated AUC of the LDA on all 24 values (Section~\ref{sec:stats}). $V_{(4)}$ and $V_{(1,1,1,1)}$ are one-dimensional, so that for them the LDA only decides whether the single coordinate or its negative is used as the score.}
+\label{tab:iso-sigma}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\hline
+ & \multicolumn{2}{c}{LLaDA-8B-Base} & \multicolumn{2}{c}{iLLaDA-8B-Base} & \multicolumn{2}{c}{bert-base-uncased} \\
+Component & share & AUC & share & AUC & share & AUC \\
+\hline
+$V_{(4)}$ & \V{iso.t4.LLaDA.4.d} & \V{iso.t4.LLaDA.4.cv} & \V{iso.t4.iLLaDA.4.d} & \V{iso.t4.iLLaDA.4.cv} & \V{iso.t4.bert.4.d} & \V{iso.t4.bert.4.cv} \\
+$V_{(3,1)}$ & \V{iso.t4.LLaDA.31.d} & \V{iso.t4.LLaDA.31.cv} & \V{iso.t4.iLLaDA.31.d} & \V{iso.t4.iLLaDA.31.cv} & \V{iso.t4.bert.31.d} & \V{iso.t4.bert.31.cv} \\
+$V_{(2,2)}$ & \V{iso.t4.LLaDA.22.d} & \V{iso.t4.LLaDA.22.cv} & \V{iso.t4.iLLaDA.22.d} & \V{iso.t4.iLLaDA.22.cv} & \V{iso.t4.bert.22.d} & \V{iso.t4.bert.22.cv} \\
+$V_{(2,1,1)}$ & \V{iso.t4.LLaDA.211.d} & \V{iso.t4.LLaDA.211.cv} & \V{iso.t4.iLLaDA.211.d} & \V{iso.t4.iLLaDA.211.cv} & \V{iso.t4.bert.211.d} & \V{iso.t4.bert.211.cv} \\
+$V_{(1,1,1,1)}$ & \V{iso.t4.LLaDA.1111.d} & \V{iso.t4.LLaDA.1111.cv} & \V{iso.t4.iLLaDA.1111.d} & \V{iso.t4.iLLaDA.1111.cv} & \V{iso.t4.bert.1111.d} & \V{iso.t4.bert.1111.cv} \\
+\hline
+all 24 values & --- & \V{iso.t4.LLaDA.full} & --- & \V{iso.t4.iLLaDA.full} & --- & \V{iso.t4.bert.full} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{The cyclic contrast and closeness to the written order}
+\label{sec:res-dirs}
+
+\subsubsection{The cyclic contrast in the two unmasking orders}
+\label{sec:res-dirs-cyc}
+
+% para: res.dir
+% claim: C9 @4a9a80f7
+For LLaDA-8B-Base and iLLaDA-8B-Base, the cyclic contrast separated causal texts from non-causal texts in both unmasking orders (Table~\ref{tab:dirs}; pre-specified, since $\bm{\gamma}$ had been fixed before this comparison).
+The AUC of $\langle \bm{\ell}_{\mathrm{l2r}}, \bm{\gamma} \rangle$ was \V{cbd.auc.llada.l2r} and \V{cbd.auc.illada.l2r}, and that of $\langle \bm{\ell}_{\mathrm{r2l}}, \bm{\gamma} \rangle$ was \V{cbd.auc.llada.r2l} and \V{cbd.auc.illada.r2l}, for LLaDA-8B-Base and iLLaDA-8B-Base respectively.
+The two cyclic contrasts were also of nearly the same size: for LLaDA-8B-Base, the mean of $\langle \bm{\ell}_{\mathrm{l2r}}, \bm{\gamma} \rangle$ over the causal texts was \V{cbd.meancausal.llada.l2r} and that of $\langle \bm{\ell}_{\mathrm{r2l}}, \bm{\gamma} \rangle$ was \V{cbd.meancausal.llada.r2l}, against \V{cbd.t5.llada.l2r.mn} and \V{cbd.t5.llada.r2l.mn} over the non-causal texts, all in units of the log-probability per token.
+Since $\bm{\sigma} = \bm{\ell}_{\mathrm{l2r}} - \bm{\ell}_{\mathrm{r2l}}$, its cyclic contrast $\langle \bm{\sigma}, \bm{\gamma} \rangle = \langle \bm{\ell}_{\mathrm{l2r}}, \bm{\gamma} \rangle - \langle \bm{\ell}_{\mathrm{r2l}}, \bm{\gamma} \rangle$ largely cancels: the AUC of $\langle \bm{\sigma}, \bm{\gamma} \rangle$ was only \V{cbd.auc.llada.sigma} for LLaDA-8B-Base and \V{cbd.auc.illada.sigma} for iLLaDA-8B-Base.
+
+% para: tab.dirs
+% claim: C9 @4a9a80f7
+\begin{table}[t]
+\centering
+\caption{The cyclic contrast of $\bm{\ell}_{\mathrm{l2r}}$, $\bm{\ell}_{\mathrm{r2l}}$, $\bm{\sigma}$ and $\bm{m}$ over all the written texts: the AUC with the 95\% interval from the stratified bootstrap (Section~\ref{sec:stats}), and the means over the causal texts and over the non-causal texts.}
+\label{tab:dirs}
+\begin{tabular}{lcccc}
+\hline
+ & AUC & 95\% interval & mean, causal & mean, non-causal \\
+\hline
+\multicolumn{5}{l}{LLaDA-8B-Base} \\
+\quad $\langle \bm{\ell}_{\mathrm{l2r}}, \bm{\gamma} \rangle$ & \V{cbd.auc.llada.l2r} & \V{cbd.t5.llada.l2r.lo}--\V{cbd.t5.llada.l2r.hi} & \V{cbd.t5.llada.l2r.mc} & \V{cbd.t5.llada.l2r.mn} \\
+\quad $\langle \bm{\ell}_{\mathrm{r2l}}, \bm{\gamma} \rangle$ & \V{cbd.auc.llada.r2l} & \V{cbd.t5.llada.r2l.lo}--\V{cbd.t5.llada.r2l.hi} & \V{cbd.t5.llada.r2l.mc} & \V{cbd.t5.llada.r2l.mn} \\
+\quad $\langle \bm{\sigma}, \bm{\gamma} \rangle$ & \V{cbd.auc.llada.sigma} & \V{cbd.t5.llada.sigma.lo}--\V{cbd.t5.llada.sigma.hi} & \V{cbd.t5.llada.sigma.mc} & \V{cbd.t5.llada.sigma.mn} \\
+\quad $\langle \bm{m}, \bm{\gamma} \rangle$ & \V{cbd.auc.llada.mean} & \V{cbd.t5.llada.mean.lo}--\V{cbd.t5.llada.mean.hi} & \V{cbd.t5.llada.mean.mc} & \V{cbd.t5.llada.mean.mn} \\
+\multicolumn{5}{l}{iLLaDA-8B-Base} \\
+\quad $\langle \bm{\ell}_{\mathrm{l2r}}, \bm{\gamma} \rangle$ & \V{cbd.auc.illada.l2r} & \V{cbd.t5.illada.l2r.lo}--\V{cbd.t5.illada.l2r.hi} & \V{cbd.t5.illada.l2r.mc} & \V{cbd.t5.illada.l2r.mn} \\
+\quad $\langle \bm{\ell}_{\mathrm{r2l}}, \bm{\gamma} \rangle$ & \V{cbd.auc.illada.r2l} & \V{cbd.t5.illada.r2l.lo}--\V{cbd.t5.illada.r2l.hi} & \V{cbd.t5.illada.r2l.mc} & \V{cbd.t5.illada.r2l.mn} \\
+\quad $\langle \bm{\sigma}, \bm{\gamma} \rangle$ & \V{cbd.auc.illada.sigma} & \V{cbd.t5.illada.sigma.lo}--\V{cbd.t5.illada.sigma.hi} & \V{cbd.t5.illada.sigma.mc} & \V{cbd.t5.illada.sigma.mn} \\
+\quad $\langle \bm{m}, \bm{\gamma} \rangle$ & \V{cbd.auc.illada.mean} & \V{cbd.t5.illada.mean.lo}--\V{cbd.t5.illada.mean.hi} & \V{cbd.t5.illada.mean.mc} & \V{cbd.t5.illada.mean.mn} \\
+\hline
+\end{tabular}
+\end{table}
+
+% para: res.spca
+% claim: C9a @e020cd43
+The PCA of $\bm{\sigma}$ shows the same (exploratory).
+For the three masked language models, PC1 accounted for \V{spca.pc1.pct.min}\% to \V{spca.pc1.pct.max}\% of the variance, and its loadings were nearly constant, so that PC1 points along $V_{(4)}$: the cosine between the loadings and the constant arrangement profile was \V{spca.pc1.const.LLaDA}, \V{spca.pc1.const.iLLaDA} and \V{spca.pc1.const.bert} for LLaDA-8B-Base, iLLaDA-8B-Base and bert-base-uncased.
+The correlation between the loadings of PC4 and $\bm{\gamma}$ was at most \V{spca.pc4.cor.max} in absolute value.
+The principal component closest to $\bm{\gamma}$ had a correlation between \V{spca.best.cor.min} and \V{spca.best.cor.max}, but it accounted for at most \V{spca.best.pct.max}\% of the variance, and its scores did not separate causal texts from non-causal texts (AUC between \V{spca.best.auc.min} and \V{spca.best.auc.max}).
+
+% para: res.mean
+% claim: C10 @e2d07219
+The cyclic contrast of $\bm{m} = (\bm{\ell}_{\mathrm{l2r}} + \bm{\ell}_{\mathrm{r2l}})/2$ separated the written texts better than that of $\bm{\ell}_{\mathrm{l2r}}$ alone (pre-specified).
+Its AUC was \V{cbd.auc.llada.mean} for LLaDA-8B-Base and \V{cbd.auc.illada.mean} for iLLaDA-8B-Base, and its difference from the AUC of $\langle \bm{\ell}_{\mathrm{l2r}}, \bm{\gamma} \rangle$, computed on the same bootstrap resamples (Section~\ref{sec:stats}), was \V{mvl.diff.llada} (95\% interval \V{mvl.ci_lo.llada} to \V{mvl.ci_hi.llada}) and \V{mvl.diff.illada} (\V{mvl.ci_lo.illada} to \V{mvl.ci_hi.illada}), respectively.
+Within each of the three corpus groups, the intervals of both models were also above zero, the lowest lower end being \V{mvl.ci_lo.sets.min}.
+
+\subsubsection{Closeness to the written order}
+\label{sec:res-dirs-c11}
+
+% para: res.c11
+% claim: C10a @8fa90a5b
+Besides the cyclic contrast, which lies in $V_{(2,1,1)}$, the reversal-antisymmetric part of $\bm{m}$ separated the written texts through the first-order coefficient $c_{11}$, which is positive when the arrangements close to the written order are more probable than those close to its reversal (Section~\ref{sec:isotypic}; the coefficients are pre-specified, the choice of $c_{11}$ is exploratory).
+The mean of $c_{11}$ was \V{mpc.c11.c.llada} over the causal texts and \V{mpc.c11.n.llada} over the non-causal texts for LLaDA-8B-Base, and \V{mpc.c11.c.illada} and \V{mpc.c11.n.illada} for iLLaDA-8B-Base: both kinds of written text were somewhat more probable in arrangements close to the written order, and the causal texts much more so.
+The causal minus non-causal difference, \V{mpc.c11.diff.llada} ($t = \V{mpc.c11.t.llada}$) and \V{mpc.c11.diff.illada} ($t = \V{mpc.c11.t.illada}$), was the largest of the nine first-order coefficients, and it was positive in all \V{mpc.c11.sets.npos} combinations of the two models and the three corpus groups, with $t$ at least \V{mpc.c11.sets.tmin}.
+The autoregressive models showed the same: the causal minus non-causal difference of $c_{11}$ of $\bm{\ell}$ was positive for all \V{apc.c11.npos} models, with $t$ between \V{apc.c11.tmin} and \V{apc.c11.tmax}.
+
+\subsection{The reversal-symmetric and reversal-antisymmetric parts of \texorpdfstring{$\bm{\sigma}$}{sigma}}
+\label{sec:res-ends}
+
+\subsubsection{Separation across corpus groups}
+\label{sec:res-sigma-ho}
+
+% para: res.ho
+% claim: C11 @54063b6d
+We split $\bm{\sigma}$ into three orthogonal parts, its component in $V_{(4)}$ (the mean over the 24 arrangements), its component in the 11-dimensional subspace orthogonal to $V_{(4)}$ within the reversal-symmetric subspace, which we call its 11-dimensional part, and $\bm{\sigma}^{\mathrm{a}}$, fitted the LDA to each of them and evaluated it across corpus groups (exploratory; Table~\ref{tab:holdout}).
+Since $V_{(4)}$ is one-dimensional, the LDA on it scores a written text by its mean over the 24 arrangements up to a constant factor and shift, and fitting only decides the sign of the factor (Section~\ref{sec:stats}).
+Of the three, only the 11-dimensional part separated causal texts from non-causal texts between the corpora of Ref.~\cite{sagawa2026} and the Claude--Gemini corpus in both directions for all three masked language models, with $p \le \V{ho.11.p.max}$ in all \V{ho.sc.n} of these cases; $p$ was below 0.05 in \V{ho.sc.nsig.level} of them for $V_{(4)}$ and in none for $\bm{\sigma}^{\mathrm{a}}$ (the smallest $p$ was \V{ho.anti.sc.pmin}).
+On the ChatGPT corpus, the results were mixed even for the 11-dimensional part: of the \V{ho.ch.n} cases (three models, each fitted to either of the other two corpus groups), $p$ was below 0.05 in \V{ho.ch.nsig.11} for the 11-dimensional part, in \V{ho.ch.nsig.level} for $V_{(4)}$ and in \V{ho.ch.nsig.anti} for $\bm{\sigma}^{\mathrm{a}}$.
+For bert-base-uncased, $V_{(4)}$ separated the written texts between the corpora of Ref.~\cite{sagawa2026} and the Claude--Gemini corpus in both directions, but on the ChatGPT corpus its AUC was \V{ho.level.bert.sag2chatgpt} whichever group it was fitted to, both fits having given the same sign, so that there the mean over the 24 arrangements separated the written texts the other way round.
+
+% para: tab.ho
+% claim: C11 @54063b6d
+\begin{table}[t]
+\centering
+\caption{Cross-group evaluation of the LDA on the three parts of $\bm{\sigma}$: the AUC on the corpus group after the arrow of the LDA fitted to the corpus group before it, with the $p$-value of the one-sided Wilcoxon rank-sum test in parentheses (Section~\ref{sec:stats}). Ref.~\cite{sagawa2026} stands for the corpora of Ref.~\cite{sagawa2026}, Claude--Gemini for the Claude--Gemini corpus and ChatGPT for the ChatGPT corpus. For $V_{(4)}$, which is one-dimensional, the LDA only decides the sign of the single coordinate.}
+\label{tab:holdout}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llccc}
+\hline
+part & fitted $\to$ evaluated & LLaDA-8B-Base & iLLaDA-8B-Base & bert-base-uncased \\
+\hline
+$V_{(4)}$ & Ref.~\cite{sagawa2026} $\to$ Claude--Gemini & \V{ho.t.level.s2o.llada.auc} (\V{ho.t.level.s2o.llada.p}) & \V{ho.t.level.s2o.illada.auc} (\V{ho.t.level.s2o.illada.p}) & \V{ho.t.level.s2o.bert.auc} (\V{ho.t.level.s2o.bert.p}) \\
+ & Claude--Gemini $\to$ Ref.~\cite{sagawa2026} & \V{ho.t.level.o2s.llada.auc} (\V{ho.t.level.o2s.llada.p}) & \V{ho.t.level.o2s.illada.auc} (\V{ho.t.level.o2s.illada.p}) & \V{ho.t.level.o2s.bert.auc} (\V{ho.t.level.o2s.bert.p}) \\
+ & Ref.~\cite{sagawa2026} $\to$ ChatGPT & \V{ho.t.level.s2c.llada.auc} (\V{ho.t.level.s2c.llada.p}) & \V{ho.t.level.s2c.illada.auc} (\V{ho.t.level.s2c.illada.p}) & \V{ho.t.level.s2c.bert.auc} (\V{ho.t.level.s2c.bert.p}) \\
+ & Claude--Gemini $\to$ ChatGPT & \V{ho.t.level.o2c.llada.auc} (\V{ho.t.level.o2c.llada.p}) & \V{ho.t.level.o2c.illada.auc} (\V{ho.t.level.o2c.illada.p}) & \V{ho.t.level.o2c.bert.auc} (\V{ho.t.level.o2c.bert.p}) \\
+\hline
+11-dimensional part & Ref.~\cite{sagawa2026} $\to$ Claude--Gemini & \V{ho.t.11.s2o.llada.auc} (\V{ho.t.11.s2o.llada.p}) & \V{ho.t.11.s2o.illada.auc} (\V{ho.t.11.s2o.illada.p}) & \V{ho.t.11.s2o.bert.auc} (\V{ho.t.11.s2o.bert.p}) \\
+ & Claude--Gemini $\to$ Ref.~\cite{sagawa2026} & \V{ho.t.11.o2s.llada.auc} (\V{ho.t.11.o2s.llada.p}) & \V{ho.t.11.o2s.illada.auc} (\V{ho.t.11.o2s.illada.p}) & \V{ho.t.11.o2s.bert.auc} (\V{ho.t.11.o2s.bert.p}) \\
+ & Ref.~\cite{sagawa2026} $\to$ ChatGPT & \V{ho.t.11.s2c.llada.auc} (\V{ho.t.11.s2c.llada.p}) & \V{ho.t.11.s2c.illada.auc} (\V{ho.t.11.s2c.illada.p}) & \V{ho.t.11.s2c.bert.auc} (\V{ho.t.11.s2c.bert.p}) \\
+ & Claude--Gemini $\to$ ChatGPT & \V{ho.t.11.o2c.llada.auc} (\V{ho.t.11.o2c.llada.p}) & \V{ho.t.11.o2c.illada.auc} (\V{ho.t.11.o2c.illada.p}) & \V{ho.t.11.o2c.bert.auc} (\V{ho.t.11.o2c.bert.p}) \\
+\hline
+$\bm{\sigma}^{\mathrm{a}}$ & Ref.~\cite{sagawa2026} $\to$ Claude--Gemini & \V{ho.t.anti.s2o.llada.auc} (\V{ho.t.anti.s2o.llada.p}) & \V{ho.t.anti.s2o.illada.auc} (\V{ho.t.anti.s2o.illada.p}) & \V{ho.t.anti.s2o.bert.auc} (\V{ho.t.anti.s2o.bert.p}) \\
+ & Claude--Gemini $\to$ Ref.~\cite{sagawa2026} & \V{ho.t.anti.o2s.llada.auc} (\V{ho.t.anti.o2s.llada.p}) & \V{ho.t.anti.o2s.illada.auc} (\V{ho.t.anti.o2s.illada.p}) & \V{ho.t.anti.o2s.bert.auc} (\V{ho.t.anti.o2s.bert.p}) \\
+ & Ref.~\cite{sagawa2026} $\to$ ChatGPT & \V{ho.t.anti.s2c.llada.auc} (\V{ho.t.anti.s2c.llada.p}) & \V{ho.t.anti.s2c.illada.auc} (\V{ho.t.anti.s2c.illada.p}) & \V{ho.t.anti.s2c.bert.auc} (\V{ho.t.anti.s2c.bert.p}) \\
+ & Claude--Gemini $\to$ ChatGPT & \V{ho.t.anti.o2c.llada.auc} (\V{ho.t.anti.o2c.llada.p}) & \V{ho.t.anti.o2c.illada.auc} (\V{ho.t.anti.o2c.illada.p}) & \V{ho.t.anti.o2c.bert.auc} (\V{ho.t.anti.o2c.bert.p}) \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Sentences B, C and D split by A}
+\label{sec:res-sigma-split}
+
+% para: res.ends
+% claim: C12 @3661a3fc
+Within the reversal-symmetric part of $\bm{\sigma}$, the largest causal minus non-causal difference among the ends-minus-middle effects of the four sentences was that of sentence A (exploratory).
+Since A at one of the two ends leaves B, C and D in three consecutive places and A in the middle separates them (Section~\ref{sec:contrasts}), $\psi_{\mathrm{A}}(\bm{\sigma})$ compares the arrangements in which the other three sentences stay together with those in which A splits them.
+$\psi_{\mathrm{A}}(\bm{\sigma})$ was smaller for the causal texts: the difference was \V{se.A.diff.llada} ($t = \V{se.A.t.llada}$) for LLaDA-8B-Base, \V{se.A.diff.illada} ($t = \V{se.A.t.illada}$) for iLLaDA-8B-Base and \V{se.A.diff.bert} ($t = \V{se.A.t.bert}$) for bert-base-uncased, in units of the log-probability per token (Table~\ref{tab:ends}).
+It was negative in all \V{se.A.sets.nneg} combinations of the three models and the three corpus groups, and in \V{se.A.gen.nneg} of the \V{se.A.gen.n} combinations of the three models and the generating large language models; the exceptions were GPT54 with LLaDA-8B-Base and with bert-base-uncased.
+Since the four effects add up to zero (Section~\ref{sec:contrasts}), the difference for A is balanced by those of the other sentences.
+The largest of these was that of sentence C, \V{se.C.diff.llada} ($t = \V{se.C.t.llada}$), \V{se.C.diff.illada} ($t = \V{se.C.t.illada}$) and \V{se.C.diff.bert} ($t = \V{se.C.t.bert}$), smaller in size than that of A for all three models.
+The difference for A remained when the relative length of A was included in the regression (Section~\ref{sec:stats}): the $t$-value of $\beta_{\mathrm{causal}}$ was \V{lc.causal.t.llada}, \V{lc.causal.t.illada} and \V{lc.causal.t.bert}.
+
+% para: tab.ends
+% claim: C12 @3661a3fc, C13 @32128073, C14 @9cd046db
+\begin{table}[t]
+\centering
+\caption{Causal minus non-causal differences of the ends-minus-middle effects over all the written texts, in units of the log-probability per token, with the $t$-value of Welch's $t$-test in parentheses. The upper rows use the stored values and the lower rows the values recomputed token by token (Section~\ref{sec:models}); in the lower rows, the two parts add up to $\psi_{\mathrm{A}}(\bm{\sigma})$ (Section~\ref{sec:contrasts}).}
+\label{tab:ends}
+\small
+\begin{tabular}{lccc}
+\hline
+ & LLaDA-8B-Base & iLLaDA-8B-Base & bert-base-uncased \\
+\hline
+\multicolumn{4}{l}{stored values} \\
+\quad $\psi_{\mathrm{A}}(\bm{\sigma})$ & \V{se.A.diff.llada} (\V{se.A.t.llada}) & \V{se.A.diff.illada} (\V{se.A.t.illada}) & \V{se.A.diff.bert} (\V{se.A.t.bert}) \\
+\quad $\psi_{\mathrm{C}}(\bm{\sigma})$ & \V{se.C.diff.llada} (\V{se.C.t.llada}) & \V{se.C.diff.illada} (\V{se.C.t.illada}) & \V{se.C.diff.bert} (\V{se.C.t.bert}) \\
+\quad $\psi_{\mathrm{A}}(\bm{\ell}_{\mathrm{l2r}})$ & \V{de.l2r.diff.llada} (\V{de.l2r.t.llada}) & \V{de.l2r.diff.illada} (\V{de.l2r.t.illada}) & \V{de.l2r.diff.bert} (\V{de.l2r.t.bert}) \\
+\quad $\psi_{\mathrm{A}}(\bm{\ell}_{\mathrm{r2l}})$ & \V{de.r2l.diff.llada} (\V{de.r2l.t.llada}) & \V{de.r2l.diff.illada} (\V{de.r2l.t.illada}) & \V{de.r2l.diff.bert} (\V{de.r2l.t.bert}) \\
+\multicolumn{4}{l}{recomputed values} \\
+\quad $\psi_{\mathrm{A}}(\bm{\sigma})$ & \V{dc.total.diff.llada} (\V{dc.total.t.llada}) & \V{dc.total.diff.illada} (\V{dc.total.t.illada}) & \V{dc.total.diff.bert} (\V{dc.total.t.bert}) \\
+\quad part carried by the tokens of & & & \\
+\qquad A & \V{dc.A.diff.llada} (\V{dc.A.t.llada}) & \V{dc.A.diff.illada} (\V{dc.A.t.illada}) & \V{dc.A.diff.bert} (\V{dc.A.t.bert}) \\
+\qquad the other sentences & \V{dc.others.diff.llada} (\V{dc.others.t.llada}) & \V{dc.others.diff.illada} (\V{dc.others.t.illada}) & \V{dc.others.diff.bert} (\V{dc.others.t.bert}) \\
+\hline
+\end{tabular}
+\end{table}
+
+% para: res.dir3
+% claim: C13 @32128073
+Since $\psi_{\mathrm{A}}$ is linear, $\psi_{\mathrm{A}}(\bm{\sigma}) = \psi_{\mathrm{A}}(\bm{\ell}_{\mathrm{l2r}}) - \psi_{\mathrm{A}}(\bm{\ell}_{\mathrm{r2l}})$, and the two terms show from which unmasking order the difference comes (exploratory; Table~\ref{tab:ends}).
+For LLaDA-8B-Base and iLLaDA-8B-Base, it came from right-to-left unmasking: the causal minus non-causal difference of $\psi_{\mathrm{A}}(\bm{\ell}_{\mathrm{r2l}})$ was \V{de.r2l.diff.llada} ($t = \V{de.r2l.t.llada}$) and \V{de.r2l.diff.illada} ($t = \V{de.r2l.t.illada}$), whereas that of $\psi_{\mathrm{A}}(\bm{\ell}_{\mathrm{l2r}})$ was \V{de.l2r.diff.llada} ($t = \V{de.l2r.t.llada}$) and \V{de.l2r.diff.illada} ($t = \V{de.l2r.t.illada}$).
+For bert-base-uncased, both unmasking orders contributed: the difference was \V{de.r2l.diff.bert} ($t = \V{de.r2l.t.bert}$) for $\psi_{\mathrm{A}}(\bm{\ell}_{\mathrm{r2l}})$ and \V{de.l2r.diff.bert} ($t = \V{de.l2r.t.bert}$) for $\psi_{\mathrm{A}}(\bm{\ell}_{\mathrm{l2r}})$.
+The difference of $\psi_{\mathrm{A}}(\bm{\ell}_{\mathrm{r2l}})$ was positive in all \V{de.r2l.sets.npos} combinations of the three models and the three corpus groups, with $t$ between \V{de.r2l.sets.tmin} and \V{de.r2l.sets.tmax}.
+
+% para: res.tok
+% claim: C14 @9cd046db
+Splitting $\psi_{\mathrm{A}}$ into the part carried by the tokens of sentence A and the part carried by the tokens of the other sentences (Section~\ref{sec:contrasts}) shows that what matters is not where A comes but whether A splits B, C and D (the split is pre-specified; the sizes of the two parts are exploratory; Table~\ref{tab:tok}).
+For both unmasking orders and for both causal and non-causal texts, the part of the other sentences in $\psi_{\mathrm{A}}(\bm{\ell}_\omega)$ was large and positive, between \V{dc.lv.oth.min} and \V{dc.lv.oth.max}, and the part of A was negative by about as much, between \V{dc.lv.A.min} and \V{dc.lv.A.max}, so that their sum was at most \V{dc.lv.cancel.max} in size: the tokens of B, C and D were much more probable when the three sentences stayed together than when A split them, and the tokens of A were less probable when A came at one of the two ends.
+What separated causal texts from non-causal texts was a small difference on top of this.
+Under right-to-left unmasking, the part of the other sentences was larger for the causal texts, by \V{dc.lv.llada.r2l.oth.diff} ($t = \V{dc.lv.llada.r2l.oth.t}$), \V{dc.lv.illada.r2l.oth.diff} ($t = \V{dc.lv.illada.r2l.oth.t}$) and \V{dc.lv.bert.r2l.oth.diff} ($t = \V{dc.lv.bert.r2l.oth.t}$) for LLaDA-8B-Base, iLLaDA-8B-Base and bert-base-uncased, so that B, C and D of a causal text lost more when A split them; under left-to-right unmasking, the difference was \V{dc.lv.llada.l2r.oth.diff} ($t = \V{dc.lv.llada.l2r.oth.t}$), \V{dc.lv.illada.l2r.oth.diff} ($t = \V{dc.lv.illada.l2r.oth.t}$) and \V{dc.lv.bert.l2r.oth.diff} ($t = \V{dc.lv.bert.l2r.oth.t}$).
+In $\bm{\sigma}$, the part of the other sentences therefore carried the difference: its causal minus non-causal difference was \V{dc.others.diff.llada} ($t = \V{dc.others.t.llada}$), \V{dc.others.diff.illada} ($t = \V{dc.others.t.illada}$) and \V{dc.others.diff.bert} ($t = \V{dc.others.t.bert}$), larger in size than that of $\psi_{\mathrm{A}}(\bm{\sigma})$ itself, \V{dc.total.diff.llada}, \V{dc.total.diff.illada} and \V{dc.total.diff.bert} (Table~\ref{tab:ends}), while the part of A had the opposite sign, \V{dc.A.diff.llada} ($t = \V{dc.A.t.llada}$), \V{dc.A.diff.illada} ($t = \V{dc.A.t.illada}$) and \V{dc.A.diff.bert} ($t = \V{dc.A.t.bert}$).
+Within the three corpus groups, the part of the other sentences in $\bm{\sigma}$ was negative in all \V{dc.others.sets.nneg} combinations, with $t$ between \V{dc.others.sets.tstrong} and \V{dc.others.sets.tweak}, and no $t$-value of the part of A was below \V{dc.A.tmin}.
+
+% para: tab.tok
+% claim: C14 @9cd046db
+\begin{table}[t]
+\centering
+\caption{The two parts of $\psi_{\mathrm{A}}(\bm{\ell}_\omega)$ on the recomputed values, in units of the log-probability per token: the means over the causal texts and over the non-causal texts, and their difference with the $t$-value of Welch's $t$-test in parentheses. The part of the other sentences compares the tokens of B, C and D when the three sentences stay together with the same tokens when A splits them (Section~\ref{sec:contrasts}).}
+\label{tab:tok}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcccccc}
+\hline
+ & & \multicolumn{3}{c}{tokens of the other sentences} & \multicolumn{3}{c}{tokens of A} \\
+ & & causal & non-causal & difference & causal & non-causal & difference \\
+\hline
+LLaDA-8B-Base & $\psi_{\mathrm{A}}(\bm{\ell}_{\mathrm{l2r}})$ & \V{dc.lv.llada.l2r.oth.c} & \V{dc.lv.llada.l2r.oth.n} & \V{dc.lv.llada.l2r.oth.diff} (\V{dc.lv.llada.l2r.oth.t}) & \V{dc.lv.llada.l2r.A.c} & \V{dc.lv.llada.l2r.A.n} & \V{dc.lv.llada.l2r.A.diff} (\V{dc.lv.llada.l2r.A.t}) \\
+ & $\psi_{\mathrm{A}}(\bm{\ell}_{\mathrm{r2l}})$ & \V{dc.lv.llada.r2l.oth.c} & \V{dc.lv.llada.r2l.oth.n} & \V{dc.lv.llada.r2l.oth.diff} (\V{dc.lv.llada.r2l.oth.t}) & \V{dc.lv.llada.r2l.A.c} & \V{dc.lv.llada.r2l.A.n} & \V{dc.lv.llada.r2l.A.diff} (\V{dc.lv.llada.r2l.A.t}) \\
+iLLaDA-8B-Base & $\psi_{\mathrm{A}}(\bm{\ell}_{\mathrm{l2r}})$ & \V{dc.lv.illada.l2r.oth.c} & \V{dc.lv.illada.l2r.oth.n} & \V{dc.lv.illada.l2r.oth.diff} (\V{dc.lv.illada.l2r.oth.t}) & \V{dc.lv.illada.l2r.A.c} & \V{dc.lv.illada.l2r.A.n} & \V{dc.lv.illada.l2r.A.diff} (\V{dc.lv.illada.l2r.A.t}) \\
+ & $\psi_{\mathrm{A}}(\bm{\ell}_{\mathrm{r2l}})$ & \V{dc.lv.illada.r2l.oth.c} & \V{dc.lv.illada.r2l.oth.n} & \V{dc.lv.illada.r2l.oth.diff} (\V{dc.lv.illada.r2l.oth.t}) & \V{dc.lv.illada.r2l.A.c} & \V{dc.lv.illada.r2l.A.n} & \V{dc.lv.illada.r2l.A.diff} (\V{dc.lv.illada.r2l.A.t}) \\
+bert-base-uncased & $\psi_{\mathrm{A}}(\bm{\ell}_{\mathrm{l2r}})$ & \V{dc.lv.bert.l2r.oth.c} & \V{dc.lv.bert.l2r.oth.n} & \V{dc.lv.bert.l2r.oth.diff} (\V{dc.lv.bert.l2r.oth.t}) & \V{dc.lv.bert.l2r.A.c} & \V{dc.lv.bert.l2r.A.n} & \V{dc.lv.bert.l2r.A.diff} (\V{dc.lv.bert.l2r.A.t}) \\
+ & $\psi_{\mathrm{A}}(\bm{\ell}_{\mathrm{r2l}})$ & \V{dc.lv.bert.r2l.oth.c} & \V{dc.lv.bert.r2l.oth.n} & \V{dc.lv.bert.r2l.oth.diff} (\V{dc.lv.bert.r2l.oth.t}) & \V{dc.lv.bert.r2l.A.c} & \V{dc.lv.bert.r2l.A.n} & \V{dc.lv.bert.r2l.A.diff} (\V{dc.lv.bert.r2l.A.t}) \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{The reversal-symmetric part of \texorpdfstring{$\bm{m}$}{m}}
+\label{sec:res-msym}
+
+\subsubsection{Separation across corpus groups}
+\label{sec:res-m-ho}
+
+% para: res.m.ho
+% claim: C15 @16f429bd
+The 11-dimensional part of $\bm{m}$, that is, $\bm{m}^{\mathrm{s}}$ without its mean over the 24 arrangements, separated causal texts from non-causal texts almost as well as $\bm{m}^{\mathrm{a}}$ (pre-specified; Table~\ref{tab:m-holdout}).
+The cross-validated AUC of the LDA was \V{msa.sym_no_level.cv.llada} and \V{msa.sym_no_level.cv.illada} for LLaDA-8B-Base and iLLaDA-8B-Base on the 11-dimensional part, against \V{msa.antisymmetric.cv.llada} and \V{msa.antisymmetric.cv.illada} on $\bm{m}^{\mathrm{a}}$ and \V{msa.full.cv.llada} and \V{msa.full.cv.illada} on all 24 values.
+Unlike that of $\bm{\sigma}$ (Section~\ref{sec:res-sigma-ho}), the 11-dimensional part of $\bm{m}$ separated the written texts across corpus groups in all four directions for both models, with an AUC between \V{mho.11.min} and \V{mho.11.max} and $p \le \V{mho.11.pmax}$.
+
+% para: tab.m.ho
+% claim: C15 @16f429bd
+\begin{table}[t]
+\centering
+\caption{Cross-group evaluation of the LDA on the 11-dimensional part of $\bm{m}$ and on $\bm{m}^{\mathrm{a}}$, written as in Table~\ref{tab:holdout}: the AUC on the corpus group after the arrow of the LDA fitted to the corpus group before it, with the $p$-value of the one-sided Wilcoxon rank-sum test in parentheses.}
+\label{tab:m-holdout}
+\small
+\begin{tabular}{llcc}
+\hline
+part & fitted $\to$ evaluated & LLaDA-8B-Base & iLLaDA-8B-Base \\
+\hline
+11-dimensional part & Ref.~\cite{sagawa2026} $\to$ Claude--Gemini & \V{mho.t.11.s2o.llada.auc} (\V{mho.t.11.s2o.llada.p}) & \V{mho.t.11.s2o.illada.auc} (\V{mho.t.11.s2o.illada.p}) \\
+ & Claude--Gemini $\to$ Ref.~\cite{sagawa2026} & \V{mho.t.11.o2s.llada.auc} (\V{mho.t.11.o2s.llada.p}) & \V{mho.t.11.o2s.illada.auc} (\V{mho.t.11.o2s.illada.p}) \\
+ & Ref.~\cite{sagawa2026} $\to$ ChatGPT & \V{mho.t.11.s2c.llada.auc} (\V{mho.t.11.s2c.llada.p}) & \V{mho.t.11.s2c.illada.auc} (\V{mho.t.11.s2c.illada.p}) \\
+ & Claude--Gemini $\to$ ChatGPT & \V{mho.t.11.o2c.llada.auc} (\V{mho.t.11.o2c.llada.p}) & \V{mho.t.11.o2c.illada.auc} (\V{mho.t.11.o2c.illada.p}) \\
+\hline
+$\bm{m}^{\mathrm{a}}$ & Ref.~\cite{sagawa2026} $\to$ Claude--Gemini & \V{mho.t.anti.s2o.llada.auc} (\V{mho.t.anti.s2o.llada.p}) & \V{mho.t.anti.s2o.illada.auc} (\V{mho.t.anti.s2o.illada.p}) \\
+ & Claude--Gemini $\to$ Ref.~\cite{sagawa2026} & \V{mho.t.anti.o2s.llada.auc} (\V{mho.t.anti.o2s.llada.p}) & \V{mho.t.anti.o2s.illada.auc} (\V{mho.t.anti.o2s.illada.p}) \\
+ & Ref.~\cite{sagawa2026} $\to$ ChatGPT & \V{mho.t.anti.s2c.llada.auc} (\V{mho.t.anti.s2c.llada.p}) & \V{mho.t.anti.s2c.illada.auc} (\V{mho.t.anti.s2c.illada.p}) \\
+ & Claude--Gemini $\to$ ChatGPT & \V{mho.t.anti.o2c.llada.auc} (\V{mho.t.anti.o2c.llada.p}) & \V{mho.t.anti.o2c.illada.auc} (\V{mho.t.anti.o2c.illada.p}) \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Consecutive sentences kept adjacent}
+\label{sec:res-m-adj}
+
+% para: res.adj
+% claim: C16 @b11837a4
+Within the reversal-symmetric part of $\bm{m}$, the causal texts preferred the arrangements in which the sentences that follow each other in the written order are adjacent, in either order, and the non-causal texts had no such preference (pre-specified; Table~\ref{tab:adj}).
+The consecutive-pair contrast $\kappa(\bm{m})$ had a mean of \V{madj.tab.m.llada.c} over the causal texts and \V{madj.tab.m.llada.n} over the non-causal texts for LLaDA-8B-Base, and \V{madj.tab.m.illada.c} and \V{madj.tab.m.illada.n} for iLLaDA-8B-Base; over the non-causal texts it was at most \V{madj.nc.absmax} in size.
+Its causal minus non-causal difference, \V{madj.diff.llada} ($t = \V{madj.t.llada}$) and \V{madj.diff.illada} ($t = \V{madj.t.illada}$), was positive in all \V{madj.sets.npos} combinations of the two models and the three corpus groups and for every generating large language model (\V{madj.gen.npos.llada} of \V{madj.gen.n.llada} for each model), and $\kappa(\bm{m})$ alone separated the written texts with an AUC of \V{madj.auc.llada} and \V{madj.auc.illada}.
+Pair by pair, the adjacency effect $\theta_{ij}(\bm{m})$ of the causal texts was positive for each consecutive pair, at least \V{madj.pair.cons.cmin}, and negative for each of the other pairs, at most \V{madj.pair.oth.cmax}, and its causal minus non-causal difference had $t \ge \V{madj.pair.cons.tmin}$ for the consecutive pairs and $t \le \V{madj.pair.oth.tmax}$ for the other pairs.
+
+% para: tab.adj
+% claim: C16 @b11837a4, C17 @12772c2a, C18 @e2862968
+\begin{table}[t]
+\centering
+\caption{The consecutive-pair contrast and its parts over all the written texts, in units of the log-probability per token: the means over the causal texts and over the non-causal texts, their difference with the $t$-value of Welch's $t$-test in parentheses, and the AUC of the contrast alone. The first-order part and the second-order part add up to $\kappa(\bm{m})$ (Section~\ref{sec:contrasts}); the AUC of the first-order part was not computed.}
+\label{tab:adj}
+\small
+\begin{tabular}{llcccc}
+\hline
+ & & causal & non-causal & difference & AUC \\
+\hline
+LLaDA-8B-Base & $\kappa(\bm{m})$ & \V{madj.tab.m.llada.c} & \V{madj.tab.m.llada.n} & \V{madj.tab.m.llada.diff} (\V{madj.tab.m.llada.t}) & \V{madj.tab.m.llada.auc} \\
+ & \quad first-order part, $\tfrac{4}{9} c_{22}$ & \V{madj.tab.fo.llada.c} & \V{madj.tab.fo.llada.n} & \V{madj.tab.fo.llada.diff} (\V{madj.tab.fo.llada.t}) & --- \\
+ & \quad second-order part, $\kappa(P_{(2,2)} \bm{m})$ & \V{madj.tab.so.llada.c} & \V{madj.tab.so.llada.n} & \V{madj.tab.so.llada.diff} (\V{madj.tab.so.llada.t}) & \V{madj.tab.so.llada.auc} \\
+ & $\kappa(\bm{\ell}_{\mathrm{l2r}})$ & \V{madj.tab.l2r.llada.c} & \V{madj.tab.l2r.llada.n} & \V{madj.tab.l2r.llada.diff} (\V{madj.tab.l2r.llada.t}) & \V{madj.tab.l2r.llada.auc} \\
+ & $\kappa(\bm{\sigma})$ & \V{madj.tab.sig.llada.c} & \V{madj.tab.sig.llada.n} & \V{madj.tab.sig.llada.diff} (\V{madj.tab.sig.llada.t}) & \V{madj.tab.sig.llada.auc} \\
+\hline
+iLLaDA-8B-Base & $\kappa(\bm{m})$ & \V{madj.tab.m.illada.c} & \V{madj.tab.m.illada.n} & \V{madj.tab.m.illada.diff} (\V{madj.tab.m.illada.t}) & \V{madj.tab.m.illada.auc} \\
+ & \quad first-order part, $\tfrac{4}{9} c_{22}$ & \V{madj.tab.fo.illada.c} & \V{madj.tab.fo.illada.n} & \V{madj.tab.fo.illada.diff} (\V{madj.tab.fo.illada.t}) & --- \\
+ & \quad second-order part, $\kappa(P_{(2,2)} \bm{m})$ & \V{madj.tab.so.illada.c} & \V{madj.tab.so.illada.n} & \V{madj.tab.so.illada.diff} (\V{madj.tab.so.illada.t}) & \V{madj.tab.so.illada.auc} \\
+ & $\kappa(\bm{\ell}_{\mathrm{l2r}})$ & \V{madj.tab.l2r.illada.c} & \V{madj.tab.l2r.illada.n} & \V{madj.tab.l2r.illada.diff} (\V{madj.tab.l2r.illada.t}) & \V{madj.tab.l2r.illada.auc} \\
+ & $\kappa(\bm{\sigma})$ & \V{madj.tab.sig.illada.c} & \V{madj.tab.sig.illada.n} & \V{madj.tab.sig.illada.diff} (\V{madj.tab.sig.illada.t}) & \V{madj.tab.sig.illada.auc} \\
+\hline
+\end{tabular}
+\end{table}
+
+% para: res.adj.split
+% claim: C17 @12772c2a
+The consecutive-pair contrast is the sum of a first-order part, $\tfrac{4}{9} c_{22}$, and a second-order part, $\kappa(P_{(2,2)} \bm{m})$ (Section~\ref{sec:contrasts}), and both were larger for the causal texts (the coefficients $c_{ab}$ and the second-order part are pre-specified; the choice of $c_{22}$ is exploratory).
+The first-order part, which is larger when the outer sentences A and D come at the two ends and the inner sentences B and C in the middle, had a causal minus non-causal difference of \V{madj.tab.fo.llada.diff} ($t = \V{madj.tab.fo.llada.t}$) and \V{madj.tab.fo.illada.diff} ($t = \V{madj.tab.fo.illada.t}$); the second-order part, which depends only on which pairs are adjacent, had \V{madj.so.diff.llada} ($t = \V{madj.so.t.llada}$) and \V{madj.so.diff.illada} ($t = \V{madj.so.t.illada}$).
+The first-order part thus made up \V{madj.share.fo.llada} and \V{madj.share.fo.illada} of the difference of $\kappa(\bm{m})$, and the second-order part \V{madj.share.so.llada} and \V{madj.share.so.illada}, for LLaDA-8B-Base and iLLaDA-8B-Base.
+
+% para: res.adj.dir
+% claim: C18 @e2862968
+The preference for adjacent consecutive sentences was shared by the two unmasking orders (exploratory).
+The causal minus non-causal difference of $\kappa(\bm{\ell}_{\mathrm{l2r}})$ was \V{madj.tab.l2r.llada.diff} and \V{madj.tab.l2r.illada.diff} for LLaDA-8B-Base and iLLaDA-8B-Base, and that of $\kappa(\bm{\ell}_{\mathrm{r2l}}) = \kappa(\bm{m}) - \kappa(\bm{\sigma})/2$ was \V{madj.r2l.diff.llada} and \V{madj.r2l.diff.illada}, so that the difference of $\kappa(\bm{\sigma})$ was small, \V{madj.tab.sig.llada.diff} ($t = \V{madj.tab.sig.llada.t}$) and \V{madj.tab.sig.illada.diff} ($t = \V{madj.tab.sig.illada.t}$), and $\kappa(\bm{\sigma})$ did not separate the written texts (AUC \V{madj.sigma.auc.llada} and \V{madj.sigma.auc.illada}).
+As with the cyclic contrast (Section~\ref{sec:res-dirs-cyc}), averaging the two unmasking orders sharpened the separation: the AUC of $\kappa(\bm{m})$, \V{madj.auc.llada} and \V{madj.auc.illada}, was larger than that of $\kappa(\bm{\ell}_{\mathrm{l2r}})$, \V{madj.l2r.auc.llada} and \V{madj.l2r.auc.illada}.
+
+\subsection{The reversal-symmetric part of \texorpdfstring{$\bm{\ell}$}{l} in the autoregressive models}
+\label{sec:res-ar}
+
+\subsubsection{Separation across corpus groups}
+\label{sec:res-ar-ho}
+
+% para: res.ar.ho
+% claim: C19 @269db28e, C21 @e5466e68
+Since $\bm{\ell}^{\mathrm{a}} = \bm{\Delta}_{\mathrm{block}}/2$, $\bm{\Delta}_{\mathrm{block}}$, and with it the block-level entropy production of Ref.~\cite{sagawa2026}, uses only the reversal-antisymmetric part of $\bm{\ell}$; the reversal-symmetric part $\bm{\ell}^{\mathrm{s}}$ is not contained in it (Table~\ref{tab:parts}).
+Yet the 11-dimensional part of $\bm{\ell}$, that is, $\bm{\ell}^{\mathrm{s}}$ without its mean over the 24 arrangements, separated causal texts from non-causal texts with a cross-validated AUC between \V{asa.11.cv.min} and \V{asa.11.cv.max}, and it separated them across corpus groups in all four directions for every model, with an AUC between \V{aho.11.min} and \V{aho.11.max} and $p \le \V{aho.11.pmax}$ (pre-specified; Table~\ref{tab:ar}).
+Adding $\bm{\ell}^{\mathrm{s}}$ to $\bm{\ell}^{\mathrm{a}}$ improved the separation for every model: the cross-validated AUC of the LDA was between \V{asa.full.cv.min} and \V{asa.full.cv.max} on all 24 values, against between \V{asa.anti.cv.min} and \V{asa.anti.cv.max} on $\bm{\ell}^{\mathrm{a}}$ alone.
+
+% para: tab.ar
+% claim: C19 @269db28e, C21 @e5466e68
+\begin{table}[t]
+\centering
+\caption{The LDA on the parts of $\bm{\ell}$ of the autoregressive models: the cross-validated AUC on all 24 values, on the 11-dimensional part and on $\bm{\ell}^{\mathrm{a}}$, and, for the 11-dimensional part, the smallest AUC and the largest $p$-value of the cross-group evaluation over the four directions (Section~\ref{sec:stats}).}
+\label{tab:ar}
+\small
+\begin{tabular}{lccccc}
+\hline
+ & \multicolumn{3}{c}{cross-validated AUC} & \multicolumn{2}{c}{across corpus groups} \\
+ & all 24 values & 11-dimensional part & $\bm{\ell}^{\mathrm{a}}$ & smallest AUC & largest $p$ \\
+\hline
+gpt2 & \V{asa.t.gpt2.full} & \V{asa.t.gpt2.11} & \V{asa.t.gpt2.anti} & \V{aho.t.gpt2.min} & \V{aho.t.gpt2.pmax} \\
+gpt2-medium & \V{asa.t.gpt2m.full} & \V{asa.t.gpt2m.11} & \V{asa.t.gpt2m.anti} & \V{aho.t.gpt2m.min} & \V{aho.t.gpt2m.pmax} \\
+gpt2-large & \V{asa.t.gpt2l.full} & \V{asa.t.gpt2l.11} & \V{asa.t.gpt2l.anti} & \V{aho.t.gpt2l.min} & \V{aho.t.gpt2l.pmax} \\
+gpt2-xl & \V{asa.t.gpt2xl.full} & \V{asa.t.gpt2xl.11} & \V{asa.t.gpt2xl.anti} & \V{aho.t.gpt2xl.min} & \V{aho.t.gpt2xl.pmax} \\
+Qwen3-4B-Base & \V{asa.t.qwen.full} & \V{asa.t.qwen.11} & \V{asa.t.qwen.anti} & \V{aho.t.qwen.min} & \V{aho.t.qwen.pmax} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Consecutive sentences kept adjacent}
+\label{sec:res-ar-adj}
+
+% para: res.ar.adj
+% claim: C20 @0a71151b
+The autoregressive models had the same preference as the masked language models (Section~\ref{sec:res-m-adj}): the causal texts preferred the arrangements in which consecutive sentences are adjacent, and the non-causal texts had no such preference (pre-specified; Table~\ref{tab:ar-adj}).
+The mean of $\kappa(\bm{\ell})$ was between \V{aadj.c.min} and \V{aadj.c.max} over the causal texts and at most \V{aadj.nc.absmax} in size over the non-causal texts, and its causal minus non-causal difference, between \V{aadj.diff.min} and \V{aadj.diff.max} with $t$ between \V{aadj.t.min} and \V{aadj.t.max}, was positive in all \V{aadj.sets.npos} combinations of the five models and the three corpus groups and for every generating large language model (\V{aadj.gen.npos} of \V{aadj.gen.n}).
+Pair by pair, the adjacency effect $\theta_{ij}(\bm{\ell})$ of the causal texts was positive for each consecutive pair and negative for each of the other pairs, and the $t$-value of its causal minus non-causal difference was between \V{aadj.pair.cons.tmin} and \V{aadj.pair.cons.tmax} for the consecutive pairs and between \V{aadj.pair.oth.tmin} and \V{aadj.pair.oth.tmax} for the other pairs.
+The second-order part made up between \V{aadj.soshare.min} and \V{aadj.soshare.max} of the difference of $\kappa(\bm{\ell})$, and it too was larger for the causal texts in all \V{aadj.so.sets.npos} combinations.
+
+% para: tab.ar.adj
+% claim: C20 @0a71151b
+\begin{table}[t]
+\centering
+\caption{The consecutive-pair contrast $\kappa(\bm{\ell})$ of the autoregressive models over all the written texts, in units of the log-probability per token: the means over the causal texts and over the non-causal texts, their difference with the $t$-value of Welch's $t$-test in parentheses, the AUC of the contrast alone, and the share of the second-order part in the difference.}
+\label{tab:ar-adj}
+\small
+\begin{tabular}{lccccc}
+\hline
+ & causal & non-causal & difference & AUC & second-order share \\
+\hline
+gpt2 & \V{aadj.t.gpt2.c} & \V{aadj.t.gpt2.n} & \V{aadj.t.gpt2.diff} (\V{aadj.t.gpt2.t}) & \V{aadj.t.gpt2.auc} & \V{aadj.t.gpt2.soshare} \\
+gpt2-medium & \V{aadj.t.gpt2m.c} & \V{aadj.t.gpt2m.n} & \V{aadj.t.gpt2m.diff} (\V{aadj.t.gpt2m.t}) & \V{aadj.t.gpt2m.auc} & \V{aadj.t.gpt2m.soshare} \\
+gpt2-large & \V{aadj.t.gpt2l.c} & \V{aadj.t.gpt2l.n} & \V{aadj.t.gpt2l.diff} (\V{aadj.t.gpt2l.t}) & \V{aadj.t.gpt2l.auc} & \V{aadj.t.gpt2l.soshare} \\
+gpt2-xl & \V{aadj.t.gpt2xl.c} & \V{aadj.t.gpt2xl.n} & \V{aadj.t.gpt2xl.diff} (\V{aadj.t.gpt2xl.t}) & \V{aadj.t.gpt2xl.auc} & \V{aadj.t.gpt2xl.soshare} \\
+Qwen3-4B-Base & \V{aadj.t.qwen.c} & \V{aadj.t.qwen.n} & \V{aadj.t.qwen.diff} (\V{aadj.t.qwen.t}) & \V{aadj.t.qwen.auc} & \V{aadj.t.qwen.soshare} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{bert-base-uncased}
+\label{sec:res-bert}
+
+% para: res.bert
+% claim: C23 @0baa2660
+Of the three masked language models, bert-base-uncased separated the written texts least through the parts of $\bm{m}$ that concern the order of the sentences, but it showed in $\bm{\sigma}$ the largest effect of A splitting B, C and D (exploratory).
+Its cyclic contrast hardly separated the written texts, with an AUC between \V{cbd.auc.bert.min} and \V{cbd.auc.bert.max} for $\bm{\ell}_{\mathrm{l2r}}$, $\bm{\ell}_{\mathrm{r2l}}$, $\bm{\sigma}$ and $\bm{m}$, and the LDA on $\bm{m}^{\mathrm{a}}$ did not separate them, with a cross-validated AUC of \V{msa.antisymmetric.cv.bert}.
+The 11-dimensional part of $\bm{m}$ separated them only weakly, with a cross-validated AUC of \V{msa.sym_no_level.cv.bert} and an AUC between \V{mho.bert.11.min} and \V{mho.bert.11.max} across corpus groups, and the causal minus non-causal difference of $\kappa(\bm{m})$ was \V{madj.diff.bert} ($t = \V{madj.t.bert}$; AUC \V{madj.auc.bert}).
+In $\bm{\sigma}$, by contrast, the causal minus non-causal difference of $\psi_{\mathrm{A}}(\bm{\sigma})$ was \V{se.A.diff.bert} ($t = \V{se.A.t.bert}$), larger in size than for the other two models, and that of its part carried by the tokens of the other sentences was \V{dc.others.diff.bert} ($t = \V{dc.others.t.bert}$; Table~\ref{tab:ends}); the effect came from both unmasking orders (Section~\ref{sec:res-sigma-split}).
+bert-base-uncased thus departed from LLaDA-8B-Base and iLLaDA-8B-Base in both respects.
+One possible reason is that it was trained with a single mask rate of 15\%~\cite{bert}, so that computing $\log P_\omega$ by unmasking one token at a time asks it for conditional probabilities at mask rates it never saw in training~\cite{taguchi2026}.
+
+\subsection{Word overlap between sentences}
+\label{sec:res-ov}
+
+% para: res.ov
+% claim: C24 @72ad84ef
+A language model might favour the arrangements in which consecutive sentences are adjacent simply because consecutive sentences of a causal text share words (Section~\ref{sec:contrasts}); this section asks whether the consecutive-pair contrast is more than such word overlap.
+It is, except on the ChatGPT corpus.
+The overlap contrast had the same shape as the consecutive-pair contrast: consecutive sentences of a causal text shared more words than the other pairs, with a mean of \V{ov.c.all} over the causal texts against \V{ov.n.all} over the non-causal texts (exploratory; Table~\ref{tab:ov}).
+The overlap contrast alone separated the written texts with an AUC of \V{ov.auc.all}, but its strength depended strongly on the corpus group and on the generating large language model: the AUC was \V{ov.auc.chatgpt} on the ChatGPT corpus, whose causal texts repeated words between consecutive sentences far more than those of the other corpora (mean \V{ov.c.chatgpt}, against between \V{ov.c.gen.min} and \V{ov.c.gen.max} for the other generating large language models), \V{ov.auc.gen.claude} for the written texts generated by Claude, and \V{ov.auc.gen.GPT54} for GPT54.
+The stemmed words gave nearly the same results: the AUC of the overlap contrast was \V{ov.stem.auc.all} over all the written texts and \V{ov.stem.auc.chatgpt} on the ChatGPT corpus, and the AUCs changed by at most \V{ov.stem.maxdiff} for the overlap contrast and \V{vl.stem.maxdiff} for the contrasts of the language models with the overlap contrast regressed out.
+
+% para: tab.ov
+% claim: C24 @72ad84ef, C25 @7532129e
+\begin{table}[t]
+\centering
+\caption{The AUC of the overlap contrast and of $\kappa(\bm{m})$, and that of $\kappa(\bm{m})$ with the overlap contrast regressed out (Section~\ref{sec:stats}), for all the written texts, each corpus group and each generating large language model.}
+\label{tab:ov}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}
+\hline
+ & overlap & \multicolumn{2}{c}{$\kappa(\bm{m})$} & \multicolumn{2}{c}{$\kappa(\bm{m})$, overlap regressed out} \\
+ & contrast & LLaDA-8B-Base & iLLaDA-8B-Base & LLaDA-8B-Base & iLLaDA-8B-Base \\
+\hline
+all written texts & \V{ov.tab.all.auc} & \V{vl.tab.all.llada.lm} & \V{vl.tab.all.illada.lm} & \V{vl.tab.all.llada.rem} & \V{vl.tab.all.illada.rem} \\
+corpora of Ref.~\cite{sagawa2026} & \V{ov.tab.sagawa.auc} & \V{vl.tab.sagawa.llada.lm} & \V{vl.tab.sagawa.illada.lm} & \V{vl.tab.sagawa.llada.rem} & \V{vl.tab.sagawa.illada.rem} \\
+Claude--Gemini corpus & \V{ov.tab.ours.auc} & \V{vl.tab.ours.llada.lm} & \V{vl.tab.ours.illada.lm} & \V{vl.tab.ours.llada.rem} & \V{vl.tab.ours.illada.rem} \\
+ChatGPT corpus & \V{ov.tab.chatgpt.auc} & \V{vl.tab.chatgpt.llada.lm} & \V{vl.tab.chatgpt.illada.lm} & \V{vl.tab.chatgpt.llada.rem} & \V{vl.tab.chatgpt.illada.rem} \\
+\multicolumn{6}{l}{generating large language model} \\
+\quad Fable5 & \V{ov.tab.Fable5.auc} & \V{vl.tab.Fable5.llada.lm} & \V{vl.tab.Fable5.illada.lm} & \V{vl.tab.Fable5.llada.rem} & \V{vl.tab.Fable5.illada.rem} \\
+\quad GPT54 & \V{ov.tab.GPT54.auc} & \V{vl.tab.GPT54.llada.lm} & \V{vl.tab.GPT54.illada.lm} & \V{vl.tab.GPT54.llada.rem} & \V{vl.tab.GPT54.illada.rem} \\
+\quad GPT56 & \V{ov.tab.GPT56.auc} & \V{vl.tab.GPT56.llada.lm} & \V{vl.tab.GPT56.illada.lm} & \V{vl.tab.GPT56.llada.rem} & \V{vl.tab.GPT56.illada.rem} \\
+\quad Gemini31 & \V{ov.tab.Gemini31.auc} & \V{vl.tab.Gemini31.llada.lm} & \V{vl.tab.Gemini31.illada.lm} & \V{vl.tab.Gemini31.llada.rem} & \V{vl.tab.Gemini31.illada.rem} \\
+\quad Opus46 & \V{ov.tab.Opus46.auc} & \V{vl.tab.Opus46.llada.lm} & \V{vl.tab.Opus46.illada.lm} & \V{vl.tab.Opus46.llada.rem} & \V{vl.tab.Opus46.illada.rem} \\
+\quad Claude & \V{ov.tab.claude.auc} & \V{vl.tab.claude.llada.lm} & \V{vl.tab.claude.illada.lm} & \V{vl.tab.claude.llada.rem} & \V{vl.tab.claude.illada.rem} \\
+\quad Gemini & \V{ov.tab.gemini.auc} & \V{vl.tab.gemini.llada.lm} & \V{vl.tab.gemini.illada.lm} & \V{vl.tab.gemini.llada.rem} & \V{vl.tab.gemini.illada.rem} \\
+\hline
+\end{tabular}
+\end{table}
+
+% para: res.ov.lm
+% claim: C25 @7532129e, C26 @421665b0, C28 @ccf52f8b
+The consecutive-pair contrast of the language models was not a measure of word overlap (exploratory).
+Within the causal texts and within the non-causal texts, $\kappa(\bm{m})$ and the overlap contrast were hardly correlated, with correlation coefficients at most \V{vl.cor.absmax} in size for LLaDA-8B-Base and iLLaDA-8B-Base.
+With the overlap contrast regressed out, $\kappa(\bm{m})$ still separated the written texts, with an AUC of \V{vl.removed.llada} and \V{vl.removed.illada}, and in the logistic regression with both contrasts the $z$-value of $\zeta_h$ was \V{vl.z_lm.llada} and \V{vl.z_lm.illada}, against \V{vl.z_overlap.llada} and \V{vl.z_overlap.illada} for $\zeta_{\mathrm{ov}}$.
+For the autoregressive models, the correlation coefficients were between \V{vl.ar.cor.min} and \V{vl.ar.cor.max}, the AUC of $\kappa(\bm{\ell})$ with the overlap contrast regressed out was between \V{vl.ar.removed.min} and \V{vl.ar.removed.max}, and the $z$-value of $\zeta_h$ was between \V{vl.ar.z_lm.min} and \V{vl.ar.z_lm.max}.
+For GPT54, Gemini31 and Gemini, where the overlap contrast hardly separated the written texts, $\kappa(\bm{m})$ still did, with an AUC between \V{vl.weak.min} and \V{vl.weak.max}, and so did $\kappa(\bm{\ell})$ of the autoregressive models, with an AUC between \V{vl.ar.weak.min} and \V{vl.ar.weak.max}.
+The cyclic contrast was not explained by the overlap either: with the overlap contrast regressed out, its AUC was \V{vl.cyc.removed.llada} and \V{vl.cyc.removed.illada} for $\bm{m}$ and between \V{vl.ar.cyc.removed.min} and \V{vl.ar.cyc.removed.max} for $\bm{\ell}$ of the autoregressive models.
+
+% para: res.ov.chatgpt
+% claim: C27 @10054567
+On the ChatGPT corpus, where the overlap contrast separated the written texts almost perfectly, the language models added little (exploratory).
+With the overlap contrast regressed out, the AUC of $\kappa(\bm{m})$ was \V{vl.chatgpt.removed.llada} and \V{vl.chatgpt.removed.illada}, with $z$-values of $\zeta_h$ of \V{vl.chatgpt.z_lm.llada} and \V{vl.chatgpt.z_lm.illada}, and that of $\kappa(\bm{\ell})$ of the autoregressive models was between \V{vl.ar.chatgpt.removed.min} and \V{vl.ar.chatgpt.removed.max}, with $z$-values between \V{vl.ar.chatgpt.z_lm.min} and \V{vl.ar.chatgpt.z_lm.max}, so that the autoregressive models carried nothing beyond the overlap.

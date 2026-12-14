@@ -13,3 +13,5 @@ S_\{?4\}?	the symmetric group S_4
 \\(multicolumn|multirow)\{[0-9]+\}|\{[0-9.]+(pt|mm|cm|em|ex)\}	LaTeX layout arguments (column spans, lengths), not numbers of the paper
 \bPC[0-9]+\b	names of principal components (PC1, PC2, ...), not numbers of the paper
 \b95\s?\\%	the level of every interval (95%), fixed in the code (quantiles 0.025 and 0.975; the default of t.test)
+\bbelow 0\.05\b	the significance level at which cases are counted (p below 0.05), a convention, not data
+\b15\s?\\%	the mask rate at which bert-base-uncased was trained (Ref. bert), a fact of the model, not data

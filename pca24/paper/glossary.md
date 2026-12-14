@@ -76,7 +76,7 @@
 
 ### 2-1. 並べ方ごとの値とベクトル
 
-新しく作る記号は ℓ、ℓ_ω、m、Δ_ω（この節）と上付きの s と a（2-3）、巡回の型の γ（2-6、2026-12-09）と、2.6・2.7 の量を式で書くための θ_ij、κ、ψ_A、ℓ_ω^(s)、J_ij、κ_ov（2026-12-10）だけ。回帰の係数などその段落の中だけで使う記号（α、β、ξ、ρ、μ、ν、ζ、LDA の Q、u、W、w、g_t）は用語集に入れない。並べ方のプロファイルは太字（𝓵、𝓵_ω、m、σ、Δ_ω、f を太字で）、並べ方 π での値（成分）は細字に (π) を付けて書く。MLM の48個の値は、2つの並べ方のプロファイルを縦に積んだ48次元の列ベクトルとして扱う（2026-12-08）。σ と Δ_block は前の論文の定義のまま、これらで書き直せることを示す（σ の行と Δ_block の行）。
+新しく作る記号は ℓ、ℓ_ω、m、Δ_ω（この節）と上付きの s と a（2-3）、巡回の型の γ（2-6、2026-12-09）と、2.6・2.7 の量を式で書くための θ_ij、κ、ψ_A、ℓ_ω^(s)、J_ij、κ_ov（2026-12-10）、ψ_A を A 以外の文に広げた ψ_s（s = B、C、D。2026-12-13）だけ。回帰の係数などその段落の中だけで使う記号（α、β、ξ、ρ、μ、ν、ζ、LDA の Q、u、W、w、g_t）は用語集に入れない。並べ方のプロファイルは太字（𝓵、𝓵_ω、m、σ、Δ_ω、f を太字で）、並べ方 π での値（成分）は細字に (π) を付けて書く。MLM の48個の値は、2つの並べ方のプロファイルを縦に積んだ48次元の列ベクトルとして扱う（2026-12-08）。σ と Δ_block は前の論文の定義のまま、これらで書き直せることを示す（σ の行と Δ_block の行）。
 
 「トークンあたりの対数確率」（ℓ、L で割ったもの）と「トークンの対数確率」（1つのトークンの値）を混同しないよう、英語は "log-probability per token" と "token log-probability" に固定し、"per-token log-probability" は使わない。
 
@@ -101,14 +101,14 @@
 | 続く組の対比 | κ(f)（2026-12-10） | consecutive-pair contrast | 書かれた順で続く組の隣り合うことの効果の平均 − ほかの組の平均（事前に決めた主な対比）。式：κ(f) = ⅓[θ_AB + θ_BC + θ_CD] − ⅓[θ_AC + θ_BD + θ_AD] | 今回 | chain_vs_other；chain contrast |
 | 巡回の対比 | c | cyclic contrast | 並べ方 ABCD、BCDA、CDAB、DABC の値の和 − その順を逆にした並べ方 DCBA、ADCB、BADC、CBAD の値の和。4つの巡回では各文が各番目に一度ずつ来るので、どの文が何番目にあるかの効果は打ち消される | 今回 | 巡回の型（対比の意味で）；cycle contrast, rotation contrast |
 | 向きのある隣り合い、向きを問わない隣り合い | | directed adjacency; undirected adjacency | 向きのある = ある文の次にある文が来ること（X の次が Y と Y の次が X を区別する）。向きを問わない = 隣り合うかどうかだけ | 今回 | 向きのある隣接、向きを問わない隣接；ordered adjacency, unordered adjacency |
-| A を両端に置く効果 | ψ_A(f)（2026-12-10） | ends-minus-middle effect of sentence A | A を両端に置いた12通りの並べ方の値の平均 − 真ん中に置いた12通りの平均。式：ψ_A(f) = (1/12)Σ_{π⁻¹(A)∈{1,4}} f(π) − (1/12)Σ_{π⁻¹(A)∈{2,3}} f(π) | 今回 | A の両端の効果、両端効果；edge effect, end effect |
+| A を両端に置く効果 | ψ_A(f)（2026-12-10）、ψ_s(f)（s = B、C、D。2026-12-13） | ends-minus-middle effect of sentence A; ends-minus-middle effect of sentence s | A を両端に置いた12通りの並べ方の値の平均 − 真ん中に置いた12通りの平均。式：ψ_A(f) = (1/12)Σ_{π⁻¹(A)∈{1,4}} f(π) − (1/12)Σ_{π⁻¹(A)∈{2,3}} f(π)。ほかの文 s（B、C、D）を両端に置く効果 ψ_s(f) も、A を s に置き換えて同じに定める。どの並べ方でも両端に2つ、真ん中に2つの文が来るので ψ_A(f) + ψ_B(f) + ψ_C(f) + ψ_D(f) = 0。A が端にある並べ方では B、C、D が続いた3つの場所に並び、真ん中にある並べ方では A がそれらを分ける（片側に1つ、反対側に2つ）ので、ψ_A(f) は「B、C、D がまとまっている並べ方」の平均 −「A が B、C、D を分ける並べ方」の平均でもある（英語では stay together、A splits them） | 今回 | A の両端の効果、両端効果；edge effect, end effect |
 | 端の文、中の文 | | the outer sentences; the inner sentences | 端の文 = A と D、中の文 = B と C（書かれた順で） | 今回 | edge sentences |
 
 ### 2-3. 分解
 
 | 言葉 | 記号 | 英語 | 意味 | 出どころ | 使わない言い方 |
 | --- | --- | --- | --- | --- | --- |
-| 逆順に対して対称な部分、反対称な部分 | f^s、f^a | reversal-symmetric part; reversal-antisymmetric part | 並べ方のプロファイル f について、f^s(π) = [f(π) + f(π̄)] / 2、f^a(π) = [f(π) − f(π̄)] / 2。それぞれ12次元。f = f^s + f^a。Δ_ω は反対称な部分だけからなる（Δ_ω = 2 ℓ_ω^a） | 今回 | 逆順で対称な半分、対称な半分；symmetric half, even part, odd part |
+| 逆順に対して対称な部分、反対称な部分；逆順に対して対称な部分空間、反対称な部分空間；11次元の部分空間、11次元の部分 | f^s、f^a | reversal-symmetric part; reversal-antisymmetric part; reversal-symmetric subspace; reversal-antisymmetric subspace; 11-dimensional subspace; 11-dimensional part | 並べ方のプロファイル f について、f^s(π) = [f(π) + f(π̄)] / 2、f^a(π) = [f(π) − f(π̄)] / 2。それぞれ12次元。f = f^s + f^a。Δ_ω は反対称な部分だけからなる（Δ_ω = 2 ℓ_ω^a）。部分（part）はある f から作る値、部分空間（subspace）はそれが入る場所で、どの f にも共通：逆順に対して対称な部分空間は、逆順で値が変わらない並べ方のプロファイル全体（12次元、S の像）で、f^s は f をそこへ直交射影したもの。反対称な部分空間も同じ（A の像）。逆順に対して対称な部分空間のうち V_(4) に直交する11次元の部分空間を「11次元の部分空間」、f のその成分を「11次元の部分」と呼ぶ（24通りの平均を除いた対称な部分） | 今回 | 逆順で対称な半分、対称な半分；symmetric half, even part, odd part |
 | 4つの部分 | m^s、m^a、σ^s、σ^a | the four parts | MLM の48個の値を m と σ に分け、それぞれを逆順に対して対称な部分と反対称な部分に分けたもの。m^a = (Δ_l2r + Δ_r2l) / 4、σ^a = (Δ_l2r − Δ_r2l) / 2。σ^s は A を両端に置く効果を含む。m^s はどの Δ_ω にも σ^a にも入らない | 今回 | 4つの象限；quadrants, sectors |
 | 24通りの平均 | | the mean over the 24 arrangements | 並べ方のプロファイルの24個の値の平均。対称な部分に入る | 今回 | 水準、全体の水準、レベル；level（24通りの平均の意味で）, baseline |
 | 対称群 S_4 | S_4 | symmetric group S_4 | 4つの文の並べ方全体のなす群 | 一般（数学） | |
@@ -116,7 +116,8 @@
 | 一次の成分、二次の成分 | V_(3,1)；V_(2,2) と V_(2,1,1)（あらすじと出力の表では [3,1] など） | first-order component; second-order components | 一次 = どの文が何番目に来るかで決まる部分。二次 = 二つの文の組と二つの番目の組で決まる部分のうち、一次で説明できない部分。本文で意味を説明する | 今回 | linear component, pairwise component |
 | 成分の分散の割合 | | variance share of a component | 文章ごとの並べ方のプロファイルから全文章の平均を引いたものの2乗和のうち、その S_4 の成分に入る割合 | 今回 | |
 | 成分の平均の差の割合 | | mean-difference share of a component | 因果の文章の平均と非因果の文章の平均の差（24次元のベクトル）の長さの2乗のうち、その S_4 の成分に入る割合 | 今回 | |
-| 二次の部分（隣り合うことの効果の） | θ_ij(P_(2,2) f) | second-order part of the adjacency effect | 隣り合うことの効果を、並べ方のプロファイルの V_(2,2) の成分だけから求めたもの。どの文が何番目に来るかの効果を含まない。組とその残りの組（AB と CD、BC と AD、AC と BD）は同じ値になる | 今回 | 位置の効果を除いた部分；position-free part |
+| 二次の部分（隣り合うことの効果、続く組の対比の） | θ_ij(P_(2,2) f)、κ(P_(2,2) f) | second-order part of the adjacency effect; second-order part of the consecutive-pair contrast | 隣り合うことの効果を、並べ方のプロファイルの V_(2,2) の成分だけから求めたもの。どの文が何番目に来るかの効果を含まない。組とその残りの組（AB と CD、BC と AD、AC と BD）は同じ値になる。続く組の対比についても同じく κ(P_(2,2) f) を二次の部分と呼ぶ（場所によらず、どの組が隣り合うかだけで決まる） | 今回 | 位置の効果を除いた部分；position-free part |
+| 一次の部分（続く組の対比の） | (4/9) c_22(f) | first-order part of the consecutive-pair contrast | 続く組の対比 κ(f) のうち、並べ方のプロファイルの一次の成分 V_(3,1) から来る部分。κ の重みの一次の部分は φ_22/18 なので (4/9) c_22(f) に等しい。書かれた順の外側の文 A と D が両端に、内側の文 B と C が真ん中に来るときに大きい。κ(f) = (4/9) c_22(f) + κ(P_(2,2) f)（二次の部分との和） | 今回（2026-12-14） | 位置の部分 |
 | 一次の対比 | | first-order contrasts | 一次の成分を「文の一次・二次・三次の対比」×「番目の一次・二次・三次の対比」の9つの直交する基底で表したもの。文の二次 × 番目の二次 = 端の文が両端、中の文が真ん中 | 今回 | item_quad × pos_quad；polynomial coefficients |
 | 文の一次・二次・三次の対比 | | the linear, quadratic and cubic contrasts over sentences A–D | 書かれた順の番号 1〜4 についての直交多項式の対比 | 今回 | item contrast |
 | 番目の一次・二次・三次の対比 | | the linear, quadratic and cubic contrasts over the four places | 並べ方の番目 1〜4 についての直交多項式の対比。番目の二次 = 両端か真ん中か（逆順に対して対称） | 今回 | position contrast |

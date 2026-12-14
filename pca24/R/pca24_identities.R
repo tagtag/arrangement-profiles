@@ -56,6 +56,12 @@ projectors <- function() {
        Delta = bd(2 * A), I48 = I48)
 }
 
+# weights of the consecutive-pair contrast kappa(f) = <kappa_weights(), f> (Section 2.6)
+kappa_weights <- function() {
+  th <- function(i, j) ifelse(abs(pos_of[, i] - pos_of[, j]) == 1, 1 / 12, -1 / 12)   # theta_ij: adjacent minus not adjacent
+  (th(1, 2) + th(2, 3) + th(3, 4)) / 3 - (th(1, 3) + th(2, 4) + th(1, 4)) / 3
+}
+
 algebra_rows <- function() {
   pj <- projectors(); P <- pj$P; nm <- names(P); out <- list()
   add <- function(check, part, value, limit, ok) out[[length(out) + 1]] <<- data.frame(check = check, part = part, source = "-", n = NA_integer_, value = value, limit = limit, ok = ok)
@@ -69,6 +75,9 @@ algebra_rows <- function() {
   r <- qr(pj$Delta)$rank; add("rank of the map to (Delta_l2r, Delta_r2l)", "all", r, 24, r == 24)
   d <- max(abs(pj$Delta %*% (P$m_s + P$sigma_s))); add("map to (Delta_l2r, Delta_r2l) on the symmetric parts", "m_s+sigma_s", d, LIM_ALGEBRA, d < LIM_ALGEBRA)
   d <- max(abs(pj$Delta %*% (P$m_a + P$sigma_a) - pj$Delta)); add("map to (Delta_l2r, Delta_r2l) on the antisymmetric parts minus the map", "m_a+sigma_a", d, LIM_ALGEBRA, d < LIM_ALGEBRA)
+  # kappa(f) = (4/9) c_22(f) + kappa(P_(2,2) f): the first-order part of the weights is phi_22 / 18, and c_22 = <f, phi_22> / 8
+  kw <- kappa_weights(); d <- max(abs(kw - PHI[, "item_quad:pos_quad"] / 18 - PROJ[["[2,2]"]] %*% kw))
+  add("consecutive-pair contrast minus (4/9) c_22 minus its second-order part", "kappa", d, LIM_ALGEBRA, d < LIM_ALGEBRA)
   do.call(rbind, out)
 }
 
@@ -114,6 +123,10 @@ selftest_id <- function() {
   # the identities are not tautologies of the code: a wrong reversal breaks them
   Rbad <- PT$rev; Rbad[1:2] <- Rbad[2:1]; Pbad <- function(X) (X + X[, Rbad]) / 2
   ok["wrong_reversal_breaks"] <- max(abs(Pbad(Pbad(L)) - Pbad(L))) > 1e-6
+  # the kappa split is not trivial: both parts are nonzero, and a wrong factor breaks it
+  kw <- kappa_weights(); p22 <- PHI[, "item_quad:pos_quad"]
+  ok["kappa_split_nontrivial"] <- max(abs(PROJ[["[2,2]"]] %*% kw)) > 1e-6 && max(abs(kw - PROJ[["[2,2]"]] %*% kw)) > 1e-6 &&
+                                  max(abs(kw - p22 / 17 - PROJ[["[2,2]"]] %*% kw)) > 1e-6
   unlink(f); print(ok); if (!all(ok)) quit(status = 1); cat("selftest OK\n")
 }
 

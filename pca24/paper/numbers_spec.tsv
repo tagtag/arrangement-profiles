@@ -39,20 +39,45 @@ id.rank	out/identities/identities.tsv	check == "rank of the map to (Delta_l2r, D
 id.kernel.dev	out/identities/identities.tsv	check == "map to (Delta_l2r, Delta_r2l) on the symmetric parts"	value		sci1	v < 1e-12	C2	no Delta sees m^s or sigma^s
 id.ma.max	out/identities/identities.tsv	check == "m^a minus (Delta_l2r + Delta_r2l)/4"	value	max(x)	sci1	v < 1e-10 && all(sel$ok)	C2	
 id.sa.max	out/identities/identities.tsv	check == "sigma^a minus (Delta_l2r - Delta_r2l)/2"	value	max(x)	sci1	v < 1e-10 && all(sel$ok)	C2	
+id.kappa.lim	out/identities/identities.tsv	check == "consecutive-pair contrast minus (4/9) c_22 minus its second-order part"	limit		sci1	all(sel$ok) && all(sel$value < x)	C17	the identity holds within this limit (the deviation itself depends on the machine)
 id.delta.pca.max	out/identities/identities.tsv	check == "Delta_l2r minus the MLM Delta_block of the previous paper (PCA input)"	value	max(x)	sci1	v < 1e-8 && all(sel$ok) && length(x) == 3	C2	the PCA input is written to 10 significant digits
 pc4.cor.min	out/cyclic/pc4.tsv	group == "all" & grepl("^delta", source) & !source %in% c("delta_l2r_bert-base", "delta2B_gpt2", "delta2B_gpt2-medium", "delta2B_gpt2-large")	cor_PC4_cyclic	min(abs(x))	%.2f	all(sel$best_PC == 4)	C5	Delta rows other than the exceptions: PC4 is the PC closest to the cyclic pattern
 pc4.cor.max	out/cyclic/pc4.tsv	group == "all" & grepl("^delta", source) & !source %in% c("delta_l2r_bert-base", "delta2B_gpt2", "delta2B_gpt2-medium", "delta2B_gpt2-large")	cor_PC4_cyclic	max(abs(x))	%.2f		C5	
 pc4.cor.bert	out/cyclic/pc4.tsv	group == "all" & source == "delta_l2r_bert-base"	cor_PC4_cyclic	abs(x)	%.2f	sel$best_PC != 4	C5	
 pc4.cor.2B.min	out/cyclic/pc4.tsv	group == "all" & source %in% c("delta2B_gpt2", "delta2B_gpt2-medium", "delta2B_gpt2-large")	cor_PC4_cyclic	min(abs(x))	%.2f	all(sel$best_PC == 5)	C5	the cyclic pattern is in PC5
 pc4.cor.2B.max	out/cyclic/pc4.tsv	group == "all" & source %in% c("delta2B_gpt2", "delta2B_gpt2-medium", "delta2B_gpt2-large")	cor_PC4_cyclic	max(abs(x))	%.2f		C5	
+pc4.best.2B	out/cyclic/pc4.tsv	group == "all" & source %in% c("delta2B_gpt2", "delta2B_gpt2-medium", "delta2B_gpt2-large")	best_PC	if (length(x) == 3 && all(x == x[1])) x[1] else NA	%d	v != 4	C5	the PC that matches the cyclic pattern best, the same for the three exceptions of setting 2B
+pc4.best.2B.cor.min	out/cyclic/pc4.tsv	group == "all" & source %in% c("delta2B_gpt2", "delta2B_gpt2-medium", "delta2B_gpt2-large")	cor_best_cyclic	min(abs(x))	%.2f		C5	correlation of that PC with the cyclic pattern
+pc4.best.2B.cor.max	out/cyclic/pc4.tsv	group == "all" & source %in% c("delta2B_gpt2", "delta2B_gpt2-medium", "delta2B_gpt2-large")	cor_best_cyclic	max(abs(x))	%.2f		C5	correlation of that PC with the cyclic pattern
+pc4.best.bert	out/cyclic/pc4.tsv	group == "all" & source == "delta_l2r_bert-base"	best_PC		%d	v != 4	C5	the PC that matches the cyclic pattern best, bert-base-uncased
+pc4.best.bert.cor	out/cyclic/pc4.tsv	group == "all" & source == "delta_l2r_bert-base"	cor_best_cyclic	abs(x)	%.2f		C5	correlation of that PC with the cyclic pattern
 cyc.auc.gpt2	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta1_gpt2"	AUC		%.3f		C6	
+cyc.lo.gpt2	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta1_gpt2"	ci_lo		%.3f		C6	lower end of the stratified bootstrap 95% interval (Table 2)
+cyc.hi.gpt2	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta1_gpt2"	ci_hi		%.3f		C6	upper end of the stratified bootstrap 95% interval (Table 2)
 cyc.auc.gpt2-medium	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta1_gpt2-medium"	AUC		%.3f		C6	
+cyc.lo.gpt2-medium	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta1_gpt2-medium"	ci_lo		%.3f		C6	lower end of the stratified bootstrap 95% interval (Table 2)
+cyc.hi.gpt2-medium	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta1_gpt2-medium"	ci_hi		%.3f		C6	upper end of the stratified bootstrap 95% interval (Table 2)
 cyc.auc.gpt2-large	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta1_gpt2-large"	AUC		%.3f		C6	
+cyc.lo.gpt2-large	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta1_gpt2-large"	ci_lo		%.3f		C6	lower end of the stratified bootstrap 95% interval (Table 2)
+cyc.hi.gpt2-large	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta1_gpt2-large"	ci_hi		%.3f		C6	upper end of the stratified bootstrap 95% interval (Table 2)
 cyc.auc.gpt2-xl	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta1_gpt2-xl"	AUC		%.3f		C6	
+cyc.lo.gpt2-xl	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta1_gpt2-xl"	ci_lo		%.3f		C6	lower end of the stratified bootstrap 95% interval (Table 2)
+cyc.hi.gpt2-xl	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta1_gpt2-xl"	ci_hi		%.3f		C6	upper end of the stratified bootstrap 95% interval (Table 2)
 cyc.auc.Qwen3-4B	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta1_Qwen3-4B"	AUC		%.3f		C6	
+cyc.lo.Qwen3-4B	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta1_Qwen3-4B"	ci_lo		%.3f		C6	lower end of the stratified bootstrap 95% interval (Table 2)
+cyc.hi.Qwen3-4B	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta1_Qwen3-4B"	ci_hi		%.3f		C6	upper end of the stratified bootstrap 95% interval (Table 2)
 cyc.auc.LLaDA	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta_l2r_LLaDA"	AUC		%.3f		C6	
+cyc.lo.LLaDA	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta_l2r_LLaDA"	ci_lo		%.3f		C6	lower end of the stratified bootstrap 95% interval (Table 2)
+cyc.hi.LLaDA	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta_l2r_LLaDA"	ci_hi		%.3f		C6	upper end of the stratified bootstrap 95% interval (Table 2)
 cyc.auc.iLLaDA	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta_l2r_iLLaDA"	AUC		%.3f		C6	
+cyc.lo.iLLaDA	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta_l2r_iLLaDA"	ci_lo		%.3f		C6	lower end of the stratified bootstrap 95% interval (Table 2)
+cyc.hi.iLLaDA	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta_l2r_iLLaDA"	ci_hi		%.3f		C6	upper end of the stratified bootstrap 95% interval (Table 2)
 cyc.auc.bert	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta_l2r_bert-base"	AUC		%.3f		C6	
+cyc.lo.bert	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta_l2r_bert-base"	ci_lo		%.3f		C6	lower end of the stratified bootstrap 95% interval (Table 2)
+cyc.hi.bert	out/cyclic/cyclic_contrast.tsv	group == "all" & source == "delta_l2r_bert-base"	ci_hi		%.3f		C6	upper end of the stratified bootstrap 95% interval (Table 2)
+cyc.lo.min	out/cyclic/cyclic_contrast.tsv	group == "all" & source %in% c("delta1_gpt2", "delta1_gpt2-medium", "delta1_gpt2-large", "delta1_gpt2-xl", "delta1_Qwen3-4B", "delta_l2r_LLaDA", "delta_l2r_iLLaDA", "delta_l2r_bert-base")	ci_lo	min(x)	%.3f	v > 0.5 && sel$source[which.min(x)] == "delta_l2r_bert-base" && length(x) == 8	C6	smallest lower end of the eight intervals: every interval is above 1/2
+cyc.auc.ar.min	out/cyclic/cyclic_contrast.tsv	group == "all" & source %in% c("delta1_gpt2", "delta1_gpt2-medium", "delta1_gpt2-large", "delta1_gpt2-xl", "delta1_Qwen3-4B")	AUC	min(x)	%.3f	length(x) == 5	C6	smallest AUC of the five autoregressive models, setting 1
+cyc.auc.ar.max	out/cyclic/cyclic_contrast.tsv	group == "all" & source %in% c("delta1_gpt2", "delta1_gpt2-medium", "delta1_gpt2-large", "delta1_gpt2-xl", "delta1_Qwen3-4B")	AUC	max(x)	%.3f	length(x) == 5	C6	largest AUC of the five autoregressive models, setting 1
 set.spread.max	out/cyclic/settings_spread.tsv		spread	max(x)	%.3f	sel$model[which.max(x)] == "Qwen3-4B" && sel$group[which.max(x)] == "chatgpt"	C7	
 set.spread.over.halfwidth	out/cyclic/settings.tsv		AUC_cyclic	max(tapply(x, paste(sel$model, sel$group), function(a) diff(range(a))) / tapply((sel$ci_hi - sel$ci_lo) / 2, paste(sel$model, sel$group), min))	%.2f	v < 1	C7	largest ratio of the spread over the settings to the half-width of the narrowest 95% interval, per model and corpus set
 set.mid.2A.min	out/cyclic/settings.tsv	setting == "2A"	noncausal_median_midrank_minus_half	min(x)	%+.2f		C7	
@@ -73,14 +98,104 @@ iso.sigma.n	out/sigma_direction/isotypic.tsv	grepl("^sigma_", source)	only_AUC_c
 iso.sigma.best.n	out/sigma_direction/isotypic.tsv	grepl("^sigma_", source)	only_AUC_cv	sum(tapply(seq_along(x), sel$source, function(i) sel$component[i][which.max(x[i])] %in% c("[4]", "[3,1]")))	%d	v == length(unique(sel$source))	C8	sigma: the component with the largest cross-validated AUC alone is [4] or [3,1] in every MLM
 iso.sigma.211.cv.illada	out/sigma_direction/isotypic.tsv	source == "sigma_iLLaDA" & component == "[2,1,1]"	only_AUC_cv		%.3f		C8	
 iso.sigma.31.cv.illada	out/sigma_direction/isotypic.tsv	source == "sigma_iLLaDA" & component == "[3,1]"	only_AUC_cv		%.3f		C8	
+iso.sigma.cv.4.31.max	out/sigma_direction/isotypic.tsv	grepl("^sigma_", source) & component %in% c("[4]", "[3,1]")	only_AUC_cv	max(x)	%.3f	length(x) == 6 && v < 0.7	C8	largest cross-validated AUC of sigma with V_(4) or V_(3,1) alone: the separation is moderate
+iso.t3.gpt2.var31	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2" & component == "[3,1]"	var_share		%.2f		C8	Table 3
+iso.t3.gpt2.d31	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2" & component == "[3,1]"	d_share		%.2f		C8	Table 3
+iso.t3.gpt2.D31	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2" & component == "[3,1]"	only_D		%.2f		C8	Table 3
+iso.t3.gpt2.D211	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2" & component == "[2,1,1]"	only_D		%.2f		C8	Table 3
+iso.t3.gpt2.cv31	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2" & component == "[3,1]"	only_AUC_cv		%.3f		C8	Table 3
+iso.t3.gpt2.cv211	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2" & component == "[2,1,1]"	only_AUC_cv		%.3f		C8	Table 3
+iso.t3.gpt2.cvfull	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2" & component == "[2,1,1]"	full_AUC_cv		%.3f	abs(v - tab$full_AUC_cv[tab$source == sel$source[1] & tab$component == "[3,1]"]) < 1e-9	C8	Table 3 (the same in every row of the source)
+iso.t3.gpt2-medium.var31	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2-medium" & component == "[3,1]"	var_share		%.2f		C8	Table 3
+iso.t3.gpt2-medium.d31	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2-medium" & component == "[3,1]"	d_share		%.2f		C8	Table 3
+iso.t3.gpt2-medium.D31	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2-medium" & component == "[3,1]"	only_D		%.2f		C8	Table 3
+iso.t3.gpt2-medium.D211	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2-medium" & component == "[2,1,1]"	only_D		%.2f		C8	Table 3
+iso.t3.gpt2-medium.cv31	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2-medium" & component == "[3,1]"	only_AUC_cv		%.3f		C8	Table 3
+iso.t3.gpt2-medium.cv211	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2-medium" & component == "[2,1,1]"	only_AUC_cv		%.3f		C8	Table 3
+iso.t3.gpt2-medium.cvfull	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2-medium" & component == "[2,1,1]"	full_AUC_cv		%.3f	abs(v - tab$full_AUC_cv[tab$source == sel$source[1] & tab$component == "[3,1]"]) < 1e-9	C8	Table 3 (the same in every row of the source)
+iso.t3.gpt2-large.var31	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2-large" & component == "[3,1]"	var_share		%.2f		C8	Table 3
+iso.t3.gpt2-large.d31	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2-large" & component == "[3,1]"	d_share		%.2f		C8	Table 3
+iso.t3.gpt2-large.D31	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2-large" & component == "[3,1]"	only_D		%.2f		C8	Table 3
+iso.t3.gpt2-large.D211	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2-large" & component == "[2,1,1]"	only_D		%.2f		C8	Table 3
+iso.t3.gpt2-large.cv31	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2-large" & component == "[3,1]"	only_AUC_cv		%.3f		C8	Table 3
+iso.t3.gpt2-large.cv211	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2-large" & component == "[2,1,1]"	only_AUC_cv		%.3f		C8	Table 3
+iso.t3.gpt2-large.cvfull	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2-large" & component == "[2,1,1]"	full_AUC_cv		%.3f	abs(v - tab$full_AUC_cv[tab$source == sel$source[1] & tab$component == "[3,1]"]) < 1e-9	C8	Table 3 (the same in every row of the source)
+iso.t3.gpt2-xl.var31	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2-xl" & component == "[3,1]"	var_share		%.2f		C8	Table 3
+iso.t3.gpt2-xl.d31	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2-xl" & component == "[3,1]"	d_share		%.2f		C8	Table 3
+iso.t3.gpt2-xl.D31	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2-xl" & component == "[3,1]"	only_D		%.2f		C8	Table 3
+iso.t3.gpt2-xl.D211	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2-xl" & component == "[2,1,1]"	only_D		%.2f		C8	Table 3
+iso.t3.gpt2-xl.cv31	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2-xl" & component == "[3,1]"	only_AUC_cv		%.3f		C8	Table 3
+iso.t3.gpt2-xl.cv211	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2-xl" & component == "[2,1,1]"	only_AUC_cv		%.3f		C8	Table 3
+iso.t3.gpt2-xl.cvfull	out/sigma_direction/isotypic.tsv	source == "delta1_gpt2-xl" & component == "[2,1,1]"	full_AUC_cv		%.3f	abs(v - tab$full_AUC_cv[tab$source == sel$source[1] & tab$component == "[3,1]"]) < 1e-9	C8	Table 3 (the same in every row of the source)
+iso.t3.Qwen3-4B.var31	out/sigma_direction/isotypic.tsv	source == "delta1_Qwen3-4B" & component == "[3,1]"	var_share		%.2f		C8	Table 3
+iso.t3.Qwen3-4B.d31	out/sigma_direction/isotypic.tsv	source == "delta1_Qwen3-4B" & component == "[3,1]"	d_share		%.2f		C8	Table 3
+iso.t3.Qwen3-4B.D31	out/sigma_direction/isotypic.tsv	source == "delta1_Qwen3-4B" & component == "[3,1]"	only_D		%.2f		C8	Table 3
+iso.t3.Qwen3-4B.D211	out/sigma_direction/isotypic.tsv	source == "delta1_Qwen3-4B" & component == "[2,1,1]"	only_D		%.2f		C8	Table 3
+iso.t3.Qwen3-4B.cv31	out/sigma_direction/isotypic.tsv	source == "delta1_Qwen3-4B" & component == "[3,1]"	only_AUC_cv		%.3f		C8	Table 3
+iso.t3.Qwen3-4B.cv211	out/sigma_direction/isotypic.tsv	source == "delta1_Qwen3-4B" & component == "[2,1,1]"	only_AUC_cv		%.3f		C8	Table 3
+iso.t3.Qwen3-4B.cvfull	out/sigma_direction/isotypic.tsv	source == "delta1_Qwen3-4B" & component == "[2,1,1]"	full_AUC_cv		%.3f	abs(v - tab$full_AUC_cv[tab$source == sel$source[1] & tab$component == "[3,1]"]) < 1e-9	C8	Table 3 (the same in every row of the source)
+iso.t3.LLaDA.var31	out/sigma_direction/isotypic.tsv	source == "delta_l2r_LLaDA" & component == "[3,1]"	var_share		%.2f		C8	Table 3
+iso.t3.LLaDA.d31	out/sigma_direction/isotypic.tsv	source == "delta_l2r_LLaDA" & component == "[3,1]"	d_share		%.2f		C8	Table 3
+iso.t3.LLaDA.D31	out/sigma_direction/isotypic.tsv	source == "delta_l2r_LLaDA" & component == "[3,1]"	only_D		%.2f		C8	Table 3
+iso.t3.LLaDA.D211	out/sigma_direction/isotypic.tsv	source == "delta_l2r_LLaDA" & component == "[2,1,1]"	only_D		%.2f		C8	Table 3
+iso.t3.LLaDA.cv31	out/sigma_direction/isotypic.tsv	source == "delta_l2r_LLaDA" & component == "[3,1]"	only_AUC_cv		%.3f		C8	Table 3
+iso.t3.LLaDA.cv211	out/sigma_direction/isotypic.tsv	source == "delta_l2r_LLaDA" & component == "[2,1,1]"	only_AUC_cv		%.3f		C8	Table 3
+iso.t3.LLaDA.cvfull	out/sigma_direction/isotypic.tsv	source == "delta_l2r_LLaDA" & component == "[2,1,1]"	full_AUC_cv		%.3f	abs(v - tab$full_AUC_cv[tab$source == sel$source[1] & tab$component == "[3,1]"]) < 1e-9	C8	Table 3 (the same in every row of the source)
+iso.t3.iLLaDA.var31	out/sigma_direction/isotypic.tsv	source == "delta_l2r_iLLaDA" & component == "[3,1]"	var_share		%.2f		C8	Table 3
+iso.t3.iLLaDA.d31	out/sigma_direction/isotypic.tsv	source == "delta_l2r_iLLaDA" & component == "[3,1]"	d_share		%.2f		C8	Table 3
+iso.t3.iLLaDA.D31	out/sigma_direction/isotypic.tsv	source == "delta_l2r_iLLaDA" & component == "[3,1]"	only_D		%.2f		C8	Table 3
+iso.t3.iLLaDA.D211	out/sigma_direction/isotypic.tsv	source == "delta_l2r_iLLaDA" & component == "[2,1,1]"	only_D		%.2f		C8	Table 3
+iso.t3.iLLaDA.cv31	out/sigma_direction/isotypic.tsv	source == "delta_l2r_iLLaDA" & component == "[3,1]"	only_AUC_cv		%.3f		C8	Table 3
+iso.t3.iLLaDA.cv211	out/sigma_direction/isotypic.tsv	source == "delta_l2r_iLLaDA" & component == "[2,1,1]"	only_AUC_cv		%.3f		C8	Table 3
+iso.t3.iLLaDA.cvfull	out/sigma_direction/isotypic.tsv	source == "delta_l2r_iLLaDA" & component == "[2,1,1]"	full_AUC_cv		%.3f	abs(v - tab$full_AUC_cv[tab$source == sel$source[1] & tab$component == "[3,1]"]) < 1e-9	C8	Table 3 (the same in every row of the source)
+iso.t3.bert.var31	out/sigma_direction/isotypic.tsv	source == "delta_l2r_bert-base" & component == "[3,1]"	var_share		%.2f		C8	Table 3
+iso.t3.bert.d31	out/sigma_direction/isotypic.tsv	source == "delta_l2r_bert-base" & component == "[3,1]"	d_share		%.2f		C8	Table 3
+iso.t3.bert.D31	out/sigma_direction/isotypic.tsv	source == "delta_l2r_bert-base" & component == "[3,1]"	only_D		%.2f		C8	Table 3
+iso.t3.bert.D211	out/sigma_direction/isotypic.tsv	source == "delta_l2r_bert-base" & component == "[2,1,1]"	only_D		%.2f		C8	Table 3
+iso.t3.bert.cv31	out/sigma_direction/isotypic.tsv	source == "delta_l2r_bert-base" & component == "[3,1]"	only_AUC_cv		%.3f		C8	Table 3
+iso.t3.bert.cv211	out/sigma_direction/isotypic.tsv	source == "delta_l2r_bert-base" & component == "[2,1,1]"	only_AUC_cv		%.3f		C8	Table 3
+iso.t3.bert.cvfull	out/sigma_direction/isotypic.tsv	source == "delta_l2r_bert-base" & component == "[2,1,1]"	full_AUC_cv		%.3f	abs(v - tab$full_AUC_cv[tab$source == sel$source[1] & tab$component == "[3,1]"]) < 1e-9	C8	Table 3 (the same in every row of the source)
+iso.t4.LLaDA.4.d	out/sigma_direction/isotypic.tsv	source == "sigma_LLaDA" & component == "[4]"	d_share		%.2f		C8	Table 4
+iso.t4.LLaDA.4.cv	out/sigma_direction/isotypic.tsv	source == "sigma_LLaDA" & component == "[4]"	only_AUC_cv		%.3f		C8	Table 4
+iso.t4.LLaDA.31.d	out/sigma_direction/isotypic.tsv	source == "sigma_LLaDA" & component == "[3,1]"	d_share		%.2f		C8	Table 4
+iso.t4.LLaDA.31.cv	out/sigma_direction/isotypic.tsv	source == "sigma_LLaDA" & component == "[3,1]"	only_AUC_cv		%.3f		C8	Table 4
+iso.t4.LLaDA.22.d	out/sigma_direction/isotypic.tsv	source == "sigma_LLaDA" & component == "[2,2]"	d_share		%.2f		C8	Table 4
+iso.t4.LLaDA.22.cv	out/sigma_direction/isotypic.tsv	source == "sigma_LLaDA" & component == "[2,2]"	only_AUC_cv		%.3f		C8	Table 4
+iso.t4.LLaDA.211.d	out/sigma_direction/isotypic.tsv	source == "sigma_LLaDA" & component == "[2,1,1]"	d_share		%.2f		C8	Table 4
+iso.t4.LLaDA.211.cv	out/sigma_direction/isotypic.tsv	source == "sigma_LLaDA" & component == "[2,1,1]"	only_AUC_cv		%.3f		C8	Table 4
+iso.t4.LLaDA.1111.d	out/sigma_direction/isotypic.tsv	source == "sigma_LLaDA" & component == "[1,1,1,1]"	d_share		%.2f		C8	Table 4
+iso.t4.LLaDA.1111.cv	out/sigma_direction/isotypic.tsv	source == "sigma_LLaDA" & component == "[1,1,1,1]"	only_AUC_cv		%.3f		C8	Table 4
+iso.t4.LLaDA.full	out/sigma_direction/isotypic.tsv	source == "sigma_LLaDA" & component == "[4]"	full_AUC_cv		%.3f		C8	Table 4
+iso.t4.iLLaDA.4.d	out/sigma_direction/isotypic.tsv	source == "sigma_iLLaDA" & component == "[4]"	d_share		%.2f		C8	Table 4
+iso.t4.iLLaDA.4.cv	out/sigma_direction/isotypic.tsv	source == "sigma_iLLaDA" & component == "[4]"	only_AUC_cv		%.3f		C8	Table 4
+iso.t4.iLLaDA.31.d	out/sigma_direction/isotypic.tsv	source == "sigma_iLLaDA" & component == "[3,1]"	d_share		%.2f		C8	Table 4
+iso.t4.iLLaDA.31.cv	out/sigma_direction/isotypic.tsv	source == "sigma_iLLaDA" & component == "[3,1]"	only_AUC_cv		%.3f		C8	Table 4
+iso.t4.iLLaDA.22.d	out/sigma_direction/isotypic.tsv	source == "sigma_iLLaDA" & component == "[2,2]"	d_share		%.2f		C8	Table 4
+iso.t4.iLLaDA.22.cv	out/sigma_direction/isotypic.tsv	source == "sigma_iLLaDA" & component == "[2,2]"	only_AUC_cv		%.3f		C8	Table 4
+iso.t4.iLLaDA.211.d	out/sigma_direction/isotypic.tsv	source == "sigma_iLLaDA" & component == "[2,1,1]"	d_share		%.2f		C8	Table 4
+iso.t4.iLLaDA.211.cv	out/sigma_direction/isotypic.tsv	source == "sigma_iLLaDA" & component == "[2,1,1]"	only_AUC_cv		%.3f		C8	Table 4
+iso.t4.iLLaDA.1111.d	out/sigma_direction/isotypic.tsv	source == "sigma_iLLaDA" & component == "[1,1,1,1]"	d_share		%.2f		C8	Table 4
+iso.t4.iLLaDA.1111.cv	out/sigma_direction/isotypic.tsv	source == "sigma_iLLaDA" & component == "[1,1,1,1]"	only_AUC_cv		%.3f		C8	Table 4
+iso.t4.iLLaDA.full	out/sigma_direction/isotypic.tsv	source == "sigma_iLLaDA" & component == "[4]"	full_AUC_cv		%.3f		C8	Table 4
+iso.t4.bert.4.d	out/sigma_direction/isotypic.tsv	source == "sigma_bert-base" & component == "[4]"	d_share		%.2f		C8	Table 4
+iso.t4.bert.4.cv	out/sigma_direction/isotypic.tsv	source == "sigma_bert-base" & component == "[4]"	only_AUC_cv		%.3f		C8	Table 4
+iso.t4.bert.31.d	out/sigma_direction/isotypic.tsv	source == "sigma_bert-base" & component == "[3,1]"	d_share		%.2f		C8	Table 4
+iso.t4.bert.31.cv	out/sigma_direction/isotypic.tsv	source == "sigma_bert-base" & component == "[3,1]"	only_AUC_cv		%.3f		C8	Table 4
+iso.t4.bert.22.d	out/sigma_direction/isotypic.tsv	source == "sigma_bert-base" & component == "[2,2]"	d_share		%.2f		C8	Table 4
+iso.t4.bert.22.cv	out/sigma_direction/isotypic.tsv	source == "sigma_bert-base" & component == "[2,2]"	only_AUC_cv		%.3f		C8	Table 4
+iso.t4.bert.211.d	out/sigma_direction/isotypic.tsv	source == "sigma_bert-base" & component == "[2,1,1]"	d_share		%.2f		C8	Table 4
+iso.t4.bert.211.cv	out/sigma_direction/isotypic.tsv	source == "sigma_bert-base" & component == "[2,1,1]"	only_AUC_cv		%.3f		C8	Table 4
+iso.t4.bert.1111.d	out/sigma_direction/isotypic.tsv	source == "sigma_bert-base" & component == "[1,1,1,1]"	d_share		%.2f		C8	Table 4
+iso.t4.bert.1111.cv	out/sigma_direction/isotypic.tsv	source == "sigma_bert-base" & component == "[1,1,1,1]"	only_AUC_cv		%.3f		C8	Table 4
+iso.t4.bert.full	out/sigma_direction/isotypic.tsv	source == "sigma_bert-base" & component == "[4]"	full_AUC_cv		%.3f		C8	Table 4
 cbd.auc.llada.l2r	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "l2r"	AUC		%.3f		C9	
 cbd.auc.llada.r2l	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "r2l"	AUC		%.3f		C9	
 cbd.auc.llada.sigma	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "sigma"	AUC		%.3f		C9	
-cbd.auc.llada.mean	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "mean"	AUC		%.3f		C9	
+cbd.auc.llada.mean	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "mean"	AUC		%.3f		C9,C10	
 cbd.auc.illada.l2r	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_iLLaDA" & group == "all" & quantity == "l2r"	AUC		%.3f		C9	
 cbd.auc.illada.r2l	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_iLLaDA" & group == "all" & quantity == "r2l"	AUC		%.3f		C9	
 cbd.auc.illada.sigma	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_iLLaDA" & group == "all" & quantity == "sigma"	AUC		%.3f		C9	
-cbd.auc.illada.mean	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_iLLaDA" & group == "all" & quantity == "mean"	AUC		%.3f		C9	
+cbd.auc.illada.mean	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_iLLaDA" & group == "all" & quantity == "mean"	AUC		%.3f		C9,C10	
 cbd.meancausal.llada.l2r	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "l2r"	mean_causal		%+.3f		C9	
 cbd.meancausal.llada.r2l	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "r2l"	mean_causal		%+.3f		C9	
 mvl.diff.llada	out/cyclic_dirs/mean_vs_l2r.tsv	source == "sigma_LLaDA" & group == "all"	diff		%+.3f		C10	
@@ -90,16 +205,89 @@ mvl.diff.illada	out/cyclic_dirs/mean_vs_l2r.tsv	source == "sigma_iLLaDA" & group
 mvl.ci_lo.illada	out/cyclic_dirs/mean_vs_l2r.tsv	source == "sigma_iLLaDA" & group == "all"	ci_lo		%.3f		C10	
 mvl.ci_hi.illada	out/cyclic_dirs/mean_vs_l2r.tsv	source == "sigma_iLLaDA" & group == "all"	ci_hi		%.3f		C10	
 mvl.ci_lo.sets.min	out/cyclic_dirs/mean_vs_l2r.tsv	source %in% c("sigma_LLaDA", "sigma_iLLaDA") & group %in% c("sagawa", "ours", "chatgpt")	ci_lo	min(x)	%.3f	v > 0	C10	every corpus set: the interval of (m minus l2r) is above 0
-ho.11.sag2ours.llada	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "ours"	AUC		%.3f		C11	
-ho.11.ours2sag.llada	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "sagawa"	AUC		%.3f		C11	
-ho.11.sag2ours.illada	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "ours"	AUC		%.3f		C11	
-ho.11.ours2sag.illada	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "sagawa"	AUC		%.3f		C11	
-ho.11.sag2ours.bert	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "ours"	AUC		%.3f		C11	
-ho.11.ours2sag.bert	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "sagawa"	AUC		%.3f		C11	
-ho.11.p.max	out/sigma_direction/holdout.tsv	grepl("^sigma_", source) & subspace == "sym_no_level" & ((fit_on == "sagawa" & test_on == "ours") | (fit_on == "ours" & test_on == "sagawa"))	p_one_sided	max(x)	%.3f	v < 0.05	C11	
-ho.level.bert.sag2chatgpt	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "level" & fit_on == "sagawa" & test_on == "chatgpt"	AUC		%.3f	v < 0.5	C11	the direction fitted on Sagawa reverses on ChatGPT
-ho.anti.illada.min	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "antisymmetric" & !in_sample	AUC	min(x)	%.3f		C11	
-ho.anti.illada.max	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "antisymmetric" & !in_sample	AUC	max(x)	%.3f	v < 0.55	C11	
+ho.t.level.s2o.llada.auc	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "level" & fit_on == "sagawa" & test_on == "ours"	AUC		%.3f		C11	
+ho.t.level.s2o.llada.p	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "level" & fit_on == "sagawa" & test_on == "ours"	p_one_sided		pval		C11	
+ho.t.level.s2o.illada.auc	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "level" & fit_on == "sagawa" & test_on == "ours"	AUC		%.3f		C11	
+ho.t.level.s2o.illada.p	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "level" & fit_on == "sagawa" & test_on == "ours"	p_one_sided		pval		C11	
+ho.t.level.s2o.bert.auc	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "level" & fit_on == "sagawa" & test_on == "ours"	AUC		%.3f		C11	
+ho.t.level.s2o.bert.p	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "level" & fit_on == "sagawa" & test_on == "ours"	p_one_sided		pval	v < 0.05	C11	
+ho.t.level.o2s.llada.auc	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "level" & fit_on == "ours" & test_on == "sagawa"	AUC		%.3f		C11	
+ho.t.level.o2s.llada.p	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "level" & fit_on == "ours" & test_on == "sagawa"	p_one_sided		pval		C11	
+ho.t.level.o2s.illada.auc	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "level" & fit_on == "ours" & test_on == "sagawa"	AUC		%.3f		C11	
+ho.t.level.o2s.illada.p	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "level" & fit_on == "ours" & test_on == "sagawa"	p_one_sided		pval		C11	
+ho.t.level.o2s.bert.auc	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "level" & fit_on == "ours" & test_on == "sagawa"	AUC		%.3f		C11	
+ho.t.level.o2s.bert.p	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "level" & fit_on == "ours" & test_on == "sagawa"	p_one_sided		pval	v < 0.05	C11	
+ho.t.level.s2c.llada.auc	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "level" & fit_on == "sagawa" & test_on == "chatgpt"	AUC		%.3f		C11	
+ho.t.level.s2c.llada.p	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "level" & fit_on == "sagawa" & test_on == "chatgpt"	p_one_sided		pval		C11	
+ho.t.level.s2c.illada.auc	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "level" & fit_on == "sagawa" & test_on == "chatgpt"	AUC		%.3f		C11	
+ho.t.level.s2c.illada.p	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "level" & fit_on == "sagawa" & test_on == "chatgpt"	p_one_sided		pval		C11	
+ho.t.level.s2c.bert.auc	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "level" & fit_on == "sagawa" & test_on == "chatgpt"	AUC		%.3f		C11	
+ho.t.level.s2c.bert.p	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "level" & fit_on == "sagawa" & test_on == "chatgpt"	p_one_sided		pval		C11	
+ho.t.level.o2c.llada.auc	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "level" & fit_on == "ours" & test_on == "chatgpt"	AUC		%.3f		C11	
+ho.t.level.o2c.llada.p	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "level" & fit_on == "ours" & test_on == "chatgpt"	p_one_sided		pval		C11	
+ho.t.level.o2c.illada.auc	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "level" & fit_on == "ours" & test_on == "chatgpt"	AUC		%.3f		C11	
+ho.t.level.o2c.illada.p	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "level" & fit_on == "ours" & test_on == "chatgpt"	p_one_sided		pval		C11	
+ho.t.level.o2c.bert.auc	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "level" & fit_on == "ours" & test_on == "chatgpt"	AUC		%.3f		C11	
+ho.t.level.o2c.bert.p	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "level" & fit_on == "ours" & test_on == "chatgpt"	p_one_sided		pval		C11	
+ho.t.11.s2o.llada.auc	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "ours"	AUC		%.3f		C11	
+ho.t.11.s2o.llada.p	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "ours"	p_one_sided		pval	v < 0.05	C11	
+ho.t.11.s2o.illada.auc	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "ours"	AUC		%.3f		C11	
+ho.t.11.s2o.illada.p	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "ours"	p_one_sided		pval	v < 0.05	C11	
+ho.t.11.s2o.bert.auc	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "ours"	AUC		%.3f		C11	
+ho.t.11.s2o.bert.p	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "ours"	p_one_sided		pval	v < 0.05	C11	
+ho.t.11.o2s.llada.auc	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "sagawa"	AUC		%.3f		C11	
+ho.t.11.o2s.llada.p	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "sagawa"	p_one_sided		pval	v < 0.05	C11	
+ho.t.11.o2s.illada.auc	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "sagawa"	AUC		%.3f		C11	
+ho.t.11.o2s.illada.p	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "sagawa"	p_one_sided		pval	v < 0.05	C11	
+ho.t.11.o2s.bert.auc	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "sagawa"	AUC		%.3f		C11	
+ho.t.11.o2s.bert.p	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "sagawa"	p_one_sided		pval	v < 0.05	C11	
+ho.t.11.s2c.llada.auc	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "chatgpt"	AUC		%.3f		C11	
+ho.t.11.s2c.llada.p	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "chatgpt"	p_one_sided		pval		C11	
+ho.t.11.s2c.illada.auc	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "chatgpt"	AUC		%.3f		C11	
+ho.t.11.s2c.illada.p	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "chatgpt"	p_one_sided		pval		C11	
+ho.t.11.s2c.bert.auc	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "chatgpt"	AUC		%.3f		C11	
+ho.t.11.s2c.bert.p	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "chatgpt"	p_one_sided		pval		C11	
+ho.t.11.o2c.llada.auc	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "chatgpt"	AUC		%.3f		C11	
+ho.t.11.o2c.llada.p	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "chatgpt"	p_one_sided		pval		C11	
+ho.t.11.o2c.illada.auc	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "chatgpt"	AUC		%.3f		C11	
+ho.t.11.o2c.illada.p	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "chatgpt"	p_one_sided		pval		C11	
+ho.t.11.o2c.bert.auc	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "chatgpt"	AUC		%.3f		C11	
+ho.t.11.o2c.bert.p	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "chatgpt"	p_one_sided		pval		C11	
+ho.t.anti.s2o.llada.auc	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "antisymmetric" & fit_on == "sagawa" & test_on == "ours"	AUC		%.3f		C11	
+ho.t.anti.s2o.llada.p	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "antisymmetric" & fit_on == "sagawa" & test_on == "ours"	p_one_sided		pval		C11	
+ho.t.anti.s2o.illada.auc	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "antisymmetric" & fit_on == "sagawa" & test_on == "ours"	AUC		%.3f		C11	
+ho.t.anti.s2o.illada.p	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "antisymmetric" & fit_on == "sagawa" & test_on == "ours"	p_one_sided		pval		C11	
+ho.t.anti.s2o.bert.auc	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "antisymmetric" & fit_on == "sagawa" & test_on == "ours"	AUC		%.3f		C11	
+ho.t.anti.s2o.bert.p	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "antisymmetric" & fit_on == "sagawa" & test_on == "ours"	p_one_sided		pval		C11	
+ho.t.anti.o2s.llada.auc	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "antisymmetric" & fit_on == "ours" & test_on == "sagawa"	AUC		%.3f		C11	
+ho.t.anti.o2s.llada.p	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "antisymmetric" & fit_on == "ours" & test_on == "sagawa"	p_one_sided		pval		C11	
+ho.t.anti.o2s.illada.auc	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "antisymmetric" & fit_on == "ours" & test_on == "sagawa"	AUC		%.3f		C11	
+ho.t.anti.o2s.illada.p	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "antisymmetric" & fit_on == "ours" & test_on == "sagawa"	p_one_sided		pval		C11	
+ho.t.anti.o2s.bert.auc	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "antisymmetric" & fit_on == "ours" & test_on == "sagawa"	AUC		%.3f		C11	
+ho.t.anti.o2s.bert.p	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "antisymmetric" & fit_on == "ours" & test_on == "sagawa"	p_one_sided		pval		C11	
+ho.t.anti.s2c.llada.auc	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "antisymmetric" & fit_on == "sagawa" & test_on == "chatgpt"	AUC		%.3f		C11	
+ho.t.anti.s2c.llada.p	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "antisymmetric" & fit_on == "sagawa" & test_on == "chatgpt"	p_one_sided		pval		C11	
+ho.t.anti.s2c.illada.auc	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "antisymmetric" & fit_on == "sagawa" & test_on == "chatgpt"	AUC		%.3f		C11	
+ho.t.anti.s2c.illada.p	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "antisymmetric" & fit_on == "sagawa" & test_on == "chatgpt"	p_one_sided		pval		C11	
+ho.t.anti.s2c.bert.auc	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "antisymmetric" & fit_on == "sagawa" & test_on == "chatgpt"	AUC		%.3f		C11	
+ho.t.anti.s2c.bert.p	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "antisymmetric" & fit_on == "sagawa" & test_on == "chatgpt"	p_one_sided		pval		C11	
+ho.t.anti.o2c.llada.auc	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "antisymmetric" & fit_on == "ours" & test_on == "chatgpt"	AUC		%.3f		C11	
+ho.t.anti.o2c.llada.p	out/sigma_direction/holdout.tsv	source == "sigma_LLaDA" & subspace == "antisymmetric" & fit_on == "ours" & test_on == "chatgpt"	p_one_sided		pval		C11	
+ho.t.anti.o2c.illada.auc	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "antisymmetric" & fit_on == "ours" & test_on == "chatgpt"	AUC		%.3f		C11	
+ho.t.anti.o2c.illada.p	out/sigma_direction/holdout.tsv	source == "sigma_iLLaDA" & subspace == "antisymmetric" & fit_on == "ours" & test_on == "chatgpt"	p_one_sided		pval		C11	
+ho.t.anti.o2c.bert.auc	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "antisymmetric" & fit_on == "ours" & test_on == "chatgpt"	AUC		%.3f		C11	
+ho.t.anti.o2c.bert.p	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "antisymmetric" & fit_on == "ours" & test_on == "chatgpt"	p_one_sided		pval		C11	
+ho.11.p.max	out/sigma_direction/holdout.tsv	grepl("^sigma_", source) & ((fit_on == "sagawa" & test_on == "ours") | (fit_on == "ours" & test_on == "sagawa")) & subspace == "sym_no_level"	p_one_sided	max(x)	%.3f	v < 0.05	C11	
+ho.sc.n	out/sigma_direction/holdout.tsv	grepl("^sigma_", source) & ((fit_on == "sagawa" & test_on == "ours") | (fit_on == "ours" & test_on == "sagawa")) & subspace == "sym_no_level"	p_one_sided	length(x)	%d	v == 6	C11	cases between the corpora of Ref. [sagawa2026] and the Claude-Gemini corpus: 3 models x 2 directions
+ho.sc.nsig.11	out/sigma_direction/holdout.tsv	grepl("^sigma_", source) & ((fit_on == "sagawa" & test_on == "ours") | (fit_on == "ours" & test_on == "sagawa")) & subspace == "sym_no_level"	p_one_sided	sum(x < 0.05)	%d	v == V("ho.sc.n")	C11	sym_no_level: cases with p < 0.05 between the corpora of Ref. [sagawa2026] and the Claude-Gemini corpus
+ho.ch.nsig.11	out/sigma_direction/holdout.tsv	grepl("^sigma_", source) & fit_on %in% c("sagawa", "ours") & test_on == "chatgpt" & subspace == "sym_no_level"	p_one_sided	sum(x < 0.05)	%d	v > 0 && v < length(x)	C11	sym_no_level: cases with p < 0.05 on the ChatGPT corpus (fitted on either of the other two groups)
+ho.sc.nsig.level	out/sigma_direction/holdout.tsv	grepl("^sigma_", source) & ((fit_on == "sagawa" & test_on == "ours") | (fit_on == "ours" & test_on == "sagawa")) & subspace == "level"	p_one_sided	sum(x < 0.05)	%d	v > 0 && v < V("ho.sc.n")	C11	level: cases with p < 0.05 between the corpora of Ref. [sagawa2026] and the Claude-Gemini corpus
+ho.ch.nsig.level	out/sigma_direction/holdout.tsv	grepl("^sigma_", source) & fit_on %in% c("sagawa", "ours") & test_on == "chatgpt" & subspace == "level"	p_one_sided	sum(x < 0.05)	%d	v > 0 && v < length(x)	C11	level: cases with p < 0.05 on the ChatGPT corpus (fitted on either of the other two groups)
+ho.sc.nsig.anti	out/sigma_direction/holdout.tsv	grepl("^sigma_", source) & ((fit_on == "sagawa" & test_on == "ours") | (fit_on == "ours" & test_on == "sagawa")) & subspace == "antisymmetric"	p_one_sided	sum(x < 0.05)	%d	v == 0	C11	antisymmetric: cases with p < 0.05 between the corpora of Ref. [sagawa2026] and the Claude-Gemini corpus
+ho.ch.nsig.anti	out/sigma_direction/holdout.tsv	grepl("^sigma_", source) & fit_on %in% c("sagawa", "ours") & test_on == "chatgpt" & subspace == "antisymmetric"	p_one_sided	sum(x < 0.05)	%d	v > 0 && v < length(x)	C11	antisymmetric: cases with p < 0.05 on the ChatGPT corpus (fitted on either of the other two groups)
+ho.ch.n	out/sigma_direction/holdout.tsv	grepl("^sigma_", source) & fit_on %in% c("sagawa", "ours") & test_on == "chatgpt" & subspace == "sym_no_level"	p_one_sided	length(x)	%d	v == 6	C11	
+ho.anti.sc.pmin	out/sigma_direction/holdout.tsv	grepl("^sigma_", source) & ((fit_on == "sagawa" & test_on == "ours") | (fit_on == "ours" & test_on == "sagawa")) & subspace == "antisymmetric"	p_one_sided	min(x)	%.3f	v >= 0.05	C11	
+ho.level.bert.sag2chatgpt	out/sigma_direction/holdout.tsv	source == "sigma_bert-base" & subspace == "level" & fit_on %in% c("sagawa", "ours") & test_on == "chatgpt"	AUC	x[1]	%.3f	all(x < 0.5) && max(x) - min(x) < 1e-12	C11	the direction fitted on either group reverses on ChatGPT (one value: V_(4) is one-dimensional)
 se.A.diff.llada	out/sigma_direction/sentence_effects.tsv	source == "sigma_LLaDA" & effect == "ends_minus_middle" & group == "all" & sentence == "A"	diff		%+.3f	v < 0	C12	
 se.A.t.llada	out/sigma_direction/sentence_effects.tsv	source == "sigma_LLaDA" & effect == "ends_minus_middle" & group == "all" & sentence == "A"	t		%.1f		C12	
 lc.causal.t.llada	out/sigma_direction/length_control.tsv	source == "sigma_LLaDA" & term == "causal"	t value		%.1f	v < -2	C12	with the relative length of A and the corpus set in the regression
@@ -109,34 +297,105 @@ lc.causal.t.illada	out/sigma_direction/length_control.tsv	source == "sigma_iLLaD
 se.A.diff.bert	out/sigma_direction/sentence_effects.tsv	source == "sigma_bert-base" & effect == "ends_minus_middle" & group == "all" & sentence == "A"	diff		%+.3f	v < 0	C12,C23	
 se.A.t.bert	out/sigma_direction/sentence_effects.tsv	source == "sigma_bert-base" & effect == "ends_minus_middle" & group == "all" & sentence == "A"	t		%.1f		C12,C23	
 lc.causal.t.bert	out/sigma_direction/length_control.tsv	source == "sigma_bert-base" & term == "causal"	t value		%.1f	v < -2	C12	with the relative length of A and the corpus set in the regression
+se.C.diff.llada	out/sigma_direction/sentence_effects.tsv	source == "sigma_LLaDA" & effect == "ends_minus_middle" & group == "all" & sentence %in% c("B", "C", "D")	diff	x[sel$sentence == "C"]	%+.3f	v > 0 && v == max(x) && v < abs(V("se.A.diff.llada"))	C12	sentence C: the largest of B, C, D, positive, smaller than |A|
+se.C.t.llada	out/sigma_direction/sentence_effects.tsv	source == "sigma_LLaDA" & effect == "ends_minus_middle" & group == "all" & sentence == "C"	t		%.1f	v < abs(V("se.A.t.llada"))	C12	
+se.C.diff.illada	out/sigma_direction/sentence_effects.tsv	source == "sigma_iLLaDA" & effect == "ends_minus_middle" & group == "all" & sentence %in% c("B", "C", "D")	diff	x[sel$sentence == "C"]	%+.3f	v > 0 && v == max(x) && v < abs(V("se.A.diff.illada"))	C12	sentence C: the largest of B, C, D, positive, smaller than |A|
+se.C.t.illada	out/sigma_direction/sentence_effects.tsv	source == "sigma_iLLaDA" & effect == "ends_minus_middle" & group == "all" & sentence == "C"	t		%.1f	v < abs(V("se.A.t.illada"))	C12	
+se.C.diff.bert	out/sigma_direction/sentence_effects.tsv	source == "sigma_bert-base" & effect == "ends_minus_middle" & group == "all" & sentence %in% c("B", "C", "D")	diff	x[sel$sentence == "C"]	%+.3f	v > 0 && v == max(x) && v < abs(V("se.A.diff.bert"))	C12	sentence C: the largest of B, C, D, positive, smaller than |A|
+se.C.t.bert	out/sigma_direction/sentence_effects.tsv	source == "sigma_bert-base" & effect == "ends_minus_middle" & group == "all" & sentence == "C"	t		%.1f	v < abs(V("se.A.t.bert"))	C12	
 se.A.sets.n	out/sigma_direction/sentence_effects.tsv	effect == "ends_minus_middle" & sentence == "A" & group %in% c("sagawa", "ours", "chatgpt")	diff	length(x)	%d		C12	
 se.A.sets.nneg	out/sigma_direction/sentence_effects.tsv	effect == "ends_minus_middle" & sentence == "A" & group %in% c("sagawa", "ours", "chatgpt")	diff	sum(x < 0)	%d	v == length(x)	C12	all negative
 se.A.gen.n	out/sigma_direction/sentence_effects.tsv	effect == "ends_minus_middle" & sentence == "A" & startsWith(group, "gen:")	diff	length(x)	%d		C12	
 se.A.gen.nneg	out/sigma_direction/sentence_effects.tsv	effect == "ends_minus_middle" & sentence == "A" & startsWith(group, "gen:")	diff	sum(x < 0)	%d	setequal(paste(sel$source, sel$group)[x >= 0], c("sigma_LLaDA gen:GPT54", "sigma_bert-base gen:GPT54"))	C12	the exceptions are GPT54 with LLaDA and bert-base
 de.r2l.diff.llada	out/sigma_l2r_r2l/direction_effects.tsv	source == "sigma_LLaDA" & quantity == "r2l" & effect == "ends" & group == "all" & sentence == "A"	diff		%+.3f		C13	
-de.r2l.t.llada	out/sigma_l2r_r2l/direction_effects.tsv	source == "sigma_LLaDA" & quantity == "r2l" & effect == "ends" & group == "all" & sentence == "A"	t		%.1f		C13	
+de.r2l.t.llada	out/sigma_l2r_r2l/direction_effects.tsv	source == "sigma_LLaDA" & quantity == "r2l" & effect == "ends" & group == "all" & sentence == "A"	t		%.1f	v > 1.96	C13	
 de.l2r.diff.llada	out/sigma_l2r_r2l/direction_effects.tsv	source == "sigma_LLaDA" & quantity == "l2r" & effect == "ends" & group == "all" & sentence == "A"	diff		%+.3f		C13	
-de.l2r.t.llada	out/sigma_l2r_r2l/direction_effects.tsv	source == "sigma_LLaDA" & quantity == "l2r" & effect == "ends" & group == "all" & sentence == "A"	t		%.1f		C13	
+de.l2r.t.llada	out/sigma_l2r_r2l/direction_effects.tsv	source == "sigma_LLaDA" & quantity == "l2r" & effect == "ends" & group == "all" & sentence == "A"	t		%.1f	abs(v) < 1.96	C13	
 de.r2l.diff.illada	out/sigma_l2r_r2l/direction_effects.tsv	source == "sigma_iLLaDA" & quantity == "r2l" & effect == "ends" & group == "all" & sentence == "A"	diff		%+.3f		C13	
-de.r2l.t.illada	out/sigma_l2r_r2l/direction_effects.tsv	source == "sigma_iLLaDA" & quantity == "r2l" & effect == "ends" & group == "all" & sentence == "A"	t		%.1f		C13	
+de.r2l.t.illada	out/sigma_l2r_r2l/direction_effects.tsv	source == "sigma_iLLaDA" & quantity == "r2l" & effect == "ends" & group == "all" & sentence == "A"	t		%.1f	v > 1.96	C13	
 de.l2r.diff.illada	out/sigma_l2r_r2l/direction_effects.tsv	source == "sigma_iLLaDA" & quantity == "l2r" & effect == "ends" & group == "all" & sentence == "A"	diff		%+.3f		C13	
-de.l2r.t.illada	out/sigma_l2r_r2l/direction_effects.tsv	source == "sigma_iLLaDA" & quantity == "l2r" & effect == "ends" & group == "all" & sentence == "A"	t		%.1f		C13	
+de.l2r.t.illada	out/sigma_l2r_r2l/direction_effects.tsv	source == "sigma_iLLaDA" & quantity == "l2r" & effect == "ends" & group == "all" & sentence == "A"	t		%.1f	abs(v) < 1.96	C13	
 de.r2l.diff.bert	out/sigma_l2r_r2l/direction_effects.tsv	source == "sigma_bert-base" & quantity == "r2l" & effect == "ends" & group == "all" & sentence == "A"	diff		%+.3f		C13	
-de.r2l.t.bert	out/sigma_l2r_r2l/direction_effects.tsv	source == "sigma_bert-base" & quantity == "r2l" & effect == "ends" & group == "all" & sentence == "A"	t		%.1f		C13	
+de.r2l.t.bert	out/sigma_l2r_r2l/direction_effects.tsv	source == "sigma_bert-base" & quantity == "r2l" & effect == "ends" & group == "all" & sentence == "A"	t		%.1f	v > 1.96	C13	
 de.l2r.diff.bert	out/sigma_l2r_r2l/direction_effects.tsv	source == "sigma_bert-base" & quantity == "l2r" & effect == "ends" & group == "all" & sentence == "A"	diff		%+.3f		C13	
-de.l2r.t.bert	out/sigma_l2r_r2l/direction_effects.tsv	source == "sigma_bert-base" & quantity == "l2r" & effect == "ends" & group == "all" & sentence == "A"	t		%.1f		C13	
+de.l2r.t.bert	out/sigma_l2r_r2l/direction_effects.tsv	source == "sigma_bert-base" & quantity == "l2r" & effect == "ends" & group == "all" & sentence == "A"	t		%.1f	v < -1.96	C13	
 de.r2l.sets.npos	out/sigma_l2r_r2l/direction_effects.tsv	quantity == "r2l" & effect == "ends" & sentence == "A" & group %in% c("sagawa", "ours", "chatgpt")	diff	sum(x > 0)	%d	v == length(x) && v == 9	C13	all nine positive
 de.r2l.sets.tmin	out/sigma_l2r_r2l/direction_effects.tsv	quantity == "r2l" & effect == "ends" & sentence == "A" & group %in% c("sagawa", "ours", "chatgpt")	t	min(x)	%.1f		C13	
 de.r2l.sets.tmax	out/sigma_l2r_r2l/direction_effects.tsv	quantity == "r2l" & effect == "ends" & sentence == "A" & group %in% c("sagawa", "ours", "chatgpt")	t	max(x)	%.1f		C13	
 dc.others.diff.llada	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "sigma" & component == "others" & part == "all" & effect == "ends" & group == "all"	diff		%+.3f		C14	
 dc.others.t.llada	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "sigma" & component == "others" & part == "all" & effect == "ends" & group == "all"	t		%.1f		C14	
+dc.A.diff.llada	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "sigma" & component == "A" & part == "all" & effect == "ends" & group == "all"	diff		%+.3f	v > 0	C14	the part carried by the tokens of A works against the total
+dc.A.t.llada	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "sigma" & component == "A" & part == "all" & effect == "ends" & group == "all"	t		%.1f		C14	
+dc.total.diff.llada	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "sigma" & component %in% c("A", "others", "total") & part == "all" & effect == "ends" & group == "all"	diff	x[sel$component == "total"]	%+.3f	abs(x[sel$component == "A"] + x[sel$component == "others"] - v) < 1e-9	C14	psi_A(sigma) of the recomputed values; the two parts add up to it
+dc.total.t.llada	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "sigma" & component == "total" & part == "all" & effect == "ends" & group == "all"	t		%.1f		C14	
 dc.others.diff.illada	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "sigma" & component == "others" & part == "all" & effect == "ends" & group == "all"	diff		%+.3f		C14	
 dc.others.t.illada	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "sigma" & component == "others" & part == "all" & effect == "ends" & group == "all"	t		%.1f		C14	
-dc.others.diff.bert	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "sigma" & component == "others" & part == "all" & effect == "ends" & group == "all"	diff		%+.3f		C14	
-dc.others.t.bert	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "sigma" & component == "others" & part == "all" & effect == "ends" & group == "all"	t		%.1f		C14	
+dc.A.diff.illada	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "sigma" & component == "A" & part == "all" & effect == "ends" & group == "all"	diff		%+.3f	v > 0	C14	the part carried by the tokens of A works against the total
+dc.A.t.illada	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "sigma" & component == "A" & part == "all" & effect == "ends" & group == "all"	t		%.1f		C14	
+dc.total.diff.illada	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "sigma" & component %in% c("A", "others", "total") & part == "all" & effect == "ends" & group == "all"	diff	x[sel$component == "total"]	%+.3f	abs(x[sel$component == "A"] + x[sel$component == "others"] - v) < 1e-9	C14	psi_A(sigma) of the recomputed values; the two parts add up to it
+dc.total.t.illada	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "sigma" & component == "total" & part == "all" & effect == "ends" & group == "all"	t		%.1f		C14	
+dc.others.diff.bert	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "sigma" & component == "others" & part == "all" & effect == "ends" & group == "all"	diff		%+.3f		C14,C23	
+dc.others.t.bert	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "sigma" & component == "others" & part == "all" & effect == "ends" & group == "all"	t		%.1f		C14,C23	
+dc.A.diff.bert	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "sigma" & component == "A" & part == "all" & effect == "ends" & group == "all"	diff		%+.3f	v > 0	C14	the part carried by the tokens of A works against the total
+dc.A.t.bert	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "sigma" & component == "A" & part == "all" & effect == "ends" & group == "all"	t		%.1f		C14	
+dc.total.diff.bert	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "sigma" & component %in% c("A", "others", "total") & part == "all" & effect == "ends" & group == "all"	diff	x[sel$component == "total"]	%+.3f	abs(x[sel$component == "A"] + x[sel$component == "others"] - v) < 1e-9	C14	psi_A(sigma) of the recomputed values; the two parts add up to it
+dc.total.t.bert	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "sigma" & component == "total" & part == "all" & effect == "ends" & group == "all"	t		%.1f		C14	
 dc.others.sets.nneg	out/sigblk/decomp.tsv	component == "others" & direction == "sigma" & part == "all" & effect == "ends" & group %in% c("sagawa", "ours", "chatgpt")	diff	sum(x < 0)	%d	v == length(x) && v == 9	C14	all nine negative
 dc.others.sets.tweak	out/sigblk/decomp.tsv	component == "others" & direction == "sigma" & part == "all" & effect == "ends" & group %in% c("sagawa", "ours", "chatgpt")	t	max(x)	%.1f		C14	
 dc.others.sets.tstrong	out/sigblk/decomp.tsv	component == "others" & direction == "sigma" & part == "all" & effect == "ends" & group %in% c("sagawa", "ours", "chatgpt")	t	min(x)	%.1f		C14	
+dc.lv.llada.l2r.oth.c	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "l2r" & component == "others" & part == "all" & effect == "ends" & group == "all"	mean_causal		%+.3f	v > 0	C14	
+dc.lv.llada.l2r.oth.n	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "l2r" & component == "others" & part == "all" & effect == "ends" & group == "all"	mean_noncausal		%+.3f	v > 0	C14	
+dc.lv.llada.l2r.oth.diff	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "l2r" & component == "others" & part == "all" & effect == "ends" & group == "all"	diff		%+.3f		C14	
+dc.lv.llada.l2r.oth.t	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "l2r" & component == "others" & part == "all" & effect == "ends" & group == "all"	t		%.1f		C14	
+dc.lv.llada.l2r.A.c	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "l2r" & component == "A" & part == "all" & effect == "ends" & group == "all"	mean_causal		%+.3f	v < 0	C14	
+dc.lv.llada.l2r.A.n	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "l2r" & component == "A" & part == "all" & effect == "ends" & group == "all"	mean_noncausal		%+.3f	v < 0	C14	
+dc.lv.llada.l2r.A.diff	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "l2r" & component == "A" & part == "all" & effect == "ends" & group == "all"	diff		%+.3f		C14	
+dc.lv.llada.l2r.A.t	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "l2r" & component == "A" & part == "all" & effect == "ends" & group == "all"	t		%.1f		C14	
+dc.lv.llada.r2l.oth.c	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "r2l" & component == "others" & part == "all" & effect == "ends" & group == "all"	mean_causal		%+.3f	v > 0	C14	
+dc.lv.llada.r2l.oth.n	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "r2l" & component == "others" & part == "all" & effect == "ends" & group == "all"	mean_noncausal		%+.3f	v > 0	C14	
+dc.lv.llada.r2l.oth.diff	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "r2l" & component == "others" & part == "all" & effect == "ends" & group == "all"	diff		%+.3f	v > 0	C14	
+dc.lv.llada.r2l.oth.t	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "r2l" & component == "others" & part == "all" & effect == "ends" & group == "all"	t		%.1f	v > 1.96	C14	
+dc.lv.llada.r2l.A.c	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "r2l" & component == "A" & part == "all" & effect == "ends" & group == "all"	mean_causal		%+.3f	v < 0	C14	
+dc.lv.llada.r2l.A.n	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "r2l" & component == "A" & part == "all" & effect == "ends" & group == "all"	mean_noncausal		%+.3f	v < 0	C14	
+dc.lv.llada.r2l.A.diff	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "r2l" & component == "A" & part == "all" & effect == "ends" & group == "all"	diff		%+.3f		C14	
+dc.lv.llada.r2l.A.t	out/sigblk/decomp.tsv	model == "LLaDA-8B-Base" & direction == "r2l" & component == "A" & part == "all" & effect == "ends" & group == "all"	t		%.1f		C14	
+dc.lv.illada.l2r.oth.c	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "l2r" & component == "others" & part == "all" & effect == "ends" & group == "all"	mean_causal		%+.3f	v > 0	C14	
+dc.lv.illada.l2r.oth.n	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "l2r" & component == "others" & part == "all" & effect == "ends" & group == "all"	mean_noncausal		%+.3f	v > 0	C14	
+dc.lv.illada.l2r.oth.diff	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "l2r" & component == "others" & part == "all" & effect == "ends" & group == "all"	diff		%+.3f		C14	
+dc.lv.illada.l2r.oth.t	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "l2r" & component == "others" & part == "all" & effect == "ends" & group == "all"	t		%.1f		C14	
+dc.lv.illada.l2r.A.c	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "l2r" & component == "A" & part == "all" & effect == "ends" & group == "all"	mean_causal		%+.3f	v < 0	C14	
+dc.lv.illada.l2r.A.n	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "l2r" & component == "A" & part == "all" & effect == "ends" & group == "all"	mean_noncausal		%+.3f	v < 0	C14	
+dc.lv.illada.l2r.A.diff	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "l2r" & component == "A" & part == "all" & effect == "ends" & group == "all"	diff		%+.3f		C14	
+dc.lv.illada.l2r.A.t	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "l2r" & component == "A" & part == "all" & effect == "ends" & group == "all"	t		%.1f		C14	
+dc.lv.illada.r2l.oth.c	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "r2l" & component == "others" & part == "all" & effect == "ends" & group == "all"	mean_causal		%+.3f	v > 0	C14	
+dc.lv.illada.r2l.oth.n	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "r2l" & component == "others" & part == "all" & effect == "ends" & group == "all"	mean_noncausal		%+.3f	v > 0	C14	
+dc.lv.illada.r2l.oth.diff	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "r2l" & component == "others" & part == "all" & effect == "ends" & group == "all"	diff		%+.3f	v > 0	C14	
+dc.lv.illada.r2l.oth.t	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "r2l" & component == "others" & part == "all" & effect == "ends" & group == "all"	t		%.1f	v > 1.96	C14	
+dc.lv.illada.r2l.A.c	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "r2l" & component == "A" & part == "all" & effect == "ends" & group == "all"	mean_causal		%+.3f	v < 0	C14	
+dc.lv.illada.r2l.A.n	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "r2l" & component == "A" & part == "all" & effect == "ends" & group == "all"	mean_noncausal		%+.3f	v < 0	C14	
+dc.lv.illada.r2l.A.diff	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "r2l" & component == "A" & part == "all" & effect == "ends" & group == "all"	diff		%+.3f		C14	
+dc.lv.illada.r2l.A.t	out/sigblk/decomp.tsv	model == "iLLaDA-8B-Base" & direction == "r2l" & component == "A" & part == "all" & effect == "ends" & group == "all"	t		%.1f		C14	
+dc.lv.bert.l2r.oth.c	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "l2r" & component == "others" & part == "all" & effect == "ends" & group == "all"	mean_causal		%+.3f	v > 0	C14	
+dc.lv.bert.l2r.oth.n	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "l2r" & component == "others" & part == "all" & effect == "ends" & group == "all"	mean_noncausal		%+.3f	v > 0	C14	
+dc.lv.bert.l2r.oth.diff	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "l2r" & component == "others" & part == "all" & effect == "ends" & group == "all"	diff		%+.3f		C14	
+dc.lv.bert.l2r.oth.t	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "l2r" & component == "others" & part == "all" & effect == "ends" & group == "all"	t		%.1f		C14	
+dc.lv.bert.l2r.A.c	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "l2r" & component == "A" & part == "all" & effect == "ends" & group == "all"	mean_causal		%+.3f	v < 0	C14	
+dc.lv.bert.l2r.A.n	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "l2r" & component == "A" & part == "all" & effect == "ends" & group == "all"	mean_noncausal		%+.3f	v < 0	C14	
+dc.lv.bert.l2r.A.diff	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "l2r" & component == "A" & part == "all" & effect == "ends" & group == "all"	diff		%+.3f		C14	
+dc.lv.bert.l2r.A.t	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "l2r" & component == "A" & part == "all" & effect == "ends" & group == "all"	t		%.1f		C14	
+dc.lv.bert.r2l.oth.c	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "r2l" & component == "others" & part == "all" & effect == "ends" & group == "all"	mean_causal		%+.3f	v > 0	C14	
+dc.lv.bert.r2l.oth.n	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "r2l" & component == "others" & part == "all" & effect == "ends" & group == "all"	mean_noncausal		%+.3f	v > 0	C14	
+dc.lv.bert.r2l.oth.diff	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "r2l" & component == "others" & part == "all" & effect == "ends" & group == "all"	diff		%+.3f	v > 0	C14	
+dc.lv.bert.r2l.oth.t	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "r2l" & component == "others" & part == "all" & effect == "ends" & group == "all"	t		%.1f	v > 1.96	C14	
+dc.lv.bert.r2l.A.c	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "r2l" & component == "A" & part == "all" & effect == "ends" & group == "all"	mean_causal		%+.3f	v < 0	C14	
+dc.lv.bert.r2l.A.n	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "r2l" & component == "A" & part == "all" & effect == "ends" & group == "all"	mean_noncausal		%+.3f	v < 0	C14	
+dc.lv.bert.r2l.A.diff	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "r2l" & component == "A" & part == "all" & effect == "ends" & group == "all"	diff		%+.3f		C14	
+dc.lv.bert.r2l.A.t	out/sigblk/decomp.tsv	model == "bert-base-uncased" & direction == "r2l" & component == "A" & part == "all" & effect == "ends" & group == "all"	t		%.1f		C14	
+dc.lv.oth.min	out/sigblk/decomp.tsv	component == "others" & direction %in% c("l2r", "r2l") & part == "all" & effect == "ends" & group == "all"	mean_causal	min(c(sel$mean_causal, sel$mean_noncausal))	%+.3f	v > 0	C14	smallest level of the part of the other sentences (3 models x 2 orders x causal/non-causal)
+dc.lv.oth.max	out/sigblk/decomp.tsv	component == "others" & direction %in% c("l2r", "r2l") & part == "all" & effect == "ends" & group == "all"	mean_causal	max(c(sel$mean_causal, sel$mean_noncausal))	%+.3f		C14	
+dc.lv.A.min	out/sigblk/decomp.tsv	component == "A" & direction %in% c("l2r", "r2l") & part == "all" & effect == "ends" & group == "all"	mean_causal	min(c(sel$mean_causal, sel$mean_noncausal))	%+.3f		C14	
+dc.lv.A.max	out/sigblk/decomp.tsv	component == "A" & direction %in% c("l2r", "r2l") & part == "all" & effect == "ends" & group == "all"	mean_causal	max(c(sel$mean_causal, sel$mean_noncausal))	%+.3f	v < 0	C14	largest level of the part of A: all negative
+dc.lv.cancel.max	out/sigblk/decomp.tsv	component == "total" & direction %in% c("l2r", "r2l") & part == "all" & effect == "ends" & group == "all"	mean_causal	max(abs(c(sel$mean_causal, sel$mean_noncausal)))	%.3f	v < 0.2 * V("dc.lv.oth.min")	C14	the two parts nearly cancel: the total is small next to either part
 dc.A.tmin	out/sigblk/decomp.tsv	component == "A" & direction == "sigma" & part == "all" & effect == "ends" & group %in% c("all", "sagawa", "ours", "chatgpt")	t	min(x)	%.1f	v > -1.96	C14	A itself: zero or positive (no t below -1.96), all corpora and the three sets
 blk.l2r.median.llada	out/sigblk/compare.tsv	model == "LLaDA-8B-Base"	l2r_median		sci1		C14a	median absolute difference per token, recomputed vs stored log P_l2r
 blk.l2r.median.illada	out/sigblk/compare.tsv	model == "iLLaDA-8B-Base"	l2r_median		sci1		C14a	median absolute difference per token, recomputed vs stored log P_l2r
@@ -154,8 +413,8 @@ mho.11.max	out/meanlogp/holdout.tsv	source %in% c("mean_LLaDA", "mean_iLLaDA") &
 madj.diff.llada	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & group == "all"	diff		%+.3f		C16	
 madj.t.llada	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & group == "all"	t		%.1f		C16	
 madj.auc.llada	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & group == "all"	AUC		%.3f		C16,C18	
-madj.so.diff.llada	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "mean" & part == "second_order" & pair == "chain_vs_other" & group == "all"	diff		%+.3f	v > 0	C16	
-madj.so.t.llada	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "mean" & part == "second_order" & pair == "chain_vs_other" & group == "all"	t		%.1f		C16	
+madj.so.diff.llada	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "mean" & part == "second_order" & pair == "chain_vs_other" & group == "all"	diff		%+.3f	v > 0	C16,C17	
+madj.so.t.llada	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "mean" & part == "second_order" & pair == "chain_vs_other" & group == "all"	t		%.1f		C16,C17	
 madj.gen.n.llada	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & startsWith(group, "gen:")	diff	length(x)	%d		C16	
 madj.gen.npos.llada	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & startsWith(group, "gen:")	diff	sum(x > 0)	%d	v == length(x)	C16	every generating LLM
 madj.sigma.auc.llada	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "sigma" & part == "raw" & pair == "chain_vs_other" & group == "all"	AUC		%.3f	v < 0.5	C18	
@@ -163,8 +422,8 @@ madj.l2r.auc.llada	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "l2
 madj.diff.illada	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & group == "all"	diff		%+.3f		C16	
 madj.t.illada	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & group == "all"	t		%.1f		C16	
 madj.auc.illada	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & group == "all"	AUC		%.3f		C16,C18	
-madj.so.diff.illada	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "mean" & part == "second_order" & pair == "chain_vs_other" & group == "all"	diff		%+.3f	v > 0	C16	
-madj.so.t.illada	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "mean" & part == "second_order" & pair == "chain_vs_other" & group == "all"	t		%.1f		C16	
+madj.so.diff.illada	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "mean" & part == "second_order" & pair == "chain_vs_other" & group == "all"	diff		%+.3f	v > 0	C16,C17	
+madj.so.t.illada	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "mean" & part == "second_order" & pair == "chain_vs_other" & group == "all"	t		%.1f		C16,C17	
 madj.gen.n.illada	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & startsWith(group, "gen:")	diff	length(x)	%d		C16	
 madj.gen.npos.illada	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & startsWith(group, "gen:")	diff	sum(x > 0)	%d	v == length(x)	C16	every generating LLM
 madj.sigma.auc.illada	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "sigma" & part == "raw" & pair == "chain_vs_other" & group == "all"	AUC		%.3f	v < 0.5	C18	
@@ -172,10 +431,113 @@ madj.l2r.auc.illada	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "
 madj.sets.npos	out/meanlogp/adjacency.tsv	model %in% c("LLaDA", "iLLaDA") & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & group %in% c("sagawa", "ours", "chatgpt")	diff	sum(x > 0)	%d	v == length(x) && v == 6	C16	all three corpus sets, both models
 mpc.quadquad.t.llada	out/meanlogp/poly_coef.tsv	source == "mean_LLaDA" & corpus_set == "all" & coefficient == "item_quad:pos_quad"	t		%.1f	v > 0	C17	
 mpc.quadquad.t.illada	out/meanlogp/poly_coef.tsv	source == "mean_iLLaDA" & corpus_set == "all" & coefficient == "item_quad:pos_quad"	t		%.1f	v > 0	C17	
+mpc.c11.c.llada	out/meanlogp/poly_coef.tsv	source == "mean_LLaDA" & corpus_set == "all" & coefficient == "item_lin:pos_lin"	mean_causal		%+.3f	v > 0	C10a	
+mpc.c11.n.llada	out/meanlogp/poly_coef.tsv	source == "mean_LLaDA" & corpus_set == "all" & coefficient == "item_lin:pos_lin"	mean_noncausal		%+.3f	v < V("mpc.c11.c.llada")	C10a	
+mpc.c11.diff.llada	out/meanlogp/poly_coef.tsv	source == "mean_LLaDA" & corpus_set == "all"	diff	x[sel$coefficient == "item_lin:pos_lin"]	%+.3f	v > 0 && abs(v) == max(abs(x)) && length(x) == 9	C10a	c_11: the largest causal minus non-causal difference of the nine first-order coefficients
+mpc.c11.t.llada	out/meanlogp/poly_coef.tsv	source == "mean_LLaDA" & corpus_set == "all" & coefficient == "item_lin:pos_lin"	t		%.1f	v > 1.96	C10a	
+mpc.c11.c.illada	out/meanlogp/poly_coef.tsv	source == "mean_iLLaDA" & corpus_set == "all" & coefficient == "item_lin:pos_lin"	mean_causal		%+.3f	v > 0	C10a	
+mpc.c11.n.illada	out/meanlogp/poly_coef.tsv	source == "mean_iLLaDA" & corpus_set == "all" & coefficient == "item_lin:pos_lin"	mean_noncausal		%+.3f	v < V("mpc.c11.c.illada")	C10a	
+mpc.c11.diff.illada	out/meanlogp/poly_coef.tsv	source == "mean_iLLaDA" & corpus_set == "all"	diff	x[sel$coefficient == "item_lin:pos_lin"]	%+.3f	v > 0 && abs(v) == max(abs(x)) && length(x) == 9	C10a	c_11: the largest causal minus non-causal difference of the nine first-order coefficients
+mpc.c11.t.illada	out/meanlogp/poly_coef.tsv	source == "mean_iLLaDA" & corpus_set == "all" & coefficient == "item_lin:pos_lin"	t		%.1f	v > 1.96	C10a	
+mpc.c11.sets.npos	out/meanlogp/poly_coef.tsv	source %in% c("mean_LLaDA", "mean_iLLaDA") & corpus_set %in% c("sagawa", "ours", "chatgpt") & coefficient == "item_lin:pos_lin"	diff	sum(x > 0)	%d	v == length(x) && v == 6	C10a	positive in all 2 models x 3 corpus groups
+mpc.c11.sets.tmin	out/meanlogp/poly_coef.tsv	source %in% c("mean_LLaDA", "mean_iLLaDA") & corpus_set %in% c("sagawa", "ours", "chatgpt") & coefficient == "item_lin:pos_lin"	t	min(x)	%.1f	v > 1.96	C10a	
+mho.t.11.s2o.llada.auc	out/meanlogp/holdout.tsv	source == "mean_LLaDA" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "ours"	AUC		%.3f		C15	
+mho.t.11.s2o.llada.p	out/meanlogp/holdout.tsv	source == "mean_LLaDA" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "ours"	p_one_sided		pval	v < 0.05	C15	
+mho.t.11.s2o.illada.auc	out/meanlogp/holdout.tsv	source == "mean_iLLaDA" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "ours"	AUC		%.3f		C15	
+mho.t.11.s2o.illada.p	out/meanlogp/holdout.tsv	source == "mean_iLLaDA" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "ours"	p_one_sided		pval	v < 0.05	C15	
+mho.t.11.o2s.llada.auc	out/meanlogp/holdout.tsv	source == "mean_LLaDA" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "sagawa"	AUC		%.3f		C15	
+mho.t.11.o2s.llada.p	out/meanlogp/holdout.tsv	source == "mean_LLaDA" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "sagawa"	p_one_sided		pval	v < 0.05	C15	
+mho.t.11.o2s.illada.auc	out/meanlogp/holdout.tsv	source == "mean_iLLaDA" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "sagawa"	AUC		%.3f		C15	
+mho.t.11.o2s.illada.p	out/meanlogp/holdout.tsv	source == "mean_iLLaDA" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "sagawa"	p_one_sided		pval	v < 0.05	C15	
+mho.t.11.s2c.llada.auc	out/meanlogp/holdout.tsv	source == "mean_LLaDA" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "chatgpt"	AUC		%.3f		C15	
+mho.t.11.s2c.llada.p	out/meanlogp/holdout.tsv	source == "mean_LLaDA" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "chatgpt"	p_one_sided		pval	v < 0.05	C15	
+mho.t.11.s2c.illada.auc	out/meanlogp/holdout.tsv	source == "mean_iLLaDA" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "chatgpt"	AUC		%.3f		C15	
+mho.t.11.s2c.illada.p	out/meanlogp/holdout.tsv	source == "mean_iLLaDA" & subspace == "sym_no_level" & fit_on == "sagawa" & test_on == "chatgpt"	p_one_sided		pval	v < 0.05	C15	
+mho.t.11.o2c.llada.auc	out/meanlogp/holdout.tsv	source == "mean_LLaDA" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "chatgpt"	AUC		%.3f		C15	
+mho.t.11.o2c.llada.p	out/meanlogp/holdout.tsv	source == "mean_LLaDA" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "chatgpt"	p_one_sided		pval	v < 0.05	C15	
+mho.t.11.o2c.illada.auc	out/meanlogp/holdout.tsv	source == "mean_iLLaDA" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "chatgpt"	AUC		%.3f		C15	
+mho.t.11.o2c.illada.p	out/meanlogp/holdout.tsv	source == "mean_iLLaDA" & subspace == "sym_no_level" & fit_on == "ours" & test_on == "chatgpt"	p_one_sided		pval	v < 0.05	C15	
+mho.t.anti.s2o.llada.auc	out/meanlogp/holdout.tsv	source == "mean_LLaDA" & subspace == "antisymmetric" & fit_on == "sagawa" & test_on == "ours"	AUC		%.3f		C15	
+mho.t.anti.s2o.llada.p	out/meanlogp/holdout.tsv	source == "mean_LLaDA" & subspace == "antisymmetric" & fit_on == "sagawa" & test_on == "ours"	p_one_sided		pval	v < 0.05	C15	
+mho.t.anti.s2o.illada.auc	out/meanlogp/holdout.tsv	source == "mean_iLLaDA" & subspace == "antisymmetric" & fit_on == "sagawa" & test_on == "ours"	AUC		%.3f		C15	
+mho.t.anti.s2o.illada.p	out/meanlogp/holdout.tsv	source == "mean_iLLaDA" & subspace == "antisymmetric" & fit_on == "sagawa" & test_on == "ours"	p_one_sided		pval	v < 0.05	C15	
+mho.t.anti.o2s.llada.auc	out/meanlogp/holdout.tsv	source == "mean_LLaDA" & subspace == "antisymmetric" & fit_on == "ours" & test_on == "sagawa"	AUC		%.3f		C15	
+mho.t.anti.o2s.llada.p	out/meanlogp/holdout.tsv	source == "mean_LLaDA" & subspace == "antisymmetric" & fit_on == "ours" & test_on == "sagawa"	p_one_sided		pval	v < 0.05	C15	
+mho.t.anti.o2s.illada.auc	out/meanlogp/holdout.tsv	source == "mean_iLLaDA" & subspace == "antisymmetric" & fit_on == "ours" & test_on == "sagawa"	AUC		%.3f		C15	
+mho.t.anti.o2s.illada.p	out/meanlogp/holdout.tsv	source == "mean_iLLaDA" & subspace == "antisymmetric" & fit_on == "ours" & test_on == "sagawa"	p_one_sided		pval	v < 0.05	C15	
+mho.t.anti.s2c.llada.auc	out/meanlogp/holdout.tsv	source == "mean_LLaDA" & subspace == "antisymmetric" & fit_on == "sagawa" & test_on == "chatgpt"	AUC		%.3f		C15	
+mho.t.anti.s2c.llada.p	out/meanlogp/holdout.tsv	source == "mean_LLaDA" & subspace == "antisymmetric" & fit_on == "sagawa" & test_on == "chatgpt"	p_one_sided		pval	v < 0.05	C15	
+mho.t.anti.s2c.illada.auc	out/meanlogp/holdout.tsv	source == "mean_iLLaDA" & subspace == "antisymmetric" & fit_on == "sagawa" & test_on == "chatgpt"	AUC		%.3f		C15	
+mho.t.anti.s2c.illada.p	out/meanlogp/holdout.tsv	source == "mean_iLLaDA" & subspace == "antisymmetric" & fit_on == "sagawa" & test_on == "chatgpt"	p_one_sided		pval	v < 0.05	C15	
+mho.t.anti.o2c.llada.auc	out/meanlogp/holdout.tsv	source == "mean_LLaDA" & subspace == "antisymmetric" & fit_on == "ours" & test_on == "chatgpt"	AUC		%.3f		C15	
+mho.t.anti.o2c.llada.p	out/meanlogp/holdout.tsv	source == "mean_LLaDA" & subspace == "antisymmetric" & fit_on == "ours" & test_on == "chatgpt"	p_one_sided		pval	v < 0.05	C15	
+mho.t.anti.o2c.illada.auc	out/meanlogp/holdout.tsv	source == "mean_iLLaDA" & subspace == "antisymmetric" & fit_on == "ours" & test_on == "chatgpt"	AUC		%.3f		C15	
+mho.t.anti.o2c.illada.p	out/meanlogp/holdout.tsv	source == "mean_iLLaDA" & subspace == "antisymmetric" & fit_on == "ours" & test_on == "chatgpt"	p_one_sided		pval	v < 0.05	C15	
+mho.11.pmax	out/meanlogp/holdout.tsv	source %in% c("mean_LLaDA", "mean_iLLaDA") & subspace == "sym_no_level" & !in_sample	p_one_sided	max(x)	pval	v < 0.05 && length(x) == 8	C15	
+madj.tab.m.llada.c	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & group == "all"	mean_causal		%+.3f		C16	
+madj.tab.m.llada.n	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & group == "all"	mean_noncausal		%+.3f		C16	
+madj.tab.m.llada.diff	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & group == "all"	diff		%+.3f		C16	
+madj.tab.m.llada.t	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & group == "all"	t		%.1f		C16	
+madj.tab.m.llada.auc	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & group == "all"	AUC		%.3f		C16	
+madj.tab.so.llada.c	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "mean" & part == "second_order" & pair == "chain_vs_other" & group == "all"	mean_causal		%+.3f		C17	
+madj.tab.so.llada.n	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "mean" & part == "second_order" & pair == "chain_vs_other" & group == "all"	mean_noncausal		%+.3f		C17	
+madj.tab.so.llada.diff	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "mean" & part == "second_order" & pair == "chain_vs_other" & group == "all"	diff		%+.3f		C17	
+madj.tab.so.llada.t	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "mean" & part == "second_order" & pair == "chain_vs_other" & group == "all"	t		%.1f		C17	
+madj.tab.so.llada.auc	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "mean" & part == "second_order" & pair == "chain_vs_other" & group == "all"	AUC		%.3f		C17	
+madj.tab.l2r.llada.c	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "l2r" & part == "raw" & pair == "chain_vs_other" & group == "all"	mean_causal		%+.3f		C18	
+madj.tab.l2r.llada.n	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "l2r" & part == "raw" & pair == "chain_vs_other" & group == "all"	mean_noncausal		%+.3f		C18	
+madj.tab.l2r.llada.diff	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "l2r" & part == "raw" & pair == "chain_vs_other" & group == "all"	diff		%+.3f		C18	
+madj.tab.l2r.llada.t	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "l2r" & part == "raw" & pair == "chain_vs_other" & group == "all"	t		%.1f		C18	
+madj.tab.l2r.llada.auc	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "l2r" & part == "raw" & pair == "chain_vs_other" & group == "all"	AUC		%.3f		C18	
+madj.tab.sig.llada.c	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "sigma" & part == "raw" & pair == "chain_vs_other" & group == "all"	mean_causal		%+.3f		C18	
+madj.tab.sig.llada.n	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "sigma" & part == "raw" & pair == "chain_vs_other" & group == "all"	mean_noncausal		%+.3f		C18	
+madj.tab.sig.llada.diff	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "sigma" & part == "raw" & pair == "chain_vs_other" & group == "all"	diff		%+.3f		C18	
+madj.tab.sig.llada.t	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "sigma" & part == "raw" & pair == "chain_vs_other" & group == "all"	t		%.1f		C18	
+madj.tab.sig.llada.auc	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "sigma" & part == "raw" & pair == "chain_vs_other" & group == "all"	AUC		%.3f		C18	
+madj.tab.fo.llada.c	out/meanlogp/poly_coef.tsv	source == "mean_LLaDA" & corpus_set == "all" & coefficient == "item_quad:pos_quad"	mean_causal	x * 4 / 9	%+.3f		C17	first-order part of kappa = (4/9) c_22
+madj.tab.fo.llada.n	out/meanlogp/poly_coef.tsv	source == "mean_LLaDA" & corpus_set == "all" & coefficient == "item_quad:pos_quad"	mean_noncausal	x * 4 / 9	%+.3f		C17	
+madj.tab.fo.llada.diff	out/meanlogp/poly_coef.tsv	source == "mean_LLaDA" & corpus_set == "all" & coefficient == "item_quad:pos_quad"	diff	x * 4 / 9	%+.3f	v > 0 && abs(v - (V("madj.tab.m.llada.diff") - V("madj.tab.so.llada.diff"))) < 1e-7	C17	the two parts add up to kappa
+madj.tab.fo.llada.t	out/meanlogp/poly_coef.tsv	source == "mean_LLaDA" & corpus_set == "all" & coefficient == "item_quad:pos_quad"	t		%.1f	v > 1.96	C17	t of c_22 (scaling does not change t)
+madj.share.fo.llada	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "mean" & part %in% c("raw", "second_order") & pair == "chain_vs_other" & group == "all"	diff	1 - x[sel$part == "second_order"] / x[sel$part == "raw"]	%.2f	v > 0 && v < 0.5	C17	share of the first-order part in the causal minus non-causal difference of kappa(m)
+madj.share.so.llada	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity == "mean" & part %in% c("raw", "second_order") & pair == "chain_vs_other" & group == "all"	diff	x[sel$part == "second_order"] / x[sel$part == "raw"]	%.2f	v > 0.5 && v < 1	C17	
+madj.r2l.diff.llada	out/meanlogp/adjacency.tsv	model == "LLaDA" & quantity %in% c("mean", "sigma") & part == "raw" & pair == "chain_vs_other" & group == "all"	diff	x[sel$quantity == "mean"] - x[sel$quantity == "sigma"] / 2	%+.3f	v > 0	C18	kappa(l_r2l) = kappa(m) - kappa(sigma)/2
+madj.tab.m.illada.c	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & group == "all"	mean_causal		%+.3f		C16	
+madj.tab.m.illada.n	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & group == "all"	mean_noncausal		%+.3f		C16	
+madj.tab.m.illada.diff	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & group == "all"	diff		%+.3f		C16	
+madj.tab.m.illada.t	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & group == "all"	t		%.1f		C16	
+madj.tab.m.illada.auc	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & group == "all"	AUC		%.3f		C16	
+madj.tab.so.illada.c	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "mean" & part == "second_order" & pair == "chain_vs_other" & group == "all"	mean_causal		%+.3f		C17	
+madj.tab.so.illada.n	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "mean" & part == "second_order" & pair == "chain_vs_other" & group == "all"	mean_noncausal		%+.3f		C17	
+madj.tab.so.illada.diff	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "mean" & part == "second_order" & pair == "chain_vs_other" & group == "all"	diff		%+.3f		C17	
+madj.tab.so.illada.t	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "mean" & part == "second_order" & pair == "chain_vs_other" & group == "all"	t		%.1f		C17	
+madj.tab.so.illada.auc	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "mean" & part == "second_order" & pair == "chain_vs_other" & group == "all"	AUC		%.3f		C17	
+madj.tab.l2r.illada.c	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "l2r" & part == "raw" & pair == "chain_vs_other" & group == "all"	mean_causal		%+.3f		C18	
+madj.tab.l2r.illada.n	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "l2r" & part == "raw" & pair == "chain_vs_other" & group == "all"	mean_noncausal		%+.3f		C18	
+madj.tab.l2r.illada.diff	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "l2r" & part == "raw" & pair == "chain_vs_other" & group == "all"	diff		%+.3f		C18	
+madj.tab.l2r.illada.t	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "l2r" & part == "raw" & pair == "chain_vs_other" & group == "all"	t		%.1f		C18	
+madj.tab.l2r.illada.auc	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "l2r" & part == "raw" & pair == "chain_vs_other" & group == "all"	AUC		%.3f		C18	
+madj.tab.sig.illada.c	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "sigma" & part == "raw" & pair == "chain_vs_other" & group == "all"	mean_causal		%+.3f		C18	
+madj.tab.sig.illada.n	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "sigma" & part == "raw" & pair == "chain_vs_other" & group == "all"	mean_noncausal		%+.3f		C18	
+madj.tab.sig.illada.diff	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "sigma" & part == "raw" & pair == "chain_vs_other" & group == "all"	diff		%+.3f		C18	
+madj.tab.sig.illada.t	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "sigma" & part == "raw" & pair == "chain_vs_other" & group == "all"	t		%.1f		C18	
+madj.tab.sig.illada.auc	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "sigma" & part == "raw" & pair == "chain_vs_other" & group == "all"	AUC		%.3f		C18	
+madj.tab.fo.illada.c	out/meanlogp/poly_coef.tsv	source == "mean_iLLaDA" & corpus_set == "all" & coefficient == "item_quad:pos_quad"	mean_causal	x * 4 / 9	%+.3f		C17	first-order part of kappa = (4/9) c_22
+madj.tab.fo.illada.n	out/meanlogp/poly_coef.tsv	source == "mean_iLLaDA" & corpus_set == "all" & coefficient == "item_quad:pos_quad"	mean_noncausal	x * 4 / 9	%+.3f		C17	
+madj.tab.fo.illada.diff	out/meanlogp/poly_coef.tsv	source == "mean_iLLaDA" & corpus_set == "all" & coefficient == "item_quad:pos_quad"	diff	x * 4 / 9	%+.3f	v > 0 && abs(v - (V("madj.tab.m.illada.diff") - V("madj.tab.so.illada.diff"))) < 1e-7	C17	the two parts add up to kappa
+madj.tab.fo.illada.t	out/meanlogp/poly_coef.tsv	source == "mean_iLLaDA" & corpus_set == "all" & coefficient == "item_quad:pos_quad"	t		%.1f	v > 1.96	C17	t of c_22 (scaling does not change t)
+madj.share.fo.illada	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "mean" & part %in% c("raw", "second_order") & pair == "chain_vs_other" & group == "all"	diff	1 - x[sel$part == "second_order"] / x[sel$part == "raw"]	%.2f	v > 0 && v < 0.5	C17	share of the first-order part in the causal minus non-causal difference of kappa(m)
+madj.share.so.illada	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity == "mean" & part %in% c("raw", "second_order") & pair == "chain_vs_other" & group == "all"	diff	x[sel$part == "second_order"] / x[sel$part == "raw"]	%.2f	v > 0.5 && v < 1	C17	
+madj.r2l.diff.illada	out/meanlogp/adjacency.tsv	model == "iLLaDA" & quantity %in% c("mean", "sigma") & part == "raw" & pair == "chain_vs_other" & group == "all"	diff	x[sel$quantity == "mean"] - x[sel$quantity == "sigma"] / 2	%+.3f	v > 0	C18	kappa(l_r2l) = kappa(m) - kappa(sigma)/2
+madj.nc.absmax	out/meanlogp/adjacency.tsv	model %in% c("LLaDA", "iLLaDA") & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & group == "all"	mean_noncausal	max(abs(x))	%.4f	v < 0.05 * min(sel$mean_causal)	C16	kappa(m) of the non-causal texts is near zero next to that of the causal texts
+madj.pair.cons.tmin	out/meanlogp/adjacency.tsv	model %in% c("LLaDA", "iLLaDA") & quantity == "mean" & part == "raw" & group == "all" & pair %in% c("AB", "BC", "CD")	t	min(x)	%.1f	v > 1.96 && length(x) == 6	C16	every consecutive pair: adjacency raises m more for the causal texts
+madj.pair.oth.tmax	out/meanlogp/adjacency.tsv	model %in% c("LLaDA", "iLLaDA") & quantity == "mean" & part == "raw" & group == "all" & pair %in% c("AC", "BD", "AD")	t	max(x)	%.1f	v < -1.96 && length(x) == 6	C16	every other pair: adjacency lowers m more for the causal texts
+madj.pair.cons.cmin	out/meanlogp/adjacency.tsv	model %in% c("LLaDA", "iLLaDA") & quantity == "mean" & part == "raw" & group == "all" & pair %in% c("AB", "BC", "CD")	mean_causal	min(x)	%+.3f	v > 0	C16	
+madj.pair.oth.cmax	out/meanlogp/adjacency.tsv	model %in% c("LLaDA", "iLLaDA") & quantity == "mean" & part == "raw" & group == "all" & pair %in% c("AC", "BD", "AD")	mean_causal	max(x)	%+.3f	v < 0	C16	
 asa.11.cv.min	out/arlogp/sym_anti.tsv	subspace == "sym_no_level"	AUC_cv	min(x)	%.3f	length(x) == 5	C19	
 asa.11.cv.max	out/arlogp/sym_anti.tsv	subspace == "sym_no_level"	AUC_cv	max(x)	%.3f		C19	
-aho.11.min	out/arlogp/holdout.tsv	subspace == "sym_no_level" & !in_sample	AUC	min(x)	%.2f	max(sel$p_one_sided) < 0.05	C19	all p < 0.05
-aho.11.max	out/arlogp/holdout.tsv	subspace == "sym_no_level" & !in_sample	AUC	max(x)	%.2f		C19	
+aho.11.min	out/arlogp/holdout.tsv	subspace == "sym_no_level" & !in_sample	AUC	min(x)	%.3f	max(sel$p_one_sided) < 0.05	C19	all p < 0.05
+aho.11.max	out/arlogp/holdout.tsv	subspace == "sym_no_level" & !in_sample	AUC	max(x)	%.3f		C19	
+aho.11.pmax	out/arlogp/holdout.tsv	subspace == "sym_no_level" & !in_sample	p_one_sided	max(x)	pval	v < 0.05 && length(x) == 20	C19	
 aadj.diff.min	out/arlogp/adjacency.tsv	quantity == "logp" & pair == "chain_vs_other" & part == "raw" & group == "all"	diff	min(x)	%+.3f	length(x) == 5	C20	
 aadj.diff.max	out/arlogp/adjacency.tsv	quantity == "logp" & pair == "chain_vs_other" & part == "raw" & group == "all"	diff	max(x)	%+.3f		C20	
 aadj.t.min	out/arlogp/adjacency.tsv	quantity == "logp" & pair == "chain_vs_other" & part == "raw" & group == "all"	t	min(x)	%.1f		C20	
@@ -193,11 +555,116 @@ asa.anti.cv.max	out/arlogp/sym_anti.tsv	subspace == "antisymmetric"	AUC_cv	max(x
 acmp.median.min	out/arlogp/compare.tsv		delta_median	min(x)	sci1		C22	
 acmp.median.max	out/arlogp/compare.tsv		delta_median	max(x)	sci1		C22	
 acmp.cyc.maxdiff	out/arlogp/compare.tsv		cyclic_AUC_new	max(abs(x - sel$cyclic_AUC_stored))	sci1	all(round(x, 3) == round(sel$cyclic_AUC_stored, 3))	C22	cyclic AUC, recomputed vs stored: the same to 3 decimals
+asa.t.gpt2.full	out/arlogp/sym_anti.tsv	source == "logp_gpt2" & subspace == "full"	AUC_cv		%.3f		C21	
+asa.t.gpt2.11	out/arlogp/sym_anti.tsv	source == "logp_gpt2" & subspace == "sym_no_level"	AUC_cv		%.3f		C19	
+asa.t.gpt2.anti	out/arlogp/sym_anti.tsv	source == "logp_gpt2" & subspace == "antisymmetric"	AUC_cv		%.3f		C21	
+aho.t.gpt2.min	out/arlogp/holdout.tsv	source == "logp_gpt2" & subspace == "sym_no_level" & !in_sample	AUC	min(x)	%.3f	length(x) == 4	C19	smallest AUC over the four directions
+aho.t.gpt2.pmax	out/arlogp/holdout.tsv	source == "logp_gpt2" & subspace == "sym_no_level" & !in_sample	p_one_sided	max(x)	pval	v < 0.05 && length(x) == 4	C19	
+aadj.t.gpt2.c	out/arlogp/adjacency.tsv	model == "gpt2" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	mean_causal		%+.3f	v > 0	C20	
+aadj.t.gpt2.n	out/arlogp/adjacency.tsv	model == "gpt2" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	mean_noncausal		%+.3f		C20	
+aadj.t.gpt2.diff	out/arlogp/adjacency.tsv	model == "gpt2" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	diff		%+.3f	v > 0	C20	
+aadj.t.gpt2.t	out/arlogp/adjacency.tsv	model == "gpt2" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	t		%.1f		C20	
+aadj.t.gpt2.auc	out/arlogp/adjacency.tsv	model == "gpt2" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	AUC		%.3f		C20	
+aadj.t.gpt2.soshare	out/arlogp/adjacency.tsv	model == "gpt2" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part %in% c("raw", "second_order")	diff	x[sel$part == "second_order"] / x[sel$part == "raw"]	%.2f	v > 0.5 && v < 1	C20	share of the second-order part in the causal minus non-causal difference of kappa
+asa.t.gpt2m.full	out/arlogp/sym_anti.tsv	source == "logp_gpt2-medium" & subspace == "full"	AUC_cv		%.3f		C21	
+asa.t.gpt2m.11	out/arlogp/sym_anti.tsv	source == "logp_gpt2-medium" & subspace == "sym_no_level"	AUC_cv		%.3f		C19	
+asa.t.gpt2m.anti	out/arlogp/sym_anti.tsv	source == "logp_gpt2-medium" & subspace == "antisymmetric"	AUC_cv		%.3f		C21	
+aho.t.gpt2m.min	out/arlogp/holdout.tsv	source == "logp_gpt2-medium" & subspace == "sym_no_level" & !in_sample	AUC	min(x)	%.3f	length(x) == 4	C19	smallest AUC over the four directions
+aho.t.gpt2m.pmax	out/arlogp/holdout.tsv	source == "logp_gpt2-medium" & subspace == "sym_no_level" & !in_sample	p_one_sided	max(x)	pval	v < 0.05 && length(x) == 4	C19	
+aadj.t.gpt2m.c	out/arlogp/adjacency.tsv	model == "gpt2-medium" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	mean_causal		%+.3f	v > 0	C20	
+aadj.t.gpt2m.n	out/arlogp/adjacency.tsv	model == "gpt2-medium" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	mean_noncausal		%+.3f		C20	
+aadj.t.gpt2m.diff	out/arlogp/adjacency.tsv	model == "gpt2-medium" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	diff		%+.3f	v > 0	C20	
+aadj.t.gpt2m.t	out/arlogp/adjacency.tsv	model == "gpt2-medium" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	t		%.1f		C20	
+aadj.t.gpt2m.auc	out/arlogp/adjacency.tsv	model == "gpt2-medium" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	AUC		%.3f		C20	
+aadj.t.gpt2m.soshare	out/arlogp/adjacency.tsv	model == "gpt2-medium" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part %in% c("raw", "second_order")	diff	x[sel$part == "second_order"] / x[sel$part == "raw"]	%.2f	v > 0.5 && v < 1	C20	share of the second-order part in the causal minus non-causal difference of kappa
+asa.t.gpt2l.full	out/arlogp/sym_anti.tsv	source == "logp_gpt2-large" & subspace == "full"	AUC_cv		%.3f		C21	
+asa.t.gpt2l.11	out/arlogp/sym_anti.tsv	source == "logp_gpt2-large" & subspace == "sym_no_level"	AUC_cv		%.3f		C19	
+asa.t.gpt2l.anti	out/arlogp/sym_anti.tsv	source == "logp_gpt2-large" & subspace == "antisymmetric"	AUC_cv		%.3f		C21	
+aho.t.gpt2l.min	out/arlogp/holdout.tsv	source == "logp_gpt2-large" & subspace == "sym_no_level" & !in_sample	AUC	min(x)	%.3f	length(x) == 4	C19	smallest AUC over the four directions
+aho.t.gpt2l.pmax	out/arlogp/holdout.tsv	source == "logp_gpt2-large" & subspace == "sym_no_level" & !in_sample	p_one_sided	max(x)	pval	v < 0.05 && length(x) == 4	C19	
+aadj.t.gpt2l.c	out/arlogp/adjacency.tsv	model == "gpt2-large" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	mean_causal		%+.3f	v > 0	C20	
+aadj.t.gpt2l.n	out/arlogp/adjacency.tsv	model == "gpt2-large" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	mean_noncausal		%+.3f		C20	
+aadj.t.gpt2l.diff	out/arlogp/adjacency.tsv	model == "gpt2-large" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	diff		%+.3f	v > 0	C20	
+aadj.t.gpt2l.t	out/arlogp/adjacency.tsv	model == "gpt2-large" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	t		%.1f		C20	
+aadj.t.gpt2l.auc	out/arlogp/adjacency.tsv	model == "gpt2-large" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	AUC		%.3f		C20	
+aadj.t.gpt2l.soshare	out/arlogp/adjacency.tsv	model == "gpt2-large" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part %in% c("raw", "second_order")	diff	x[sel$part == "second_order"] / x[sel$part == "raw"]	%.2f	v > 0.5 && v < 1	C20	share of the second-order part in the causal minus non-causal difference of kappa
+asa.t.gpt2xl.full	out/arlogp/sym_anti.tsv	source == "logp_gpt2-xl" & subspace == "full"	AUC_cv		%.3f		C21	
+asa.t.gpt2xl.11	out/arlogp/sym_anti.tsv	source == "logp_gpt2-xl" & subspace == "sym_no_level"	AUC_cv		%.3f		C19	
+asa.t.gpt2xl.anti	out/arlogp/sym_anti.tsv	source == "logp_gpt2-xl" & subspace == "antisymmetric"	AUC_cv		%.3f		C21	
+aho.t.gpt2xl.min	out/arlogp/holdout.tsv	source == "logp_gpt2-xl" & subspace == "sym_no_level" & !in_sample	AUC	min(x)	%.3f	length(x) == 4	C19	smallest AUC over the four directions
+aho.t.gpt2xl.pmax	out/arlogp/holdout.tsv	source == "logp_gpt2-xl" & subspace == "sym_no_level" & !in_sample	p_one_sided	max(x)	pval	v < 0.05 && length(x) == 4	C19	
+aadj.t.gpt2xl.c	out/arlogp/adjacency.tsv	model == "gpt2-xl" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	mean_causal		%+.3f	v > 0	C20	
+aadj.t.gpt2xl.n	out/arlogp/adjacency.tsv	model == "gpt2-xl" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	mean_noncausal		%+.3f		C20	
+aadj.t.gpt2xl.diff	out/arlogp/adjacency.tsv	model == "gpt2-xl" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	diff		%+.3f	v > 0	C20	
+aadj.t.gpt2xl.t	out/arlogp/adjacency.tsv	model == "gpt2-xl" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	t		%.1f		C20	
+aadj.t.gpt2xl.auc	out/arlogp/adjacency.tsv	model == "gpt2-xl" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	AUC		%.3f		C20	
+aadj.t.gpt2xl.soshare	out/arlogp/adjacency.tsv	model == "gpt2-xl" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part %in% c("raw", "second_order")	diff	x[sel$part == "second_order"] / x[sel$part == "raw"]	%.2f	v > 0.5 && v < 1	C20	share of the second-order part in the causal minus non-causal difference of kappa
+asa.t.qwen.full	out/arlogp/sym_anti.tsv	source == "logp_Qwen3-4B" & subspace == "full"	AUC_cv		%.3f		C21	
+asa.t.qwen.11	out/arlogp/sym_anti.tsv	source == "logp_Qwen3-4B" & subspace == "sym_no_level"	AUC_cv		%.3f		C19	
+asa.t.qwen.anti	out/arlogp/sym_anti.tsv	source == "logp_Qwen3-4B" & subspace == "antisymmetric"	AUC_cv		%.3f		C21	
+aho.t.qwen.min	out/arlogp/holdout.tsv	source == "logp_Qwen3-4B" & subspace == "sym_no_level" & !in_sample	AUC	min(x)	%.3f	length(x) == 4	C19	smallest AUC over the four directions
+aho.t.qwen.pmax	out/arlogp/holdout.tsv	source == "logp_Qwen3-4B" & subspace == "sym_no_level" & !in_sample	p_one_sided	max(x)	pval	v < 0.05 && length(x) == 4	C19	
+aadj.t.qwen.c	out/arlogp/adjacency.tsv	model == "Qwen3-4B" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	mean_causal		%+.3f	v > 0	C20	
+aadj.t.qwen.n	out/arlogp/adjacency.tsv	model == "Qwen3-4B" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	mean_noncausal		%+.3f		C20	
+aadj.t.qwen.diff	out/arlogp/adjacency.tsv	model == "Qwen3-4B" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	diff		%+.3f	v > 0	C20	
+aadj.t.qwen.t	out/arlogp/adjacency.tsv	model == "Qwen3-4B" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	t		%.1f		C20	
+aadj.t.qwen.auc	out/arlogp/adjacency.tsv	model == "Qwen3-4B" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part == "raw"	AUC		%.3f		C20	
+aadj.t.qwen.soshare	out/arlogp/adjacency.tsv	model == "Qwen3-4B" & quantity == "logp" & pair == "chain_vs_other" & group == "all" & part %in% c("raw", "second_order")	diff	x[sel$part == "second_order"] / x[sel$part == "raw"]	%.2f	v > 0.5 && v < 1	C20	share of the second-order part in the causal minus non-causal difference of kappa
+aadj.nc.absmax	out/arlogp/adjacency.tsv	quantity == "logp" & pair == "chain_vs_other" & part == "raw" & group == "all"	mean_noncausal	max(abs(x))	%.4f	v < 0.25 * min(sel$mean_causal) && length(x) == 5	C20	kappa of the non-causal texts is near zero next to that of the causal texts
+aadj.c.min	out/arlogp/adjacency.tsv	quantity == "logp" & pair == "chain_vs_other" & part == "raw" & group == "all"	mean_causal	min(x)	%+.3f	v > 0	C20	
+aadj.c.max	out/arlogp/adjacency.tsv	quantity == "logp" & pair == "chain_vs_other" & part == "raw" & group == "all"	mean_causal	max(x)	%+.3f		C20	
+aadj.pair.cons.cmin	out/arlogp/adjacency.tsv	quantity == "logp" & part == "raw" & group == "all" & pair %in% c("AB", "BC", "CD")	mean_causal	min(x)	%+.3f	v > 0 && length(x) == 15	C20	
+aadj.pair.cons.tmin	out/arlogp/adjacency.tsv	quantity == "logp" & part == "raw" & group == "all" & pair %in% c("AB", "BC", "CD")	t	min(x)	%.1f	v > 1.96	C20	
+aadj.pair.cons.tmax	out/arlogp/adjacency.tsv	quantity == "logp" & part == "raw" & group == "all" & pair %in% c("AB", "BC", "CD")	t	max(x)	%.1f		C20	
+aadj.pair.oth.cmax	out/arlogp/adjacency.tsv	quantity == "logp" & part == "raw" & group == "all" & pair %in% c("AC", "BD", "AD")	mean_causal	max(x)	%+.3f	v < 0 && length(x) == 15	C20	
+aadj.pair.oth.tmin	out/arlogp/adjacency.tsv	quantity == "logp" & part == "raw" & group == "all" & pair %in% c("AC", "BD", "AD")	t	min(x)	%.1f		C20	
+aadj.pair.oth.tmax	out/arlogp/adjacency.tsv	quantity == "logp" & part == "raw" & group == "all" & pair %in% c("AC", "BD", "AD")	t	max(x)	%.1f	v < 0	C20	
+aadj.soshare.min	out/arlogp/adjacency.tsv	quantity == "logp" & pair == "chain_vs_other" & group == "all" & part %in% c("raw", "second_order")	diff	min(sapply(unique(sel$model), function(mm) x[sel$model == mm & sel$part == "second_order"] / x[sel$model == mm & sel$part == "raw"]))	%.2f	v > 0.5	C20	share of the second-order part, smallest over the models
+aadj.soshare.max	out/arlogp/adjacency.tsv	quantity == "logp" & pair == "chain_vs_other" & group == "all" & part %in% c("raw", "second_order")	diff	max(sapply(unique(sel$model), function(mm) x[sel$model == mm & sel$part == "second_order"] / x[sel$model == mm & sel$part == "raw"]))	%.2f	v < 1	C20	
+apc.c11.npos	out/arlogp/poly_coef.tsv	corpus_set == "all" & coefficient == "item_lin:pos_lin"	diff	sum(x > 0)	%d	v == length(x) && v == 5	C10a	c_11 larger for the causal texts in every autoregressive model
+apc.c11.tmin	out/arlogp/poly_coef.tsv	corpus_set == "all" & coefficient == "item_lin:pos_lin"	t	min(x)	%.1f	v > 1.96	C10a	
+apc.c11.tmax	out/arlogp/poly_coef.tsv	corpus_set == "all" & coefficient == "item_lin:pos_lin"	t	max(x)	%.1f		C10a	
 cbd.auc.bert.min	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_bert-base" & group == "all"	AUC	min(x)	%.3f		C23	
 cbd.auc.bert.max	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_bert-base" & group == "all"	AUC	max(x)	%.3f		C23	
+cbd.t5.llada.l2r.lo	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "l2r"	ci_lo		%.3f		C9	Table 5
+cbd.t5.llada.l2r.hi	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "l2r"	ci_hi		%.3f		C9	Table 5
+cbd.t5.llada.l2r.mc	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "l2r"	mean_causal		%+.3f		C9	Table 5: mean over the causal texts
+cbd.t5.llada.l2r.mn	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "l2r"	mean_noncausal		%+.3f		C9	Table 5: mean over the non-causal texts
+cbd.t5.llada.r2l.lo	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "r2l"	ci_lo		%.3f		C9	Table 5
+cbd.t5.llada.r2l.hi	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "r2l"	ci_hi		%.3f		C9	Table 5
+cbd.t5.llada.r2l.mc	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "r2l"	mean_causal		%+.3f		C9	Table 5: mean over the causal texts
+cbd.t5.llada.r2l.mn	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "r2l"	mean_noncausal		%+.3f		C9	Table 5: mean over the non-causal texts
+cbd.t5.llada.sigma.lo	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "sigma"	ci_lo		%.3f		C9	Table 5
+cbd.t5.llada.sigma.hi	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "sigma"	ci_hi		%.3f		C9	Table 5
+cbd.t5.llada.sigma.mc	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "sigma"	mean_causal		%+.3f		C9	Table 5: mean over the causal texts
+cbd.t5.llada.sigma.mn	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "sigma"	mean_noncausal		%+.3f		C9	Table 5: mean over the non-causal texts
+cbd.t5.llada.mean.lo	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "mean"	ci_lo		%.3f		C9	Table 5
+cbd.t5.llada.mean.hi	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "mean"	ci_hi		%.3f		C9	Table 5
+cbd.t5.llada.mean.mc	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "mean"	mean_causal		%+.3f		C9	Table 5: mean over the causal texts
+cbd.t5.llada.mean.mn	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_LLaDA" & group == "all" & quantity == "mean"	mean_noncausal		%+.3f		C9	Table 5: mean over the non-causal texts
+cbd.t5.illada.l2r.lo	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_iLLaDA" & group == "all" & quantity == "l2r"	ci_lo		%.3f		C9	Table 5
+cbd.t5.illada.l2r.hi	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_iLLaDA" & group == "all" & quantity == "l2r"	ci_hi		%.3f		C9	Table 5
+cbd.t5.illada.l2r.mc	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_iLLaDA" & group == "all" & quantity == "l2r"	mean_causal		%+.3f		C9	Table 5: mean over the causal texts
+cbd.t5.illada.l2r.mn	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_iLLaDA" & group == "all" & quantity == "l2r"	mean_noncausal		%+.3f		C9	Table 5: mean over the non-causal texts
+cbd.t5.illada.r2l.lo	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_iLLaDA" & group == "all" & quantity == "r2l"	ci_lo		%.3f		C9	Table 5
+cbd.t5.illada.r2l.hi	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_iLLaDA" & group == "all" & quantity == "r2l"	ci_hi		%.3f		C9	Table 5
+cbd.t5.illada.r2l.mc	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_iLLaDA" & group == "all" & quantity == "r2l"	mean_causal		%+.3f		C9	Table 5: mean over the causal texts
+cbd.t5.illada.r2l.mn	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_iLLaDA" & group == "all" & quantity == "r2l"	mean_noncausal		%+.3f		C9	Table 5: mean over the non-causal texts
+cbd.t5.illada.sigma.lo	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_iLLaDA" & group == "all" & quantity == "sigma"	ci_lo		%.3f		C9	Table 5
+cbd.t5.illada.sigma.hi	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_iLLaDA" & group == "all" & quantity == "sigma"	ci_hi		%.3f		C9	Table 5
+cbd.t5.illada.sigma.mc	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_iLLaDA" & group == "all" & quantity == "sigma"	mean_causal		%+.3f		C9	Table 5: mean over the causal texts
+cbd.t5.illada.sigma.mn	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_iLLaDA" & group == "all" & quantity == "sigma"	mean_noncausal		%+.3f		C9	Table 5: mean over the non-causal texts
+cbd.t5.illada.mean.lo	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_iLLaDA" & group == "all" & quantity == "mean"	ci_lo		%.3f		C9	Table 5
+cbd.t5.illada.mean.hi	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_iLLaDA" & group == "all" & quantity == "mean"	ci_hi		%.3f		C9	Table 5
+cbd.t5.illada.mean.mc	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_iLLaDA" & group == "all" & quantity == "mean"	mean_causal		%+.3f		C9	Table 5: mean over the causal texts
+cbd.t5.illada.mean.mn	out/cyclic_dirs/cyclic_by_direction.tsv	source == "sigma_iLLaDA" & group == "all" & quantity == "mean"	mean_noncausal		%+.3f		C9	Table 5: mean over the non-causal texts
 msa.sym_no_level.cv.bert	out/meanlogp/sym_anti.tsv	source == "mean_bert" & subspace == "sym_no_level"	AUC_cv		%.3f		C23	
 madj.diff.bert	out/meanlogp/adjacency.tsv	model == "bert" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & group == "all"	diff		%+.3f		C23	
 madj.t.bert	out/meanlogp/adjacency.tsv	model == "bert" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & group == "all"	t		%.1f		C23	
+madj.auc.bert	out/meanlogp/adjacency.tsv	model == "bert" & quantity == "mean" & part == "raw" & pair == "chain_vs_other" & group == "all"	AUC		%.3f	v < V("madj.auc.llada")	C23	
+msa.antisymmetric.cv.bert	out/meanlogp/sym_anti.tsv	source == "mean_bert" & subspace == "antisymmetric"	AUC_cv		%.3f	v < 0.5 + 0.05	C23	m^a of bert-base does not separate
+mho.bert.11.min	out/meanlogp/holdout.tsv	source == "mean_bert" & subspace == "sym_no_level" & !in_sample	AUC	min(x)	%.3f	length(x) == 4 && max(sel$p_one_sided) < 0.05	C23	
+mho.bert.11.max	out/meanlogp/holdout.tsv	source == "mean_bert" & subspace == "sym_no_level" & !in_sample	AUC	max(x)	%.3f		C23	
 ov.auc.all	out/overlap/overlap_effect.tsv	variant == "form" & part == "overlap_contrast" & group == "all"	AUC		%.3f		C24	
 ov.auc.sagawa	out/overlap/overlap_effect.tsv	variant == "form" & part == "overlap_contrast" & group == "sagawa"	AUC		%.3f		C24	
 ov.auc.ours	out/overlap/overlap_effect.tsv	variant == "form" & part == "overlap_contrast" & group == "ours"	AUC		%.3f		C24	
@@ -249,6 +716,75 @@ vl.ar.chatgpt.z_lm.min	out/overlap/versus_lm.tsv	model %in% c("gpt2", "gpt2-medi
 vl.ar.chatgpt.z_lm.max	out/overlap/versus_lm.tsv	model %in% c("gpt2", "gpt2-medium", "gpt2-large", "gpt2-xl", "Qwen3-4B") & quantity == "l" & variant == "form" & contrast == "consecutive_pair" & group == "chatgpt"	z_lm	max(x)	%.1f	v < 1.96	C27	nothing beyond the overlap
 vl.ar.cyc.removed.min	out/overlap/versus_lm.tsv	model %in% c("gpt2", "gpt2-medium", "gpt2-large", "gpt2-xl", "Qwen3-4B") & quantity == "l" & variant == "form" & contrast == "cyclic" & group == "all"	AUC_lm_overlap_removed	min(x)	%.3f	length(x) == 5	C28	
 vl.ar.cyc.removed.max	out/overlap/versus_lm.tsv	model %in% c("gpt2", "gpt2-medium", "gpt2-large", "gpt2-xl", "Qwen3-4B") & quantity == "l" & variant == "form" & contrast == "cyclic" & group == "all"	AUC_lm_overlap_removed	max(x)	%.3f		C28	
+ov.c.all	out/overlap/overlap_effect.tsv	variant == "form" & part == "overlap_contrast" & group == "all"	mean_causal		%+.3f	v > 0	C24	consecutive sentences of a causal text share more words
+ov.n.all	out/overlap/overlap_effect.tsv	variant == "form" & part == "overlap_contrast" & group == "all"	mean_noncausal		%+.4f	abs(v) < 0.1 * V("ov.c.all")	C24	near zero for the non-causal texts
+ov.c.chatgpt	out/overlap/overlap_effect.tsv	variant == "form" & part == "overlap_contrast" & group == "gen:chatgpt"	mean_causal		%+.3f	v > 0	C24	
+ov.c.gen.min	out/overlap/overlap_effect.tsv	variant == "form" & part == "overlap_contrast" & startsWith(group, "gen:") & group != "gen:chatgpt"	mean_causal	min(x)	%+.3f	length(x) == 7	C24	the other seven generating LLMs
+ov.c.gen.max	out/overlap/overlap_effect.tsv	variant == "form" & part == "overlap_contrast" & startsWith(group, "gen:") & group != "gen:chatgpt"	mean_causal	max(x)	%+.3f	v < 0.5 * V("ov.c.chatgpt")	C24	
+ov.stem.auc.all	out/overlap/overlap_effect.tsv	variant == "stem" & part == "overlap_contrast" & group == "all"	AUC		%.3f		C24	
+ov.stem.auc.chatgpt	out/overlap/overlap_effect.tsv	variant == "stem" & part == "overlap_contrast" & group == "chatgpt"	AUC		%.3f		C24	
+ov.stem.maxdiff	out/overlap/overlap_effect.tsv	part == "overlap_contrast"	AUC	max(sapply(unique(sel$group), function(g) abs(diff(x[sel$group == g]))))	%.3f	v < 0.03	C24	largest |AUC(stem) - AUC(form)| of the overlap contrast over the groups
+vl.stem.maxdiff	out/overlap/versus_lm.tsv	contrast %in% c("consecutive_pair", "cyclic")	AUC_lm_overlap_removed	max(sapply(unique(paste(sel$model, sel$quantity, sel$contrast, sel$group)), function(u) abs(diff(x[paste(sel$model, sel$quantity, sel$contrast, sel$group) == u]))))	%.3f	v < 0.03	C24,C25	largest |AUC with the overlap regressed out (stem) - (form)| over all rows
+vl.cor.absmax	out/overlap/versus_lm.tsv	model %in% c("LLaDA", "iLLaDA") & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "all"	cor_causal	max(abs(c(x, sel$cor_noncausal)))	%.2f	v < 0.1	C25	within-class correlations of kappa(m) with the overlap contrast
+vl.weak.min	out/overlap/versus_lm.tsv	model %in% c("LLaDA", "iLLaDA") & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group %in% c("gen:GPT54", "gen:Gemini31", "gen:gemini")	AUC_lm	min(x)	%.3f	length(x) == 6 && v > 0.6	C26	kappa(m) where the overlap hardly separates
+vl.weak.max	out/overlap/versus_lm.tsv	model %in% c("LLaDA", "iLLaDA") & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group %in% c("gen:GPT54", "gen:Gemini31", "gen:gemini")	AUC_lm	max(x)	%.3f		C26	
+vl.ar.weak.min	out/overlap/versus_lm.tsv	model %in% c("gpt2", "gpt2-medium", "gpt2-large", "gpt2-xl", "Qwen3-4B") & quantity == "l" & variant == "form" & contrast == "consecutive_pair" & group %in% c("gen:GPT54", "gen:Gemini31", "gen:gemini")	AUC_lm	min(x)	%.3f	length(x) == 15	C26	
+vl.ar.weak.max	out/overlap/versus_lm.tsv	model %in% c("gpt2", "gpt2-medium", "gpt2-large", "gpt2-xl", "Qwen3-4B") & quantity == "l" & variant == "form" & contrast == "consecutive_pair" & group %in% c("gen:GPT54", "gen:Gemini31", "gen:gemini")	AUC_lm	max(x)	%.3f		C26	
+ov.tab.all.auc	out/overlap/overlap_effect.tsv	variant == "form" & part == "overlap_contrast" & group == "all"	AUC		%.3f		C24	
+vl.tab.all.llada.lm	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "all"	AUC_lm		%.3f		C25	
+vl.tab.all.llada.rem	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "all"	AUC_lm_overlap_removed		%.3f		C25	
+vl.tab.all.illada.lm	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "all"	AUC_lm		%.3f		C25	
+vl.tab.all.illada.rem	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "all"	AUC_lm_overlap_removed		%.3f		C25	
+ov.tab.sagawa.auc	out/overlap/overlap_effect.tsv	variant == "form" & part == "overlap_contrast" & group == "sagawa"	AUC		%.3f		C24	
+vl.tab.sagawa.llada.lm	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "sagawa"	AUC_lm		%.3f		C25	
+vl.tab.sagawa.llada.rem	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "sagawa"	AUC_lm_overlap_removed		%.3f		C25	
+vl.tab.sagawa.illada.lm	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "sagawa"	AUC_lm		%.3f		C25	
+vl.tab.sagawa.illada.rem	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "sagawa"	AUC_lm_overlap_removed		%.3f		C25	
+ov.tab.ours.auc	out/overlap/overlap_effect.tsv	variant == "form" & part == "overlap_contrast" & group == "ours"	AUC		%.3f		C24	
+vl.tab.ours.llada.lm	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "ours"	AUC_lm		%.3f		C25	
+vl.tab.ours.llada.rem	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "ours"	AUC_lm_overlap_removed		%.3f		C25	
+vl.tab.ours.illada.lm	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "ours"	AUC_lm		%.3f		C25	
+vl.tab.ours.illada.rem	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "ours"	AUC_lm_overlap_removed		%.3f		C25	
+ov.tab.chatgpt.auc	out/overlap/overlap_effect.tsv	variant == "form" & part == "overlap_contrast" & group == "chatgpt"	AUC		%.3f		C24	
+vl.tab.chatgpt.llada.lm	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "chatgpt"	AUC_lm		%.3f		C25	
+vl.tab.chatgpt.llada.rem	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "chatgpt"	AUC_lm_overlap_removed		%.3f		C25	
+vl.tab.chatgpt.illada.lm	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "chatgpt"	AUC_lm		%.3f		C25	
+vl.tab.chatgpt.illada.rem	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "chatgpt"	AUC_lm_overlap_removed		%.3f		C25	
+ov.tab.Fable5.auc	out/overlap/overlap_effect.tsv	variant == "form" & part == "overlap_contrast" & group == "gen:Fable5"	AUC		%.3f		C24	
+vl.tab.Fable5.llada.lm	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:Fable5"	AUC_lm		%.3f		C25	
+vl.tab.Fable5.llada.rem	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:Fable5"	AUC_lm_overlap_removed		%.3f		C25	
+vl.tab.Fable5.illada.lm	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:Fable5"	AUC_lm		%.3f		C25	
+vl.tab.Fable5.illada.rem	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:Fable5"	AUC_lm_overlap_removed		%.3f		C25	
+ov.tab.GPT54.auc	out/overlap/overlap_effect.tsv	variant == "form" & part == "overlap_contrast" & group == "gen:GPT54"	AUC		%.3f		C24	
+vl.tab.GPT54.llada.lm	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:GPT54"	AUC_lm		%.3f		C25	
+vl.tab.GPT54.llada.rem	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:GPT54"	AUC_lm_overlap_removed		%.3f		C25	
+vl.tab.GPT54.illada.lm	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:GPT54"	AUC_lm		%.3f		C25	
+vl.tab.GPT54.illada.rem	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:GPT54"	AUC_lm_overlap_removed		%.3f		C25	
+ov.tab.GPT56.auc	out/overlap/overlap_effect.tsv	variant == "form" & part == "overlap_contrast" & group == "gen:GPT56"	AUC		%.3f		C24	
+vl.tab.GPT56.llada.lm	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:GPT56"	AUC_lm		%.3f		C25	
+vl.tab.GPT56.llada.rem	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:GPT56"	AUC_lm_overlap_removed		%.3f		C25	
+vl.tab.GPT56.illada.lm	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:GPT56"	AUC_lm		%.3f		C25	
+vl.tab.GPT56.illada.rem	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:GPT56"	AUC_lm_overlap_removed		%.3f		C25	
+ov.tab.Gemini31.auc	out/overlap/overlap_effect.tsv	variant == "form" & part == "overlap_contrast" & group == "gen:Gemini31"	AUC		%.3f		C24	
+vl.tab.Gemini31.llada.lm	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:Gemini31"	AUC_lm		%.3f		C25	
+vl.tab.Gemini31.llada.rem	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:Gemini31"	AUC_lm_overlap_removed		%.3f		C25	
+vl.tab.Gemini31.illada.lm	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:Gemini31"	AUC_lm		%.3f		C25	
+vl.tab.Gemini31.illada.rem	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:Gemini31"	AUC_lm_overlap_removed		%.3f		C25	
+ov.tab.Opus46.auc	out/overlap/overlap_effect.tsv	variant == "form" & part == "overlap_contrast" & group == "gen:Opus46"	AUC		%.3f		C24	
+vl.tab.Opus46.llada.lm	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:Opus46"	AUC_lm		%.3f		C25	
+vl.tab.Opus46.llada.rem	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:Opus46"	AUC_lm_overlap_removed		%.3f		C25	
+vl.tab.Opus46.illada.lm	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:Opus46"	AUC_lm		%.3f		C25	
+vl.tab.Opus46.illada.rem	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:Opus46"	AUC_lm_overlap_removed		%.3f		C25	
+ov.tab.claude.auc	out/overlap/overlap_effect.tsv	variant == "form" & part == "overlap_contrast" & group == "gen:claude"	AUC		%.3f		C24	
+vl.tab.claude.llada.lm	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:claude"	AUC_lm		%.3f		C25	
+vl.tab.claude.llada.rem	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:claude"	AUC_lm_overlap_removed		%.3f		C25	
+vl.tab.claude.illada.lm	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:claude"	AUC_lm		%.3f		C25	
+vl.tab.claude.illada.rem	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:claude"	AUC_lm_overlap_removed		%.3f		C25	
+ov.tab.gemini.auc	out/overlap/overlap_effect.tsv	variant == "form" & part == "overlap_contrast" & group == "gen:gemini"	AUC		%.3f		C24	
+vl.tab.gemini.llada.lm	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:gemini"	AUC_lm		%.3f		C25	
+vl.tab.gemini.llada.rem	out/overlap/versus_lm.tsv	model == "LLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:gemini"	AUC_lm_overlap_removed		%.3f		C25	
+vl.tab.gemini.illada.lm	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:gemini"	AUC_lm		%.3f		C25	
+vl.tab.gemini.illada.rem	out/overlap/versus_lm.tsv	model == "iLLaDA" & quantity == "m" & variant == "form" & contrast == "consecutive_pair" & group == "gen:gemini"	AUC_lm_overlap_removed		%.3f		C25	
 st.folds	out/sigma_direction/log.txt	grepl("^in:.*folds:", line)	line	log_num(x, "folds")	%d	v == V("st.folds.meanlogp") && v == V("st.folds.arlogp")	M6	LDA cross-validation: folds (header of the log of pca24_sigma_direction.R; the same in pca24_meanlogp.R and pca24_arlogp.R)
 st.folds.meanlogp	out/meanlogp/log.txt	grepl("^pca24_meanlogp.R ", line)	line	log_num(x, "folds")	%d		M6	folds of pca24_meanlogp.R (first line of its log; compared with st.folds)
 st.folds.arlogp	out/arlogp/log.txt	grepl("^pca24_arlogp.R ", line)	line	log_num(x, "folds")	%d		M6	folds of pca24_arlogp.R (first line of its log; compared with st.folds)
