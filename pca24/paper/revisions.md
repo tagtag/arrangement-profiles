@@ -55,3 +55,6 @@
 
 - 2026-12-14 sec_methods.tex:155–182：src R/pca24_identities.R algebra_rows @35b2e3ef → @4ff8fec2（pca24_identities.R algebra_rows gained the check of kappa = (4/9) c_22 + kappa(P_(2,2) f); the paragraph is unchanged）
 - 2026-12-14 sec_methods.tex:184–199：src R/pca24_identities.R algebra_rows @35b2e3ef → @4ff8fec2（pca24_identities.R algebra_rows gained the check of kappa = (4/9) c_22 + kappa(P_(2,2) f); the paragraph is unchanged）
+- 2026-12-14 sec_methods.tex:155–182：src R/pca24_identities.R algebra_rows @4ff8fec2 → @8ab2af4d（pca24_identities.R algebra_rows gained the single-shuffle check of Section 4 (claim D3); the paragraphs are unchanged）
+- 2026-12-14 sec_methods.tex:184–199：src R/pca24_identities.R algebra_rows @4ff8fec2 → @8ab2af4d（pca24_identities.R algebra_rows gained the single-shuffle check of Section 4 (claim D3); the paragraphs are unchanged）
+- 2026-12-14 sec_methods.tex:377–392：src R/pca24_identities.R algebra_rows @4ff8fec2 → @8ab2af4d（pca24_identities.R algebra_rows gained the single-shuffle check of Section 4 (claim D3); the paragraphs are unchanged）

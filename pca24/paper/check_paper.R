@@ -22,7 +22,9 @@
 #                            with prose has % para: NAME; the paragraphs follow the plan's
 #                            order (files in the order of main.tex); their claims are the
 #                            plan's; a word the plan first uses in paragraph P appears in no
-#                            paragraph before P, and does appear in P.  Paragraphs of the
+#                            paragraph before P, and does appear in P (the abstract and the
+#                            introduction preview later words and are exempt from the first
+#                            half; see PREVIEW_FILES in paper_lib.R).  Paragraphs of the
 #                            plan not yet written: a note (an error with --final)
 # Tags: see paper_lib.R.  A stale fingerprint or checksum is fixed by re-reading the
 # paragraph and then  Rscript paper/stamp.R FILE:LINE  (which records it in revisions.md).
@@ -193,6 +195,9 @@ selftest_paper <- function() {
   ok["plan_no_tag"] <- has(cp(P("% claim: M1", "Prose without a para tag.")), "without % para:")
   ok["plan_unknown"] <- has(cp(P("% para: p.zz", "% claim: M1", "Text.")), "p.zz is not in the paragraph plan")
   ok["plan_unwritten"] <- identical(check_plan(unlist(list(one), recursive = FALSE), plan)$unwritten, c("p.two", "p.three"))
+  # the introduction may use a later paragraph's word, but not out of plan order or without its own words
+  ok["plan_intro_preview"] <- !length(cp(tex_paragraphs(c("% para: p.one", "% claim: M1", "The written text gives $x_\\pi$ with a leading space."), "sec_intro.tex"), two))
+  ok["plan_intro_own_word"] <- has(cp(tex_paragraphs(c("% para: p.one", "% claim: M1", "The written text only."), "sec_intro.tex"), two), "should first use")
   ok["plan_heading_ignored"] <- !length(cp(P("\\subsection{With a leading space}"), one, two))
   plan2 <- read_plan(c("## \u6bb5\u843d\u306e\u8a2d\u8a08", "", "| a | b | c | d |", "| --- | --- | --- | --- |",
                        "| q.one | - | x | `principal component analysis` |", "| q.two | - | x | `principal component` |"))

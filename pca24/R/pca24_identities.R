@@ -20,7 +20,10 @@
 #    projectors are (I + E)/2 S2, (I + E)/2 A2, (I - E)/2 S2, (I - E)/2 A2 (S2, A2: S and A on
 #    both halves).  Checked: trace 12 each, symmetric, idempotent, products zero, sum the
 #    identity; the map to (Delta_l2r, Delta_r2l), 2 A on both halves, has rank 24 and is zero
-#    on the two symmetric parts.
+#    on the two symmetric parts.  Also (Section 4, claim D3): for each of the 23 arrangements
+#    pi other than ABCD, the weight e_ABCD - e_pi of the single-shuffle difference
+#    f(ABCD) - f(pi) has a first-order component (V_(3,1)) and a second-order component
+#    (V_(2,2) + V_(2,1,1)).
 # 2. Data: every text of the sigma rows of sources.tsv (the stored ll_l2r and ll_r2l of
 #    block_sigma_fb.py, read by extract_dirs of pca24_sigma_l2r_r2l.R, per token): the 48
 #    values rebuilt from the four parts; m^a against (Delta_l2r + Delta_r2l)/4; sigma^a against
@@ -62,6 +65,14 @@ kappa_weights <- function() {
   (th(1, 2) + th(2, 3) + th(3, 4)) / 3 - (th(1, 3) + th(2, 4) + th(1, 4)) / 3
 }
 
+# number of arrangements pi other than ABCD whose weight e_ABCD - e_pi (the difference f(ABCD) - f(pi) used by one
+# shuffle) has a nonzero first-order component and a nonzero second-order component (Section 4)
+mixed_shuffles <- function(P = PROJ) {
+  w <- as.numeric(PT$labels == "ABCD"); P2 <- P[["[2,2]"]] + P[["[2,1,1]"]]
+  sum(sapply(which(w == 0), function(j) { e <- w; e[j] <- -1
+    sum((P[["[3,1]"]] %*% e)^2) > LIM_ALGEBRA && sum((P2 %*% e)^2) > LIM_ALGEBRA }))
+}
+
 algebra_rows <- function() {
   pj <- projectors(); P <- pj$P; nm <- names(P); out <- list()
   add <- function(check, part, value, limit, ok) out[[length(out) + 1]] <<- data.frame(check = check, part = part, source = "-", n = NA_integer_, value = value, limit = limit, ok = ok)
@@ -78,6 +89,9 @@ algebra_rows <- function() {
   # kappa(f) = (4/9) c_22(f) + kappa(P_(2,2) f): the first-order part of the weights is phi_22 / 18, and c_22 = <f, phi_22> / 8
   kw <- kappa_weights(); d <- max(abs(kw - PHI[, "item_quad:pos_quad"] / 18 - PROJ[["[2,2]"]] %*% kw))
   add("consecutive-pair contrast minus (4/9) c_22 minus its second-order part", "kappa", d, LIM_ALGEBRA, d < LIM_ALGEBRA)
+  # one shuffle: f(ABCD) - f(pi) = <e_ABCD - e_pi, f>; count the 23 arrangements pi other than ABCD for which this weight
+  # has both a first-order component (V_(3,1)) and a second-order component (V_(2,2) + V_(2,1,1))
+  n <- mixed_shuffles(); add("arrangements other than ABCD whose single-shuffle weight has a first-order and a second-order component", "shuffle", n, 23, n == 23)
   do.call(rbind, out)
 }
 
@@ -125,6 +139,8 @@ selftest_id <- function() {
   ok["wrong_reversal_breaks"] <- max(abs(Pbad(Pbad(L)) - Pbad(L))) > 1e-6
   # the kappa split is not trivial: both parts are nonzero, and a wrong factor breaks it
   kw <- kappa_weights(); p22 <- PHI[, "item_quad:pos_quad"]
+  ok["shuffle_mixed_23"] <- mixed_shuffles() == 23
+  ok["shuffle_detects_missing"] <- mixed_shuffles(modifyList(PROJ, list(`[2,2]` = 0 * PROJ[["[2,2]"]], `[2,1,1]` = 0 * PROJ[["[2,1,1]"]]))) == 0
   ok["kappa_split_nontrivial"] <- max(abs(PROJ[["[2,2]"]] %*% kw)) > 1e-6 && max(abs(kw - PROJ[["[2,2]"]] %*% kw)) > 1e-6 &&
                                   max(abs(kw - p22 / 17 - PROJ[["[2,2]"]] %*% kw)) > 1e-6
   unlink(f); print(ok); if (!all(ok)) quit(status = 1); cat("selftest OK\n")

@@ -155,7 +155,7 @@ Reversal pairs every arrangement with a different one, so each of the two parts 
 % para: parts.four
 % claim: C1 @238770ac
 % src: R/pca24_identities.R projectors @017aeae0
-% src: R/pca24_identities.R algebra_rows @4ff8fec2
+% src: R/pca24_identities.R algebra_rows @8ab2af4d
 % src: R/pca24_identities.R data_rows @8a63f370
 Splitting $\bm{m}$ and $\bm{\sigma}$ in this way divides the 48 values of a masked language model into four parts, the arrangement profiles $\bm{m}^{\mathrm{s}}$, $\bm{m}^{\mathrm{a}}$, $\bm{\sigma}^{\mathrm{s}}$ and $\bm{\sigma}^{\mathrm{a}}$.
 To see that the split is exact, we stack the two arrangement profiles of a masked language model into one 48-dimensional column vector; since $\bm{\ell}_{\mathrm{l2r}} = \bm{m} + \bm{\sigma}/2$ and $\bm{\ell}_{\mathrm{r2l}} = \bm{m} - \bm{\sigma}/2$,
@@ -184,7 +184,7 @@ On the stored values of the three masked language models for all \V{id.n.texts} 
 % para: parts.delta
 % claim: C2 @031b1767
 % src: R/pca24_identities.R projectors @017aeae0
-% src: R/pca24_identities.R algebra_rows @4ff8fec2
+% src: R/pca24_identities.R algebra_rows @8ab2af4d
 % src: R/pca24_identities.R data_rows @8a63f370
 Since $\Delta_\omega(\pi) = \ell_\omega(\pi) - \ell_\omega(\bar{\pi}) = 2\ell_\omega^{\mathrm{a}}(\pi)$, that is, $\bm{\Delta}_\omega = 2\bm{\ell}_\omega^{\mathrm{a}}$, the two $\bm{\Delta}_\omega$ contain only reversal-antisymmetric parts: $\bm{m}^{\mathrm{a}} = (\bm{\Delta}_{\mathrm{l2r}} + \bm{\Delta}_{\mathrm{r2l}})/4$ and $\bm{\sigma}^{\mathrm{a}} = (\bm{\Delta}_{\mathrm{l2r}} - \bm{\Delta}_{\mathrm{r2l}})/2$.
 In the stacked form,
@@ -379,7 +379,7 @@ The consecutive-pair contrast is the mean of the adjacency effects of the consec
 % src: R/pca24_meanlogp.R adjacency_rows @680f856e
 % src: R/pca24_sigma_direction.R proj_iso @471d0bc9
 % src: R/pca24_identities.R kappa_weights @c9fa18e6
-% src: R/pca24_identities.R algebra_rows @4ff8fec2
+% src: R/pca24_identities.R algebra_rows @8ab2af4d
 An adjacency effect $\theta_{ij}(\bm{f})$ is a weighted sum of the 24 values $f(\pi)$, and its weights, taken as an arrangement profile, are reversal-symmetric and lie in $V_{(3,1)} \oplus V_{(2,2)}$.
 Therefore $\theta_{ij}(\bm{\Delta}_\omega) = 0$ for any $\bm{\Delta}_\omega$, and an adjacency effect depends on $\bm{f}$ only through its first-order component and its component in $V_{(2,2)}$.
 The second-order part of an adjacency effect is $\theta_{ij}(P_{(2,2)} \bm{f})$, the adjacency effect computed from $P_{(2,2)} \bm{f}$ instead of $\bm{f}$; it contains no effect of which sentence comes at which place.

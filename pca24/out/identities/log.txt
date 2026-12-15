@@ -1,12 +1,12 @@
-pca24_identities.R   2026-12-14 13:40:48 
+pca24_identities.R   2026-12-15 11:21:47 
 repository: /user1/scl9/tag/LLM/sigma-order-pca24 
 
-        algebra_all_ok                dims_12            data_all_ok 
-                  TRUE                   TRUE                   TRUE 
-     pca_mismatch_seen     missing_text_stops  wrong_reversal_breaks 
-                  TRUE                   TRUE                   TRUE 
-kappa_split_nontrivial 
-                  TRUE 
+         algebra_all_ok                 dims_12             data_all_ok 
+                   TRUE                    TRUE                    TRUE 
+      pca_mismatch_seen      missing_text_stops   wrong_reversal_breaks 
+                   TRUE                    TRUE                    TRUE 
+       shuffle_mixed_23 shuffle_detects_missing  kappa_split_nontrivial 
+                   TRUE                    TRUE                    TRUE 
 selftest OK
 
 == sigma_LLaDA 
@@ -83,38 +83,39 @@ selftest OK
   order-intervention/results_sigfb/sigfb_bert-base-uncased__Opus46__0-1.json  md5 e3adfeb20b9fe87790d5dddee72241c2  records 200  prefix_space NA
   check: max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00;  text of 1847 records identical to the corpus files
   PCA input: /user1/scl9/tag/LLM/sigma-order-pca24/pca24/out/delta_l2r_bert-base/vectors.tsv.gz  md5 b3a23a1d6f4070a8482241abdd16e7f2 
-                                                                  check        part          source    n        value   limit   ok
-                                                              dimension         m_s               -   NA 1.200000e+01 1.2e+01 TRUE
-                                               symmetric and idempotent         m_s               -   NA 0.000000e+00 1.0e-12 TRUE
-                                                              dimension         m_a               -   NA 1.200000e+01 1.2e+01 TRUE
-                                               symmetric and idempotent         m_a               -   NA 0.000000e+00 1.0e-12 TRUE
-                                                              dimension     sigma_s               -   NA 1.200000e+01 1.2e+01 TRUE
-                                               symmetric and idempotent     sigma_s               -   NA 0.000000e+00 1.0e-12 TRUE
-                                                              dimension     sigma_a               -   NA 1.200000e+01 1.2e+01 TRUE
-                                               symmetric and idempotent     sigma_a               -   NA 0.000000e+00 1.0e-12 TRUE
-                                        products of two different parts         all               -   NA 0.000000e+00 1.0e-12 TRUE
-                               sum of the four parts minus the identity         all               -   NA 0.000000e+00 1.0e-12 TRUE
-                              rank of the map to (Delta_l2r, Delta_r2l)         all               -   NA 2.400000e+01 2.4e+01 TRUE
-                   map to (Delta_l2r, Delta_r2l) on the symmetric parts m_s+sigma_s               -   NA 0.000000e+00 1.0e-12 TRUE
- map to (Delta_l2r, Delta_r2l) on the antisymmetric parts minus the map m_a+sigma_a               -   NA 0.000000e+00 1.0e-12 TRUE
- consecutive-pair contrast minus (4/9) c_22 minus its second-order part       kappa               -   NA 0.000000e+00 1.0e-12 TRUE
-                                  48 values rebuilt from the four parts         all     sigma_LLaDA 1847 1.332268e-15 1.0e-10 TRUE
-            inner products of the four parts of a text (48-dimensional)         all     sigma_LLaDA 1847 5.963112e-19 1.0e-10 TRUE
-                                              Delta_l2r minus 2 l_l2r^a   Delta_l2r     sigma_LLaDA 1847 0.000000e+00 1.0e-10 TRUE
-                                    m^a minus (Delta_l2r + Delta_r2l)/4         m_a     sigma_LLaDA 1847 4.440892e-16 1.0e-10 TRUE
-                                sigma^a minus (Delta_l2r - Delta_r2l)/2     sigma_a     sigma_LLaDA 1847 0.000000e+00 1.0e-10 TRUE
-  Delta_l2r minus the MLM Delta_block of the previous paper (PCA input)   Delta_l2r     sigma_LLaDA 1847 4.999562e-11 1.0e-08 TRUE
-                                  48 values rebuilt from the four parts         all    sigma_iLLaDA 1847 1.332268e-15 1.0e-10 TRUE
-            inner products of the four parts of a text (48-dimensional)         all    sigma_iLLaDA 1847 4.336809e-19 1.0e-10 TRUE
-                                              Delta_l2r minus 2 l_l2r^a   Delta_l2r    sigma_iLLaDA 1847 0.000000e+00 1.0e-10 TRUE
-                                    m^a minus (Delta_l2r + Delta_r2l)/4         m_a    sigma_iLLaDA 1847 4.440892e-16 1.0e-10 TRUE
-                                sigma^a minus (Delta_l2r - Delta_r2l)/2     sigma_a    sigma_iLLaDA 1847 0.000000e+00 1.0e-10 TRUE
-  Delta_l2r minus the MLM Delta_block of the previous paper (PCA input)   Delta_l2r    sigma_iLLaDA 1847 4.999870e-11 1.0e-08 TRUE
-                                  48 values rebuilt from the four parts         all sigma_bert-base 1847 8.881784e-16 1.0e-10 TRUE
-            inner products of the four parts of a text (48-dimensional)         all sigma_bert-base 1847 1.734723e-18 1.0e-10 TRUE
-                                              Delta_l2r minus 2 l_l2r^a   Delta_l2r sigma_bert-base 1847 0.000000e+00 1.0e-10 TRUE
-                                    m^a minus (Delta_l2r + Delta_r2l)/4         m_a sigma_bert-base 1847 4.440892e-16 1.0e-10 TRUE
-                                sigma^a minus (Delta_l2r - Delta_r2l)/2     sigma_a sigma_bert-base 1847 0.000000e+00 1.0e-10 TRUE
-  Delta_l2r minus the MLM Delta_block of the previous paper (PCA input)   Delta_l2r sigma_bert-base 1847 4.999723e-11 1.0e-08 TRUE
+                                                                                                   check        part          source    n        value   limit   ok
+                                                                                               dimension         m_s               -   NA 1.200000e+01 1.2e+01 TRUE
+                                                                                symmetric and idempotent         m_s               -   NA 0.000000e+00 1.0e-12 TRUE
+                                                                                               dimension         m_a               -   NA 1.200000e+01 1.2e+01 TRUE
+                                                                                symmetric and idempotent         m_a               -   NA 0.000000e+00 1.0e-12 TRUE
+                                                                                               dimension     sigma_s               -   NA 1.200000e+01 1.2e+01 TRUE
+                                                                                symmetric and idempotent     sigma_s               -   NA 0.000000e+00 1.0e-12 TRUE
+                                                                                               dimension     sigma_a               -   NA 1.200000e+01 1.2e+01 TRUE
+                                                                                symmetric and idempotent     sigma_a               -   NA 0.000000e+00 1.0e-12 TRUE
+                                                                         products of two different parts         all               -   NA 0.000000e+00 1.0e-12 TRUE
+                                                                sum of the four parts minus the identity         all               -   NA 0.000000e+00 1.0e-12 TRUE
+                                                               rank of the map to (Delta_l2r, Delta_r2l)         all               -   NA 2.400000e+01 2.4e+01 TRUE
+                                                    map to (Delta_l2r, Delta_r2l) on the symmetric parts m_s+sigma_s               -   NA 0.000000e+00 1.0e-12 TRUE
+                                  map to (Delta_l2r, Delta_r2l) on the antisymmetric parts minus the map m_a+sigma_a               -   NA 0.000000e+00 1.0e-12 TRUE
+                                  consecutive-pair contrast minus (4/9) c_22 minus its second-order part       kappa               -   NA 0.000000e+00 1.0e-12 TRUE
+ arrangements other than ABCD whose single-shuffle weight has a first-order and a second-order component     shuffle               -   NA 2.300000e+01 2.3e+01 TRUE
+                                                                   48 values rebuilt from the four parts         all     sigma_LLaDA 1847 1.332268e-15 1.0e-10 TRUE
+                                             inner products of the four parts of a text (48-dimensional)         all     sigma_LLaDA 1847 5.963112e-19 1.0e-10 TRUE
+                                                                               Delta_l2r minus 2 l_l2r^a   Delta_l2r     sigma_LLaDA 1847 0.000000e+00 1.0e-10 TRUE
+                                                                     m^a minus (Delta_l2r + Delta_r2l)/4         m_a     sigma_LLaDA 1847 4.440892e-16 1.0e-10 TRUE
+                                                                 sigma^a minus (Delta_l2r - Delta_r2l)/2     sigma_a     sigma_LLaDA 1847 0.000000e+00 1.0e-10 TRUE
+                                   Delta_l2r minus the MLM Delta_block of the previous paper (PCA input)   Delta_l2r     sigma_LLaDA 1847 4.999562e-11 1.0e-08 TRUE
+                                                                   48 values rebuilt from the four parts         all    sigma_iLLaDA 1847 1.332268e-15 1.0e-10 TRUE
+                                             inner products of the four parts of a text (48-dimensional)         all    sigma_iLLaDA 1847 4.336809e-19 1.0e-10 TRUE
+                                                                               Delta_l2r minus 2 l_l2r^a   Delta_l2r    sigma_iLLaDA 1847 0.000000e+00 1.0e-10 TRUE
+                                                                     m^a minus (Delta_l2r + Delta_r2l)/4         m_a    sigma_iLLaDA 1847 4.440892e-16 1.0e-10 TRUE
+                                                                 sigma^a minus (Delta_l2r - Delta_r2l)/2     sigma_a    sigma_iLLaDA 1847 0.000000e+00 1.0e-10 TRUE
+                                   Delta_l2r minus the MLM Delta_block of the previous paper (PCA input)   Delta_l2r    sigma_iLLaDA 1847 4.999870e-11 1.0e-08 TRUE
+                                                                   48 values rebuilt from the four parts         all sigma_bert-base 1847 8.881784e-16 1.0e-10 TRUE
+                                             inner products of the four parts of a text (48-dimensional)         all sigma_bert-base 1847 1.734723e-18 1.0e-10 TRUE
+                                                                               Delta_l2r minus 2 l_l2r^a   Delta_l2r sigma_bert-base 1847 0.000000e+00 1.0e-10 TRUE
+                                                                     m^a minus (Delta_l2r + Delta_r2l)/4         m_a sigma_bert-base 1847 4.440892e-16 1.0e-10 TRUE
+                                                                 sigma^a minus (Delta_l2r - Delta_r2l)/2     sigma_a sigma_bert-base 1847 0.000000e+00 1.0e-10 TRUE
+                                   Delta_l2r minus the MLM Delta_block of the previous paper (PCA input)   Delta_l2r sigma_bert-base 1847 4.999723e-11 1.0e-08 TRUE
 
-ALL IDENTITIES HOLD: 32 checks, 0 failed
+ALL IDENTITIES HOLD: 33 checks, 0 failed

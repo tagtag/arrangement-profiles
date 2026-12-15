@@ -1,0 +1,13 @@
+% sec_conclusions.tex -- 6 結論 (paper/outline.md): summarizes C1, C2, D1-D5; no new claim.
+% Every paragraph carries  % claim: <ids> @<fingerprint>  (or  % claim: -); see paper/paper_lib.R.
+\section{Conclusions}
+\label{sec:conclusions}
+
+% para: concl
+% claim: C1 @238770ac, C2 @031b1767, D1, D2, D3 @6916df0e, D4, D5
+We treated the log-probabilities per token of all 24 arrangements of the four sentences of a written text as one arrangement profile, and the 48 values of a masked language model split exactly into four parts of \V{id.dim} dimensions each, $\bm{m}^{\mathrm{s}}$, $\bm{m}^{\mathrm{a}}$, $\bm{\sigma}^{\mathrm{s}}$ and $\bm{\sigma}^{\mathrm{a}}$, by the exchange of the unmasking order and by reversal.
+Every quantity made from $\bm{\Delta}_{\mathrm{block}}$, the block-level entropy production included, uses only the reversal-antisymmetric parts.
+Causal texts differed from non-causal texts by directed adjacency in the reversal-antisymmetric parts (the cyclic contrast), and by undirected adjacency of consecutive sentences and by the splitting of sentences B, C and D by sentence A in the reversal-symmetric parts, which separated them nearly as well.
+Separating causal texts from non-causal texts is therefore not specific to the part of the arrangement profile that the entropy production uses.
+A comparison of the written arrangement with a single other arrangement mixes the effect of which sentence comes at which place with the effects of pairs of sentences, and decomposing the whole arrangement profile separates them.
+The consecutive-pair contrast was not explained by word overlap, but word overlap alone separated the causal and the non-causal texts of the ChatGPT corpus almost perfectly, so that a quantity proposed to separate causal texts from non-causal texts should be shown together with a control that uses no language model.

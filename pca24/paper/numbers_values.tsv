@@ -38,6 +38,7 @@ id.kernel.dev	0	0	1	C2	out/identities/identities.tsv
 id.ma.max	4e-16	4.440892099e-16	3	C2	out/identities/identities.tsv
 id.sa.max	0	0	3	C2	out/identities/identities.tsv
 id.kappa.lim	1e-12	1e-12	1	C17	out/identities/identities.tsv
+id.shuffle.mixed	23	23	1	D3	out/identities/identities.tsv
 id.delta.pca.max	5e-11	4.999869962e-11	3	C2	out/identities/identities.tsv
 pc4.cor.min	0.82	0.8172940544	14	C5	out/cyclic/pc4.tsv
 pc4.cor.max	0.99	0.9913931453	14	C5	out/cyclic/pc4.tsv

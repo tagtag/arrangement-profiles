@@ -28,6 +28,7 @@ C25	7532129e	vl.ar.auc.max,vl.ar.auc.min,vl.ar.cor.max,vl.ar.cor.min,vl.ar.remov
 C26	421665b0	ov.auc.gen.GPT54,ov.auc.gen.Gemini31,ov.auc.gen.gemini,vl.ar.auc.GPT54.max,vl.ar.auc.GPT54.min,vl.ar.auc.Gemini31.max,vl.ar.auc.Gemini31.min,vl.ar.auc.gemini.max,vl.ar.auc.gemini.min,vl.ar.weak.max,vl.ar.weak.min,vl.auc.GPT54.illada,vl.auc.GPT54.llada,vl.auc.Gemini31.illada,vl.auc.Gemini31.llada,vl.auc.gemini.illada,vl.auc.gemini.llada,vl.weak.max,vl.weak.min
 C27	10054567	vl.ar.chatgpt.removed.max,vl.ar.chatgpt.removed.min,vl.ar.chatgpt.z_lm.max,vl.ar.chatgpt.z_lm.min,vl.chatgpt.removed.illada,vl.chatgpt.removed.llada,vl.chatgpt.z_lm.illada,vl.chatgpt.z_lm.llada
 C28	ccf52f8b	vl.ar.cyc.removed.max,vl.ar.cyc.removed.min,vl.cyc.removed.illada,vl.cyc.removed.llada
+D3	6916df0e	id.shuffle.mixed
 M1	152c4c7b	n.causal,n.chatgpt,n.chatgpt.causal,n.chatgpt.noncausal,n.noncausal,n.ours,n.ours.causal,n.ours.claude,n.ours.gemini,n.ours.noncausal,n.sagawa,n.sagawa.per,n.texts
 M2	9afca17b	ar.n.models,n.texts
 M4	6293bb70	blk.n.models,n.texts

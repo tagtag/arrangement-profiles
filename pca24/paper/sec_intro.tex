@@ -1,4 +1,36 @@
-% sec_intro.tex -- 1 序論 (paper/outline.md): announces C1-C4.
+% sec_intro.tex -- 1 序論 (paper/outline.md): announces C1-C4, D2, D4, D5.
 % Every paragraph carries  % claim: <ids> @<fingerprint>  (or  % claim: -); see paper/paper_lib.R.
 \section{Introduction}
 \label{sec:intro}
+
+% para: intro.sagawa
+% claim: -
+Ref.~\cite{sagawa2026} developed stochastic thermodynamics for autoregressive generative models and, as a proof of concept, evaluated the entropy production of GPT-2~\cite{gpt2} on texts prepared by large language models.
+Reversing a text token by token gave an entropy production dominated by a syntactic artifact, whereas the block-level entropy production, which reverses the order of the sentences, tended to be larger for causal texts than for non-causal texts~\cite{sagawa2026}.
+
+% para: intro.ref1
+% claim: -
+Ref.~\cite{taguchi2026} examined the block-level entropy production over all 24 arrangements of the sentences and found that whether it separates causal texts from non-causal texts depends on whether a leading space is added before tokenization.
+It also introduced, for masked language models, the quantity $\sigma$, which compares the log-probability of one token sequence under left-to-right unmasking with that under right-to-left unmasking; $\sigma$ is zero for every token sequence when the conditional probabilities come from one joint distribution, but it separated causal texts from non-causal texts only weakly.
+Ref.~\cite{taguchi2026} concluded that separating causal texts from non-causal texts is not evidence that a quantity is an entropy production.
+
+% para: intro.gap
+% claim: -
+Both quantities use only part of the values that a language model gives for a written text.
+The block-level entropy production compares the written arrangement of the sentences with the reversed arrangement, and $\sigma$ compares the two unmasking orders of one arrangement, whereas a model gives a log-probability for each of the 24 arrangements of four sentences, and a masked language model gives one for each of the two unmasking orders, 48 values in all.
+Earlier uses of rearranged sentences, such as the shuffle test~\cite{barzilay2008,laban2021}, also compare the written text with one other arrangement of its sentences (Section~\ref{sec:discussion}).
+
+% para: intro.this
+% claim: C1 @238770ac, C2 @031b1767, C3, C4, M1 @152c4c7b, M2 @9afca17b, M4 @6293bb70
+Here we use all these values.
+For the \V{n.texts} written texts of Refs.~\cite{sagawa2026,taguchi2026}, \V{ar.n.models} autoregressive models and \V{blk.n.models} masked language models, we treat the log-probabilities per token of the 24 arrangements of a written text as an arrangement profile, and split the profiles by two operations: the exchange of the unmasking order and the reversal of the arrangement.
+For a masked language model, the first splits the 48 values into the mean over the two unmasking orders, $\bm{m}$, and $\bm{\sigma}$, and the second splits each of them into a reversal-symmetric part and a reversal-antisymmetric part; the four parts together hold all the 48 values (Section~\ref{sec:parts}).
+Every quantity made from $\bm{\Delta}_{\mathrm{block}}$ uses only the reversal-antisymmetric parts, and for an autoregressive model, whose arrangement profile $\bm{\ell}$ splits in the same way, $\bm{\ell}^{\mathrm{a}} = \bm{\Delta}_{\mathrm{block}}/2$.
+In stochastic thermodynamics, the path-space action relative to a reference process splits likewise into a part that changes sign under time reversal and a part that does not, the frenesy~\cite{maes2020}, and the block-level entropy production uses only the former (Section~\ref{sec:discussion}).
+
+% para: intro.find
+% claim: D2, D4, D5
+In the reversal-antisymmetric part, the cyclic contrast, which measures directed adjacency of the sentences, carried most of the separation of causal texts from non-causal texts by $\bm{\Delta}_{\mathrm{block}}$ (Sections~\ref{sec:res-cyclic} and \ref{sec:res-iso}).
+The reversal-symmetric parts, which no quantity made from $\bm{\Delta}_{\mathrm{block}}$ uses, separated them nearly as well, through the adjacency of consecutive sentences and the splitting of sentences B, C and D by sentence A (Sections~\ref{sec:res-ends}, \ref{sec:res-msym} and \ref{sec:res-ar}), so that separating causal texts from non-causal texts is not specific to the part that the entropy production uses.
+A control that uses no language model, the word overlap between sentences, did not explain the adjacency of consecutive sentences, but it separated the causal and the non-causal texts of the ChatGPT corpus almost perfectly (Section~\ref{sec:res-ov}); such a control should be shown together with any quantity proposed to separate causal texts from non-causal texts.
+Section~\ref{sec:methods} describes the methods, Section~\ref{sec:results} the results, Section~\ref{sec:discussion} discusses them, Section~\ref{sec:limitations} states the limitations, and Section~\ref{sec:conclusions} concludes.

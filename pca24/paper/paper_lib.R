@@ -184,6 +184,10 @@ plan_has <- function(term, pt, longer = character()) {
 }
 
 # paras: the paragraphs of the text, in document order (tex_paragraphs, with $file)
+# PREVIEW_FILES: the abstract and the introduction preview words that later paragraphs define, so
+# their paragraphs are not checked for words the plan first uses later (decided 2026-12-14); the
+# other checks (plan order, claims, their own plan words) still apply to them.
+PREVIEW_FILES <- c("sec_abstract.tex", "sec_intro.tex")
 check_plan <- function(paras, plan) {
   err <- character(); add <- function(p, ln, msg) err <<- c(err, sprintf("%s:%d: %s", p$file, ln, msg))
   if (is.null(plan)) return(list(errors = "paper/outline.md has no ## \u6bb5\u843d\u306e\u8a2d\u8a08 table", unwritten = character()))
@@ -206,7 +210,7 @@ check_plan <- function(paras, plan) {
     for (j in seq_len(nrow(plan))) for (t in plan$terms[[j]]) {
       lg <- if (grepl("^\\$.*\\$$", t)) character() else
         Filter(function(o) o != t && !grepl("^\\$.*\\$$", o) && grepl(plan_word_regex(t), o, perl = TRUE), all_terms)
-      if (j > i && plan_has(t, pt, lg))
+      if (j > i && !(p$file %in% PREVIEW_FILES) && plan_has(t, pt, lg))
         add(p, p$start, sprintf("paragraph %s uses '%s', which the plan first uses in the later paragraph %s", id, t, plan$id[j]))
       if (j == i && !plan_has(t, pt))
         add(p, p$start, sprintf("paragraph %s should first use '%s' (plan), but it does not appear", id, t))
