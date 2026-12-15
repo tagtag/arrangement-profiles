@@ -1,0 +1,10 @@
+--- a/order-intervention/block_order_pll.py	2026-12-07 09:46:17.232179388 +0900
++++ b/order-intervention/block_order_pll.py	2026-12-07 09:46:17.286535990 +0900
+@@ -212,6 +212,7 @@
+                 "z_written": float(s_id / sd) if sd > 0 else float("nan"),
+                 "is_strict_max": bool(n_below == k - 1 and n_equal == 1),
+                 "perms": {",".join(map(str, p)): float(sig[p]) for p in perms},
++                "logp": {",".join(map(str, p)): float(score[p]) for p in perms},
+             })
+             if (i + 1) % 10 == 0:
+                 print(f"#   {cat} {i+1}/{len(texts)}  ({time.time()-t0:.0f}s)",

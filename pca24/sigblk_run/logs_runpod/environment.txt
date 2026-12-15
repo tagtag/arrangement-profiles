@@ -1,0 +1,13 @@
+date Sun Dec  6 11:22:47 UTC 2026
+0, NVIDIA RTX PRO 4500 Blackwell, 595.112.07
+1, NVIDIA RTX PRO 4500 Blackwell, 595.112.07
+2, NVIDIA RTX PRO 4500 Blackwell, 595.112.07
+3, NVIDIA RTX PRO 4500 Blackwell, 595.112.07
+python 3.12.3 torch 2.8.0+cu128 transformers 4.57.6
+GSAI-ML/LLaDA-8B-Base 0f2787f2d87eac5eed8a087d5ecd24277e6255b2
+GSAI-ML/iLLaDA-8B-Base a1b5b5f8a31a3854a46205ee584178c04b45ec9a
+bert-base-uncased 86b5e0934494bd15c9632b12f734a8a67f723594
+ccc3a3f14f0ab7295bff26ea3c91d5b5  block_sigma_fb.py
+38305fdb57e70f830a0714d4150cf0a0  aoar_core.py
+46713df4e3cae1b600c0c9fc7869ab77  order_intervention.py
+5d2ac5337e19c2ed065e9cf3ceb52988  block_order_pll.py

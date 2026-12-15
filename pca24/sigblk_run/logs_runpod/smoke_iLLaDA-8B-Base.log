@@ -1,0 +1,8 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+# no masked-LM head (ValueError); falling back to AutoModel
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 138.01it/s]
+# model=GSAI-ML/iLLaDA-8B-Base  mask_id=5  device=cuda  corpus=fixed_text_Opus46
+# 2 texts, 0 skipped, 0 degenerate, 12s
+# median percentile  causal 0.3542   non-causal 0.0208
+# rank-biserial r = +nan   p = nan
+# wrote /workspace/sigblk_send/runpod_sigblk/logs/smoke_iLLaDA-8B-Base.json

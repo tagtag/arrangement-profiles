@@ -1,0 +1,24 @@
+1. compatible model: every arrangement gives f(p) = 0
+  PASS  n_blocks == 3   blocks=3
+  PASS  3! = 6 arrangements, enumerated exactly
+  PASS  all f(p) are zero to machine precision   max |f| = 1.48e-16
+  PASS  every text is flagged degenerate   6 of 6
+  PASS  and ranks at exactly 0.50   midranks 0.500..0.500
+
+2. identical blocks: the arrangements are the same text
+  PASS  blocks (0, 0, 0): all 6 values identical   spread 0.00e+00
+  PASS  blocks (0, 0, 0): degenerate, midrank 0.50
+  PASS  blocks (1, 1, 1): all 6 values identical   spread 0.00e+00
+  PASS  blocks (1, 1, 1): degenerate, midrank 0.50
+
+3. incompatible model: a rank exists, and its null is 0.50
+  PASS  no text with distinct blocks is degenerate   0 of 72
+  PASS  mean midrank is 0.50 within 3 standard errors   mean 0.4861 +/- 0.0333  (n=72)
+
+4. the reported statistics match a direct recomputation
+  PASS  sigma_fb_written is the identity arrangement
+  PASS  percentile_written recomputes   0.500000
+  PASS  z_written recomputes   +0.3485
+  PASS  f(p o rev) is NOT -f(p): no antisymmetry here   f(id) = +0.0251, f(rev) = -0.0337, sum = -0.0086
+
+all checks passed

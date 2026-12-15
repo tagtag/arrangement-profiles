@@ -1,0 +1,18 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+# no masked-LM head (ValueError); falling back to AutoModel
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 136.70it/s]
+# model=GSAI-ML/iLLaDA-8B-Base  mask_id=5  device=cuda  corpus=fixed_text_graphcorpus
+# shard 3/4: 172 texts
+#   20/172  561s
+#   40/172  1008s
+#   60/172  1410s
+#   80/172  1838s
+#   100/172  2325s
+#   120/172  2804s
+#   140/172  3239s
+#   160/172  3655s
+# 172 texts, 0 skipped, 0 degenerate, 3899s
+# median percentile  causal 0.4583   non-causal 0.5208
+# rank-biserial r = -0.125   p = 0.156
+# wrote /workspace/sigblk_send/runpod_sigblk/results_sigblk/sigfb_iLLaDA-8B-Base__graphcorpus__3-4.json.tmp.1
+output check ok: 172 records, 24 arrangements, max |sum - total| 8.5e-06

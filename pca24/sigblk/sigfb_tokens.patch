@@ -1,0 +1,95 @@
+--- a/order-intervention/block_sigma_fb.py	2026-12-06 15:48:07.462161526 +0900
++++ b/order-intervention/block_sigma_fb.py	2026-12-06 15:48:26.812585091 +0900
+@@ -70,21 +70,28 @@
+     return 2.0 * st.statistic / (len(a) * len(b)) - 1.0, float(st.pvalue)
+ 
+ 
+-def sigma_fb(token_ids, provider, chunk, L_norm=None):
++def sigma_fb(token_ids, provider, chunk, L_norm=None, per_token=False):
+     """[ log P_l2r(x) - log P_r2l(x) ] / L for one token sequence.
+ 
+     L_norm, when given, is the divisor (the written text's token count, kept
+     fixed across arrangements of one text); otherwise the sequence's length.
++    per_token=True also returns each token's log-probability in both
++    directions, in position order (pca24/sigblk/sigfb_tokens.patch).
+     """
+     n = len(token_ids)
+-    ll_f = aoar_logprob(token_ids, make_order("l2r", n), provider, chunk)
+-    ll_b = aoar_logprob(token_ids, make_order("r2l", n), provider, chunk)
++    o_f, o_b = make_order("l2r", n), make_order("r2l", n)
++    ll_f, st_f = aoar_logprob(token_ids, o_f, provider, chunk, return_per_step=True)
++    ll_b, st_b = aoar_logprob(token_ids, o_b, provider, chunk, return_per_step=True)
+     L = float(L_norm if L_norm else n)
+-    return (ll_f - ll_b) / L, ll_f, ll_b
++    if not per_token:
++        return (ll_f - ll_b) / L, ll_f, ll_b
++    tok_f = np.empty(n); tok_f[o_f] = st_f    # position o[t] is revealed at step t
++    tok_b = np.empty(n); tok_b[o_b] = st_b
++    return (ll_f - ll_b) / L, ll_f, ll_b, tok_f, tok_b
+ 
+ 
+ def run_one_text(text, provider, max_perms, rng, chunk, tie_tol=1e-12,
+-                 rearrange="auto"):
++                 rearrange="auto", save_tokens=False):
+     """All block arrangements of one text, and where the written one ranks.
+ 
+     rearrange="text": each arrangement is the reordered sentence strings joined
+@@ -117,10 +124,18 @@
+             sids = provider.encode(" ".join(sents[k] for k in p))
+         else:
+             sids = [t for b in p for t in blocks[b]]
+-        s, lf, lb = sigma_fb(sids, provider, chunk, L_norm=len(ids))
++        if save_tokens:
++            s, lf, lb, tf, tb = sigma_fb(sids, provider, chunk, L_norm=len(ids), per_token=True)
++        else:
++            s, lf, lb = sigma_fb(sids, provider, chunk, L_norm=len(ids))
+         vals[p] = s
+         detail[",".join(map(str, p))] = {"sigma_fb": s, "ll_l2r": lf,
+                                          "ll_r2l": lb}
++        if save_tokens:
++            detail[",".join(map(str, p))].update({
++                "ntok": [len(b) for b in split_into_blocks(sids, provider.decode_one)],
++                "tok_l2r": [round(float(x), 6) for x in tf],
++                "tok_r2l": [round(float(x), 6) for x in tb]})
+ 
+     arr = np.array([vals[p] for p in perms], dtype=np.float64)
+     s_id = vals[ident]
+@@ -182,6 +197,9 @@
+     ap.add_argument("--rearrange", choices=("text", "blocks"), default="text",
+                     help="text (default): re-tokenize each reordered text; "
+                          "blocks: reorder token blocks (first version)")
++    ap.add_argument("--save-tokens", action="store_true",
++                    help="also store each token's log-probability (both directions) "
++                         "and the tokens per sentence block, for every arrangement")
+     ap.add_argument("--out", required=True)
+     args = ap.parse_args()
+ 
+@@ -210,7 +228,8 @@
+     records, skipped = [], []
+     for j, (cat, idx, text) in enumerate(items):
+         rec, skip = run_one_text(text, prov, args.max_perms, rng, args.chunk,
+-                                 args.tie_tol, rearrange=args.rearrange)
++                                 args.tie_tol, rearrange=args.rearrange,
++                                 save_tokens=args.save_tokens)
+         if rec is None:
+             skip.update({"category": cat, "index": idx})
+             skipped.append(skip)
+@@ -240,7 +259,8 @@
+             "shard": args.shard, "limit": args.limit,
+             "n_texts": len(records), "n_skipped": len(skipped),
+             "n_degenerate": n_degen,
+-            "elapsed_sec": elapsed,
++            "elapsed_sec": elapsed, "save_tokens": args.save_tokens,
++            "dtype": args.dtype,
+         },
+         "summary": {
+             "median_percentile_causal": (float(np.median(pc)) if pc
+@@ -253,7 +273,7 @@
+         "records": records,
+         "skipped": skipped,
+     }
+-    json.dump(out, open(args.out, "w"), indent=1)
++    json.dump(out, open(args.out, "w"), indent=None if args.save_tokens else 1)
+ 
+     print(f"# {len(records)} texts, {len(skipped)} skipped, "
+           f"{n_degen} degenerate, {elapsed:.0f}s")

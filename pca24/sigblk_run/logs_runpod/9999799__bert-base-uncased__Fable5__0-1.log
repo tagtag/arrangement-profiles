@@ -1,0 +1,22 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Some weights of the model checkpoint at bert-base-uncased were not used when initializing BertForMaskedLM: ['bert.pooler.dense.bias', 'bert.pooler.dense.weight', 'cls.seq_relationship.bias', 'cls.seq_relationship.weight']
+- This IS expected if you are initializing BertForMaskedLM from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
+- This IS NOT expected if you are initializing BertForMaskedLM from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
+We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+# model=bert-base-uncased  mask_id=103  device=cuda  corpus=fixed_text_Fable5
+# shard 0/1: 200 texts
+#   20/200  19s
+#   40/200  37s
+#   60/200  54s
+#   80/200  74s
+#   100/200  94s
+#   120/200  111s
+#   140/200  128s
+#   160/200  146s
+#   180/200  164s
+#   200/200  182s
+# 200 texts, 0 skipped, 0 degenerate, 182s
+# median percentile  causal 0.4167   non-causal 0.5208
+# rank-biserial r = -0.130   p = 0.112
+# wrote /workspace/sigblk_send/runpod_sigblk/results_sigblk/sigfb_bert-base-uncased__Fable5__0-1.json.tmp.0
+output check ok: 200 records, 24 arrangements, max |sum - total| 7.5e-06

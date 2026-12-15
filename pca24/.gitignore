@@ -3,5 +3,5 @@ delta1/logs/
 delta1/results/*.tmp.*
 out/logs/
 *.tgz
-sigblk_run/
-out/sigblk/blocks.tsv.gz
+# the patches that Methods 2.2 of the paper names (the top .gitignore leaves out *.patch)
+!*.patch

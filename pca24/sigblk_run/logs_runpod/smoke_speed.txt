@@ -1,0 +1,3 @@
+LLaDA-8B-Base 6.3
+iLLaDA-8B-Base 6.2
+bert-base-uncased 0.7

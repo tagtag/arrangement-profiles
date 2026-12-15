@@ -1,0 +1,18 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 6/6 [00:00<00:00, 199.77it/s]
+# model built on meta and materialised from the checkpoint
+# model=GSAI-ML/LLaDA-8B-Base  mask_id=126336  device=cuda  corpus=fixed_text_graphcorpus
+# shard 3/4: 172 texts
+#   20/172  580s
+#   40/172  1044s
+#   60/172  1469s
+#   80/172  1913s
+#   100/172  2397s
+#   120/172  2879s
+#   140/172  3340s
+#   160/172  3765s
+# 172 texts, 0 skipped, 0 degenerate, 4011s
+# median percentile  causal 0.4792   non-causal 0.3958
+# rank-biserial r = +0.011   p = 0.9
+# wrote /workspace/sigblk_send/runpod_sigblk/results_sigblk/sigfb_LLaDA-8B-Base__graphcorpus__3-4.json.tmp.1
+output check ok: 172 records, 24 arrangements, max |sum - total| 9.3e-06

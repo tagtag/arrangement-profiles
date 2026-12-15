@@ -1,0 +1,12 @@
+diff --git a/order-intervention/block_order_pll.py b/order-intervention/block_order_pll.py
+index 62a5a22..1b6484b 100644
+--- a/order-intervention/block_order_pll.py
++++ b/order-intervention/block_order_pll.py
+@@ -211,6 +211,7 @@ def main():
+                 "percentile_written": (n_below + 0.5 * n_equal) / k,
+                 "z_written": float(s_id / sd) if sd > 0 else float("nan"),
+                 "is_strict_max": bool(n_below == k - 1 and n_equal == 1),
++                "perms": {",".join(map(str, p)): float(sig[p]) for p in perms},
+             })
+             if (i + 1) % 10 == 0:
+                 print(f"#   {cat} {i+1}/{len(texts)}  ({time.time()-t0:.0f}s)",
