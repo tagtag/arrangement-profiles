@@ -44,12 +44,15 @@ strip_tex_comment <- function(s) sub("(^|[^\\\\])%.*$", "\\1", s)
 # number names (\V{cbd.auc.llada.l2r}, paper/numbers_spec.tsv) are identifiers, not prose
 strip_number_names <- function(s) gsub("\\\\V\\{[^}]*\\}", "\\\\V{}", s)
 
-check_file <- function(f, gl, lines = readLines(f, encoding = "UTF-8", warn = FALSE)) {
-  lang <- if (grepl("\\.tex$", f)) "en" else "ja"
+# lang: the LaTeX files are English and the Markdown files Japanese, except the English READMEs (lang = "en").
+# In Markdown, code spans and the lines of fenced code blocks are not prose.
+check_file <- function(f, gl, lines = readLines(f, encoding = "UTF-8", warn = FALSE), lang = if (grepl("\\.tex$", f)) "en" else "ja") {
   ban <- gl$ban[gl$ban$lang == lang, ]
+  tex <- grepl("\\.tex$", f); fl <- grepl("^\\s*```", lines); code <- !tex & lang == "en" & (fl | cumsum(fl) %% 2 == 1)
   out <- character()
   for (i in seq_along(lines)) {
-    s <- lines[i]; s <- strip_number_names(if (lang == "en") strip_tex_comment(s) else strip_code_spans(s))
+    if (code[i]) next
+    s <- lines[i]; s <- strip_number_names(if (tex) strip_tex_comment(s) else strip_code_spans(s))
     s <- mask(s, if (lang == "en") gl$fixed_en else gl$fixed_ja)
     for (k in seq_len(nrow(ban))) {
       x <- ban$item[k]
@@ -70,11 +73,15 @@ selftest_terms <- function() {
   gl <- glossary_lists(g)
   a <- check_file("x.md", gl, c("A を先頭に置く。", "先頭空白を付ける計算。", "水準が高い。", "位置の効果", "MLM の値", "M の値", "`out/先頭.tsv`", "AUC \\V{auc.level.l2r}"))
   b <- check_file("x.tex", gl, c("the block-level entropy production", "the baseline is", "% the baseline in a comment", "a slot", "50\\% baseline", "AUC \\V{x.baseline} and a slot"))
+  d <- check_file("README.md", gl, c("the baseline of a row", "`baseline.tsv` holds it", "```", "Rscript baseline.R   # a slot", "```", "a slot again", "50% baseline"), lang = "en")
   r <- c(ja_hit = any(grepl("x.md:1: '先頭'", a)), ja_masked = !any(grepl("x.md:2:", a)), ja_plain = any(grepl("x.md:3: '水準'", a)),
          ja_context_skipped = !any(grepl("x.md:4:", a)), latin_mask_whole_word = !any(grepl("x.md:5:", a)),
          latin_hit = any(grepl("x.md:6: 'M'", a)), code_span = !any(grepl("x.md:7:", a)), en_masked = !any(grepl("x.tex:1:", b)), en_hit = any(grepl("x.tex:2: 'baseline'", b)),
          en_comment = !any(grepl("x.tex:3:", b)), en_slot = any(grepl("x.tex:4: 'slot'", b)), escaped_percent = any(grepl("x.tex:5: 'baseline'", b)),
-         number_name_ja = !any(grepl("x.md:8:", a)), number_name_en = !any(grepl("x.tex:6: 'baseline'", b)) && any(grepl("x.tex:6: 'slot'", b)))
+         number_name_ja = !any(grepl("x.md:8:", a)), number_name_en = !any(grepl("x.tex:6: 'baseline'", b)) && any(grepl("x.tex:6: 'slot'", b)),
+         readme_hit = any(grepl("README.md:1: 'baseline'", d)), readme_code_span = !any(grepl("README.md:2:", d)),
+         readme_fence = !any(grepl("README.md:[345]:", d)), readme_after_fence = any(grepl("README.md:6: 'slot'", d)),
+         readme_percent_is_prose = any(grepl("README.md:7: 'baseline'", d)))
   print(r); if (!all(r)) quit(status = 1); cat("selftest OK\n")
 }
 

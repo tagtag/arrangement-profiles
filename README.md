@@ -1,93 +1,125 @@
-# The block-level entropy production of language models
+# What the block-level entropy production of language models leaves out
 
-Code, corpora and computed values for the paper *The block-level entropy
-production of language models: tokenization dependence and a comparison with
-masked diffusion models*
-([arXiv:2611.23049](https://arxiv.org/abs/2611.23049), version 3).
+Code and computed values for the paper *What the block-level entropy production
+of language models leaves out: the reversal-symmetric part of arrangement
+profiles*, by Y.-H. Taguchi and Turki Turki (arXiv identifier to be added).
 
 ## What the paper does
 
-Ref. [1] (T. Sagawa, PRX Intelligence 1, 023013, 2026) defines an entropy
-production for autoregressive language models. The block-level entropy
-production compares a written text with the same sentences in the reversed
-order, and Ref. [1] finds larger values for causal texts than for non-causal
-texts.
-
-The paper tests the reading of the quantity as an entropy production.
-
-- It computes the quantity, divided by the number of tokens, for all 24
-  arrangements of the four sentences of each written text, and reproduces the
-  1000 published values of Ref. [1].
-- Five autoregressive models separate causal texts from non-causal texts
-  clearly, also on two new corpora whose causal texts are defined by causal
-  graphs fixed before generation and checked by two judge models.
-- The separation depends on a choice outside the definition of the quantity:
-  the leading space that Ref. [1] adds before tokenization. Without the
-  leading space, the causal share drops to 0% to 21%.
-- Two masked diffusion language models (LLaDA-8B-Base and iLLaDA-8B-Base) give
-  a second quantity, `sigma`, which compares left-to-right and right-to-left
-  unmasking of the same token sequence and has a zero on each token sequence.
-  `sigma` separates causal texts only weakly, whereas the block-level quantity
-  of the same models separates causal texts clearly.
-
-## Versions of the paper
-
-- Version 1 (17 November 2026) computed the block-level quantity without the
-  leading space (setting 2A of the paper). Setting 2A satisfies the definition
-  of Ref. [1], but the conclusion of version 1 on the causal share is reversed
-  with the leading space of Ref. [1] (setting 1).
-- Version 2 (26 November 2026) withdrew version 1.
-- Version 3 (2 December 2026) is the paper described here.
-  Version 3 is posted on arXiv under the earlier title *Separating causal
-  texts from non-causal texts is not evidence of entropy production in
-  language models*; the text and the numbers are the same, and the paper is
-  submitted to a journal under the title above.
-
-The README of version 1 is kept as `README_v1.md`, and the material of version
-1 is kept in `paper/` and `bert-affinity/` as a record. The numbers of version
-3 come only from `correction/`.
+- Ref. [1] defines the
+  block-level entropy production of a language model, which reverses the order
+  of the sentences of a text. The quantity tends to be larger for causal texts
+  than for non-causal texts.
+- A language model gives a log-probability to each of the 24 arrangements of
+  the four sentences A, B, C and D of a written text; a masked language model
+  gives one for left-to-right unmasking and one for right-to-left unmasking.
+  The paper treats the log-probabilities per token of the 24 arrangements as
+  one arrangement profile.
+- The exchange of the unmasking order and the reversal of the arrangement
+  split the profiles into four parts. Every quantity made from the block-level
+  entropy production uses only the reversal-antisymmetric parts; the
+  reversal-symmetric parts correspond to the frenesy of stochastic
+  thermodynamics.
+- In the reversal-antisymmetric parts, the cyclic contrast carries most of the
+  separation of causal texts from non-causal texts. The reversal-symmetric
+  parts separate them nearly as well, also across corpus groups, through the
+  adjacency of consecutive sentences and the splitting of sentences B, C and D
+  by sentence A.
+- Word overlap between sentences, a control without a language model, does not
+  explain the adjacency of consecutive sentences, but it alone separates the
+  causal and the non-causal texts of the ChatGPT corpus almost perfectly.
 
 ## Reproducing every number
 
-`correction/` holds the verification set: one script per step in
-`correction/steps/`, the analysis scripts in `correction/analysis/`, the stored
-results of the GPU runs in `correction/data/`, and the log of every step in
-`correction/logs/`.
+Every number in the text of the paper is a macro, `\V{name}`, defined in
+`pca24/paper/numbers_spec.tsv` by the output table, the row and the column it
+is read from, and the claims of the paper that use it. The output tables are
+made from stored values by R scripts, one analysis step each, listed in
+`pca24/paper/steps.tsv`. No step needs a GPU.
 
 ```
-cd correction
-bash run_all.sh            # all steps; KEEP_GOING=1 to continue after a failure
-cat logs/STATUS.txt
+cd pca24
+Rscript paper/run_step.R all     # every analysis step; writes out/ and the record out/STAMPS/<step>.tsv
+Rscript paper/check_fresh.R      # every output table against the record of the run that made it
+Rscript paper/make_numbers.R     # every number of the paper, from the output tables -> paper/numbers.tex
+Rscript paper/check_paper.R      # the checks of the paper sources
+Rscript paper/build.R            # numbers, checks and, where latexmk is installed, paper/build/main.pdf
 ```
 
-`correction/README.md` lists the steps and the section of the paper that each
-step supports, and `correction/CLAIMS.md` maps each claim of the paper to the
-step and the log that support it. Steps 20 and 30 also read the repository of
-Ref. [1] (https://github.com/taksagawa/Paper2026, commit a917166), cloned into
-`order-intervention/Paper2026`.
+The scripts need R (version 4.2.0 was used) and the R package `jsonlite`.
+`Rscript paper/compare_tables.R FILE.tsv ...` compares a rebuilt table with the
+committed one. The self-tests of the scripts run with
 
-The GPU computations (RunPod, A100) are stored in `correction/data/`, with the
-md5 of the code that ran them; step 01 compares that code with
-`order-intervention/`.
+```
+cd pca24
+for f in R/*.R paper/*.R; do grep -q -- --selftest "$f" && Rscript "$f" --selftest; done
+```
+
+`pca24/README.md` describes the inputs, the steps, the checks and the output
+files.
+
+## The GPU computations
+
+Three sets of values were recomputed on GPUs (RunPod) for this paper, each
+with a short patch to a script of the repository of Ref. [2], and are stored
+here:
+
+- `pca24/delta1/`: Δ_block of the five autoregressive models in setting 1,
+  with the values of all 24 arrangements
+  (`pca24/blkord_perms.patch` on `order-intervention/block_order_pll.py`).
+- `pca24/arlogp_run/`: the log-probabilities of the 24 arrangements of the
+  same models and setting (`pca24/arlogp/blkord_logp.patch`, on top of the
+  first patch).
+- `pca24/sigblk_run/`: the token log-probabilities of the three masked
+  language models for the 24 arrangements (`pca24/sigblk/sigfb_tokens.patch`,
+  option `--save-tokens` of `order-intervention/block_sigma_fb.py`).
+
+The other values of the masked language models and the values of settings 2A
+and 2B are the stored values of Ref. [2] in `correction/data/`
+(`pca24/sources.tsv`).
 
 ## Layout
 
 ```
-correction/
-  README.md              steps, data and the sections they support
-  CLAIMS.md              claims of the paper, their evidence and the terms
-  run_all.sh             runs every step and writes logs/STATUS.txt
-  check_english.py       checks the English of the paper sources
-  check_terms.py         checks the term table in CLAIMS.md
-paper_v2/
-  elsarticle-template-num-names.tex   source of the paper (version 3)
-  refs.bib                            bibliography
-order-intervention/
-  block_order_pll.py     block-level quantity over all arrangements
-  block_sigma_fb.py      sigma of a masked language model
-  merge_blkord.py        midrank, causal share and comparisons
-  retok_regression.py    mismatch with the tokenizer output
+pca24/
+  README.md              inputs, steps, checks and output files
+  sources.tsv            the stored values that the analysis reads
+  blkord_perms.patch     saves the values of all 24 arrangements
+  R/                     one R script per analysis step
+  out/                   the output tables and the records of the runs
+  delta1/                values recomputed on GPUs (see above)
+  arlogp_run/            values recomputed on GPUs (see above)
+  sigblk_run/            values recomputed on GPUs (see above)
+  runpod/                runs that made delta1/
+  arlogp/                runs that made arlogp_run/
+  sigblk/                runs that made sigblk_run/
+  paper/                 the LaTeX sources and the checks of the paper
 ```
+
+In `pca24/paper/`, `main.tex` and `sec_*.tex` are the sources of the paper.
+`outline.md` (claims and their evidence), `glossary.md` (the terms of the
+paper) and `revisions.md` (corrections of quoted numbers) are the authors'
+working files, in Japanese; `check_paper.R` reads them. `sync_overleaf.sh`
+is a helper with which the authors send the LaTeX files to their Overleaf
+project.
+
+## The rest of this repository
+
+`correction/`, `order-intervention/`, `paper/`, `paper_v2/`, `paper_v4/` and
+`bert-affinity/` come from the repository of Ref. [2]
+(https://github.com/tagtag/sigma-order). They are here because the corpora and
+the stored values that this paper reads are in `correction/data/` and
+`order-intervention/`. The description of that repository is in
+`README_sigma-order.md`; its code and data are archived on Zenodo
+(https://doi.org/10.5281/zenodo.24975472).
+
+## References
+
+1. T. Sagawa, Stochastic thermodynamics for autoregressive generative models:
+   a non-Markovian perspective, PRX Intelligence 1, 023013 (2026).
+2. Y.-H. Taguchi, The block-level entropy production of language models:
+   tokenization dependence and a comparison with masked diffusion models,
+   arXiv:2611.23049, version 4 (2026).
 
 ## Licence
 

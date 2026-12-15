@@ -5,6 +5,7 @@
 #
 #   1. glossary              paper/glossary.md itself (check_glossary.R)
 #   2. wording               banned wordings in paper/outline.md, revisions.md (Japanese)
+#                            and in the English READMEs (pca24/README.md and the README at the top of the repository)
 #                            and paper/sec_*.tex (English) (check_terms.R)
 #   3. tables                no analysis step is STALE or NO STAMP (check_fresh.R)
 #   4. numbers               paper/numbers.tex and the others are what the spec and the
@@ -110,7 +111,9 @@ run_paper_checks <- function(R, final = FALSE) {
   g <- read_glossary(readLines(file.path(paper, "glossary.md"), encoding = "UTF-8", warn = FALSE))
   E$glossary <- check_glossary(g)
   gl <- glossary_lists(g); texs <- tex_files(paper)
-  E$wording <- unlist(lapply(c(file.path(paper, c("outline.md", "revisions.md")), texs), check_file, gl = gl))
+  readmes <- c(file.path(R$pca24, "README.md"), file.path(dirname(R$pca24), "README.md"))   # the English READMEs, read by more people than the paper
+  E$wording <- c(unlist(lapply(c(file.path(paper, c("outline.md", "revisions.md")), texs), check_file, gl = gl)),
+                 unlist(lapply(readmes[file.exists(readmes)], check_file, gl = gl, lang = "en")))
   st <- check_all(R); E$tables <- unlist(lapply(names(st), function(s) if (st[[s]]$status %in% c("STALE", "NO STAMP"))
     sprintf("step %s is %s: %s", s, st[[s]]$status, paste(st[[s]]$reasons, collapse = "; "))))
   o <- capture.output(rc <- run_make(R, check = TRUE)); E$numbers <- if (rc != 0) o[nzchar(o)] else character()
