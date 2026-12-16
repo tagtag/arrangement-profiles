@@ -1,6 +1,5 @@
-pca24_sigblk_check.R   2026-12-07 14:54:18   host fe1 
-repository: /user1/scl9/tag/LLM/sigma-order-pca24 
-results: /user1/scl9/tag/LLM/sigma-order-pca24/pca24/sigblk_run 
+pca24_sigblk_check.R   2026-12-16 13:50:48   host cs03 
+results: pca24/sigblk_run 
 
 parts_add_up     parts_n5     parts_n4     parts_n2    read_sums   seam_found 
         TRUE         TRUE         TRUE         TRUE         TRUE         TRUE 

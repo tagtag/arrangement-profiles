@@ -215,7 +215,7 @@ main_sigblk_check <- function() {
   models <- strsplit(arg("--models", paste(names(MODEL_ROW), collapse = ",")), ",")[[1]]
   dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
   sink(file.path(outdir, "check.txt"), split = TRUE)
-  cat("pca24_sigblk_check.R  ", format(Sys.time()), "  host", Sys.info()[["nodename"]], "\nrepository:", REPO, "\nresults:", dir, "\n\n")
+  cat("pca24_sigblk_check.R  ", format(Sys.time()), "  host", Sys.info()[["nodename"]], "\nresults:", sub(paste0(normalizePath(REPO), "/"), "", normalizePath(dir), fixed = TRUE), "\n\n")
   selftest_sigblk()
   mf <- file.path(dir, "MD5SUMS_results.txt")
   if (file.exists(mf)) {

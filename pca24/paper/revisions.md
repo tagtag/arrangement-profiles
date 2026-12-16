@@ -49,6 +49,20 @@
 主張への影響：なし。
 
 
+## R3　2026-12-16　ログに書くパスを、リポジトリからの相対パスにした
+
+何をしたか：
+
+- 11のスクリプト（`pca24_arlogp.R`、`pca24_check_delta1.R`、`pca24_cyclic.R`、`pca24_cyclic_dirs.R`、`pca24_identities.R`、`pca24_meanlogp.R`、`pca24_overlap.R`、`pca24_sigblk_check.R`、`pca24_sigblk_decomp.R`、`pca24_sigma_direction.R`、`pca24_sigma_l2r_r2l.R`）で、ログに書く入力のパスをリポジトリからの相対パスにし、リポジトリの絶対パスの行を消した。ログに計算機のホームのパスが残り、匿名の補足資料に入れられなかったため。
+- この11のステップを `Rscript paper/run_step.R stale` で走らせ直した（化研 fe1）。
+
+何が変わったか：出力の表はすべてバイト単位で変わらない。変わったのはログ（`log.txt`、`check.txt`、`decomp_log.txt`、`check_delta1.txt`）、PDF の図（作成日時）、記録（`out/STAMPS/`）と、`paper/numbers.tex` の注釈のうち、数を読む5つのログの md5 の行だけ。数は変わらない（`paper/numbers_values.tsv` は同じ）。
+
+引用の直し：なし。
+
+主張への影響：なし。方法の節で、これらのスクリプトの checksum を記録している段落は、変わったのがログに書く行だけであることを確かめて印を付け替えた（下の「段落の印の付け替え」）。
+
+
 ## 段落の印の付け替え
 
 読み直して文がまだ正しいことを確かめたあと、paper/stamp.R で付け替えた印（日付、段落、主張や出典、前 → 後、メモ）。
@@ -58,3 +72,12 @@
 - 2026-12-14 sec_methods.tex:155–182：src R/pca24_identities.R algebra_rows @4ff8fec2 → @8ab2af4d（pca24_identities.R algebra_rows gained the single-shuffle check of Section 4 (claim D3); the paragraphs are unchanged）
 - 2026-12-14 sec_methods.tex:184–199：src R/pca24_identities.R algebra_rows @4ff8fec2 → @8ab2af4d（pca24_identities.R algebra_rows gained the single-shuffle check of Section 4 (claim D3); the paragraphs are unchanged）
 - 2026-12-14 sec_methods.tex:377–392：src R/pca24_identities.R algebra_rows @4ff8fec2 → @8ab2af4d（pca24_identities.R algebra_rows gained the single-shuffle check of Section 4 (claim D3); the paragraphs are unchanged）
+- 2026-12-16 sec_methods.tex:78–88：src R/pca24_arlogp.R main_ar @54f9360a → @d6781777（the scripts write paths relative to the repository into their logs (R3); the paragraph is unchanged）
+- 2026-12-16 sec_methods.tex:230–244：src R/pca24_sigma_direction.R - @97e3eda5 → @5b43bb62（the scripts write paths relative to the repository into their logs (R3); the paragraph is unchanged）
+- 2026-12-16 sec_methods.tex:246–268：src R/pca24_sigma_direction.R - @97e3eda5 → @5b43bb62（the scripts write paths relative to the repository into their logs (R3); the paragraph is unchanged）
+- 2026-12-16 sec_methods.tex:297–308：src R/pca24_sigma_direction.R - @97e3eda5 → @5b43bb62（the scripts write paths relative to the repository into their logs (R3); the paragraph is unchanged）
+- 2026-12-16 sec_methods.tex:310–317：src R/pca24_sigma_direction.R - @97e3eda5 → @5b43bb62（the scripts write paths relative to the repository into their logs (R3); the paragraph is unchanged）
+- 2026-12-16 sec_methods.tex:339–346：src R/pca24_cyclic.R - @3e0d6874 → @f856668b（the scripts write paths relative to the repository into their logs (R3); the paragraph is unchanged）
+- 2026-12-16 sec_methods.tex:361–375：src R/pca24_meanlogp.R - @12140c37 → @34d0d9af（the scripts write paths relative to the repository into their logs (R3); the paragraph is unchanged）
+- 2026-12-16 sec_methods.tex:516–528：src R/pca24_sigma_direction.R - @97e3eda5 → @5b43bb62（the scripts write paths relative to the repository into their logs (R3); the paragraph is unchanged）
+- 2026-12-16 sec_appendix.tex:5–8：src R/pca24_overlap.R - @d4805ec1 → @921c5b5a（the scripts write paths relative to the repository into their logs (R3); the paragraph is unchanged）

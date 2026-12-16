@@ -1,12 +1,12 @@
 #step	sigma_l2r_r2l
-#date	2026-12-07 14:52:59 JST
-#host	fe1
-#commit	ebb17e4
+#date	2026-12-16 13:49:18 JST
+#host	cs03
+#commit	f218b3e
 #R	R version 4.2.0 (2022-04-22)
 #command	Rscript R/pca24_sigma_l2r_r2l.R --vectors out --out out/sigma_l2r_r2l
 kind	path	md5
-script	pca24/R/pca24_sigma_l2r_r2l.R	5c204531a95092e8d4fa7716e8de3ea5
-script	pca24/R/pca24_sigma_direction.R	45959550dd05cb6419d66384afaa859d
+script	pca24/R/pca24_sigma_l2r_r2l.R	439eac1ce4a3e625fcd70812e18d381b
+script	pca24/R/pca24_sigma_direction.R	f71f5a639fdd0c1c626e214db28e02d5
 script	pca24/R/pca24_run.R	8089d7de20e32f74d278394b8cb75287
 input	correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__graphcorpus_gpt__0-4.json	b35f87bd5070b32f8132bcfc1be69b80
 input	correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__graphcorpus_gpt__1-4.json	e79d71cf803ab8bafd66a53b7b029077
@@ -84,5 +84,5 @@ input	pca24/out/sigma_LLaDA/vectors.tsv.gz	gz:e1f2368042008803f9fc7b0310f5e1e5
 input	pca24/out/sigma_bert-base/vectors.tsv.gz	gz:83df96a6aa34716ecf6ead85bfa35db4
 input	pca24/out/sigma_iLLaDA/vectors.tsv.gz	gz:22a82a75087bb2885402357e5ef02ce9
 output	pca24/out/sigma_l2r_r2l/direction_effects.tsv	2cd6fb9af8e57760b925ff97cc3d5bb7
-output	pca24/out/sigma_l2r_r2l/direction_effects_A.pdf	904e12876919478eb64c0c585a1d9e07
-output	pca24/out/sigma_l2r_r2l/log.txt	cdc75b7adf2d962a1980fafa3cc10af3
+output	pca24/out/sigma_l2r_r2l/direction_effects_A.pdf	aa606e83def0a90c1c66732e01a0fed6
+output	pca24/out/sigma_l2r_r2l/log.txt	556035fe18f1fcf76e93f7c031a8555d

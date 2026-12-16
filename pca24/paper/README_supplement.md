@@ -15,7 +15,6 @@ pca24/                the analysis: R scripts, records of the runs, output
                       tables and the values recomputed on GPUs
 correction/data/      stored values and corpora of Ref. [2] that the analysis reads
 order-intervention/   stored values and corpora of Ref. [2] that the analysis reads
-anonymized_logs/      logs of the runs, with the paths of the machine replaced
 ```
 
 `pca24/README.md` describes the inputs, the steps, the recomputations on GPUs,
@@ -52,15 +51,12 @@ for f in R/*.R paper/*.R; do grep -q -- --selftest "$f" && Rscript "$f" --selfte
 
 - The PDF figures that the steps draw under `pca24/out/`. The paper has no
   figures; they are left out to keep this archive under the size limit of the
-  supplementary material, and the scripts draw them again.
-- The logs under `pca24/out/` that print the paths of the machine on which
-  they ran. They are in `anonymized_logs/`, under the same paths, with the top
-  of the repository replaced by `<repo>` and the home folder by `~`.
-- Because of these two changes, `paper/check_fresh.R` shows the steps that
-  wrote these files as UNCHECKED: these files are absent, and the files that
-  are here have the md5 of the record. `paper/make_numbers.R` then writes the
-  same `paper/numbers.tex` as the one here, except for its status line, which
-  says `unchecked here` instead of `fresh`.
+  supplementary material, and the scripts draw them again. Because of this,
+  `paper/check_fresh.R` shows the steps that draw them as UNCHECKED: the
+  figures are absent, and the files that are here have the md5 of the record.
+  `paper/make_numbers.R` then writes the same `paper/numbers.tex` as the one
+  here, except for its status line, which says `unchecked here` instead of
+  `fresh`.
 - The files that name the authors: the LaTeX source of the version with the
   names (`main.tex`) and its back matter (`sec_backmatter.tex`), the licence
   file and the README at the top of the repository.

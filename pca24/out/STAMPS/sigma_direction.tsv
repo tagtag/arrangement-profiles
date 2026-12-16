@@ -1,11 +1,11 @@
 #step	sigma_direction
-#date	2026-12-07 14:52:46 JST
-#host	fe1
-#commit	ebb17e4
+#date	2026-12-16 13:49:01 JST
+#host	cs03
+#commit	f218b3e
 #R	R version 4.2.0 (2022-04-22)
 #command	Rscript R/pca24_sigma_direction.R --in out --out out/sigma_direction
 kind	path	md5
-script	pca24/R/pca24_sigma_direction.R	45959550dd05cb6419d66384afaa859d
+script	pca24/R/pca24_sigma_direction.R	f71f5a639fdd0c1c626e214db28e02d5
 script	pca24/R/pca24_run.R	8089d7de20e32f74d278394b8cb75287
 input	correction/data/inputs/corpus_accepted.jsonl	a6db53c048e8dab186c02718b1b946c5
 input	correction/data/inputs/corpus_accepted_gpt.jsonl	d0217ea07eabf2aba1e38edcc810aefc
@@ -37,14 +37,14 @@ input	pca24/out/delta_l2r_iLLaDA/vectors.tsv.gz	gz:8fb82111736b3c6f8c97ee2aa586c
 input	pca24/out/sigma_LLaDA/vectors.tsv.gz	gz:e1f2368042008803f9fc7b0310f5e1e5
 input	pca24/out/sigma_bert-base/vectors.tsv.gz	gz:83df96a6aa34716ecf6ead85bfa35db4
 input	pca24/out/sigma_iLLaDA/vectors.tsv.gz	gz:22a82a75087bb2885402357e5ef02ce9
-output	pca24/out/sigma_direction/first_order_tables.pdf	01a2bcbd91b48b1361a53bef5c5f2a92
+output	pca24/out/sigma_direction/first_order_tables.pdf	54bdee240792d84c63e1e245da35d04c
 output	pca24/out/sigma_direction/first_order_tables.tsv	438751d5120f291a4782a0accf8d4877
 output	pca24/out/sigma_direction/holdout.tsv	06a73f9fc9ddebb5f0a077d1aba0639f
 output	pca24/out/sigma_direction/isotypic.tsv	f2e6cdb5c83af922af9895ad74d609e9
 output	pca24/out/sigma_direction/length_control.tsv	7d7dfeac93d78e149570aba57c35e4a9
-output	pca24/out/sigma_direction/log.txt	00e96c6eeeaa54a85cdffb4b98433461
+output	pca24/out/sigma_direction/log.txt	b4256306dc29e0cd23914dd7cffdb963
 output	pca24/out/sigma_direction/poly_coef.tsv	10d5a2312021f3011bbef0c4152df54e
-output	pca24/out/sigma_direction/sentence_edge_effects.pdf	2b00870b5d97af6851eaed6693ef8186
+output	pca24/out/sigma_direction/sentence_edge_effects.pdf	bf23f82ec544ae6b123f1ba5276927af
 output	pca24/out/sigma_direction/sentence_effects.tsv	2a831fa2e24d5a7f7ecd6cb517dd4054
 output	pca24/out/sigma_direction/sentence_words.tsv	0cde09b52e7eb66fef4ef8202a92d61d
 output	pca24/out/sigma_direction/sym_anti.tsv	0356a94767648742c2265ba9674b7959

@@ -50,7 +50,7 @@ read_recs <- function(files) {
 }
 
 out <- c(sprintf("# pca24_check_delta1.R  %s  host %s", format(Sys.time()), Sys.info()[["nodename"]]),
-         sprintf("# recomputed: %s", file.path(D1, "results")),
+         sprintf("# recomputed: %s", sub(paste0(normalizePath(REPO), "/"), "", normalizePath(file.path(D1, "results")), fixed = TRUE)),
          "model               corpus           n_new/expected  stored  matched  T_equal  max|dW|    median|dW|  max|dSD|   midrank_differs  verdict")
 allok <- TRUE; nbad <- 0
 TOL <- 1e-3   # per token; float32 on CPU vs A100 is expected near 1e-5

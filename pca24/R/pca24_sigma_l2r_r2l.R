@@ -140,7 +140,7 @@ main_l2r <- function() {
   rows <- strsplit(arg("--rows", "sigma_LLaDA,sigma_iLLaDA,sigma_bert-base"), ",")[[1]]
   dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
   sink(file.path(outdir, "log.txt"), split = TRUE)
-  cat("pca24_sigma_l2r_r2l.R  ", format(Sys.time()), "\nrepository:", REPO, "\n\n")
+  cat("pca24_sigma_l2r_r2l.R  ", format(Sys.time()), "\n\n")
   selftest_dirs()
   src <- read_sources(); meta <- build_meta(); tabs <- list()
   for (row in rows) {

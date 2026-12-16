@@ -1,5 +1,4 @@
-pca24_sigma_l2r_r2l.R   2026-12-07 14:52:52 
-repository: /user1/scl9/tag/LLM/sigma-order-pca24 
+pca24_sigma_l2r_r2l.R   2026-12-16 13:49:09 
 
 ends_identity  fml_identity mean_identity   planted_l2r planted_r2l_0 
          TRUE          TRUE          TRUE          TRUE          TRUE 

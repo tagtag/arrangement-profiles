@@ -8,7 +8,7 @@
 #   bash pca24/paper/make_supplement.sh --selftest
 #
 # Writes OUTDIR/supplementary_material.zip and, beside it, OUTDIR/supplementary_material.txt
-# (the commit, the size and md5 of the ZIP, and what was left out or moved).  The .txt is
+# (the commit, the size and md5 of the ZIP, and what was left out).  The .txt is
 # not put in the ZIP: the commit would point to the repository.
 #
 # The ZIP holds one folder, supplementary_material/, with
@@ -17,14 +17,13 @@
 #                      DROP below and the PDF figures under out/ (not in the paper; size);
 #                      the LaTeX sources and refs.bib without their comments ('%' kept)
 #   correction/ ...    the inputs outside pca24/ that the records out/STAMPS/*.tsv list
-#   anonymized_logs/   the files under pca24/out/ that print the paths of the machine,
-#                      under the same paths, with the repository -> <repo> and $HOME -> ~
 # Nothing is written if a check fails:
 #   1 nothing under pca24/ differs from HEAD; every recorded input outside pca24/ exists
-#   2 every file that a record lists is in the copy, except the PDFs and the moved logs
+#   2 every file that a record lists is in the copy, except the PDFs
 #   3 no string that could name the authors or the machine is left, in the contents
-#     (also inside .gz files) or in the file names: FORBIDDEN_CS, FORBIDDEN_CI, the word
-#     ICR, Japanese characters, and "taguchi" except in the citation of the earlier paper
+#     (also inside .gz files) or in the file names: FORBIDDEN_CS, FORBIDDEN_CI, the paths of
+#     the repository and of the home folder, the word ICR, Japanese characters, and
+#     "taguchi" except in the citation of the earlier paper
 #   4 Rscript paper/check_fresh.R in the copy: no step STALE or NO STAMP
 #   5 Rscript paper/make_numbers.R in the copy writes numbers.tex as committed except its
 #     status line, which says "unchecked here", and numbers_values.tsv and claims_fp.tsv
@@ -112,15 +111,8 @@ build() {
   ( cd "$S" && find pca24/out -type f -name '*.pdf' | sort ) > "$W/pdfs.txt"
   ( cd "$S" && xargs -r rm -f < "$W/pdfs.txt" )
   echo "   left out: ${#dropped[@]} files of DROP, $(wc -l < "$W/pdfs.txt") PDFs under out/"
-  # the logs that print the paths of the machine
-  ( cd "$S" && { LC_ALL=C grep -r -l -I -F -e /user1/ -e /scl9/ -e "$TOP" -e "$HOME/" pca24/out || true; } | sort ) > "$W/moved.txt"
-  local home_p; home_p=$(cd "$HOME" && pwd -P)
-  while IFS= read -r f; do
-    mkdir -p "$S/anonymized_logs/$(dirname "$f")"
-    sed -e "s#$TOP#<repo>#g" -e "s#$home_p#~#g" -e "s#$HOME#~#g" "$S/$f" > "$S/anonymized_logs/$f"
-    rm -f "$S/$f"
-  done < "$W/moved.txt"
-  echo "   moved to anonymized_logs/: $(wc -l < "$W/moved.txt") files"
+  # the paths of this machine must not be left anywhere (check 3)
+  FORBIDDEN_CS+=("$TOP" "$HOME/" "$(cd "$HOME" && pwd -P)/")
   ( cd "$S/pca24" && for g in $STRIP_TEX_GLOB; do if [ -f "$g" ]; then strip_tex "$g"; fi; done )
   if [ -f "$S/pca24/$STRIP_BIB" ]; then strip_bib "$S/pca24/$STRIP_BIB"; fi
   ( cd "$S/pca24" && for g in $STRIP_TEX_GLOB $STRIP_BIB; do if [ -f "$g" ]; then md5sum "$g"; fi; done ) > "$W/stripped_md5.txt"
@@ -135,10 +127,10 @@ build() {
   echo "   copied: $n recorded inputs outside pca24/"
   # check 2
   cut -f2 "$rec" | sort -u | while IFS= read -r f; do [ -e "$S/$f" ] || echo "$f"; done > "$W/absent.txt"
-  sort -u "$W/pdfs.txt" "$W/moved.txt" > "$W/expected_absent.txt"
+  sort -u "$W/pdfs.txt" > "$W/expected_absent.txt"
   comm -23 "$W/absent.txt" "$W/expected_absent.txt" > "$W/bad_absent.txt"
   [ ! -s "$W/bad_absent.txt" ] || { head "$W/bad_absent.txt"; die "recorded files missing from the copy (check 2)"; }
-  echo "== check 2: every recorded file is in the copy, except $(wc -l < "$W/absent.txt") files: the PDFs and the moved logs"
+  echo "== check 2: every recorded file is in the copy, except $(wc -l < "$W/absent.txt") PDFs"
   # check 3
   mkdir -p "$W/scan"; scan "$S" "$W/scan" > "$W/hits.txt"
   [ ! -s "$W/hits.txt" ] || { head -20 "$W/hits.txt"; die "$(wc -l < "$W/hits.txt") line(s) that could name the authors (check 3)"; }
@@ -213,7 +205,6 @@ build() {
     echo "check 7    $tex"
     echo "left out (DROP):"; printf '  pca24/%s\n' "${dropped[@]}"
     echo "left out (PDF figures):"; sed 's/^/  /' "$W/pdfs.txt"
-    echo "moved to anonymized_logs/ (paths replaced):"; sed 's/^/  /' "$W/moved.txt"
     echo "LaTeX sources and refs.bib without comments (md5):"; sed 's/^/  /' "$W/stripped_md5.txt"
   } > "$OUT/$NAME.txt"
   echo "== check 8: $(awk -v s="$size" 'BEGIN{printf "%.1f MB", s/1e6}') (limit $(awk -v s="$LIMIT" 'BEGIN{printf "%.0f MB", s/1e6}'))"
@@ -239,7 +230,7 @@ selftest() {
     printf 'GPU の手順\n' > "$R/pca24/runpod/README_runpod.txt"
     printf 'a\tb\n1\t2\n' > "$R/pca24/out/s1/t.tsv"
     printf '%%PDF-1.4 fake\n' > "$R/pca24/out/s1/fig.pdf"
-    printf 'read %s/pca24/out/s1/t.tsv and %s/data/x\n' "$R" "$HOME" > "$R/pca24/out/s1/log.txt"
+    printf 'read pca24/out/s1/t.tsv\n' > "$R/pca24/out/s1/log.txt"
     printf '{"x": 1}\n' > "$R/correction/data/x.json"
     printf 'v\n' | gzip > "$R/pca24/out/s1/v.tsv.gz"
     printf '#step\ts1\nkind\tpath\tmd5\nscript\tpca24/paper/main_tmlr.tex\tx\ninput\tcorrection/data/x.json\tx\noutput\tpca24/out/s1/t.tsv\tx\noutput\tpca24/out/s1/fig.pdf\tx\noutput\tpca24/out/s1/log.txt\tx\noutput\tpca24/out/s1/v.tsv.gz\tx\n' > "$R/pca24/out/STAMPS/s1.tsv"
@@ -256,8 +247,7 @@ selftest() {
     [ -f "$s/README.md" ] && [ ! -e "$s/pca24/paper/main.tex" ] && [ ! -e "$s/pca24/paper/outline.md" ] &&
     [ ! -e "$s/pca24/paper/make_supplement.sh" ] && [ ! -e "$s/pca24/paper/README_supplement.md" ] &&
     [ ! -e "$s/pca24/runpod/README_runpod.txt" ] && [ ! -e "$s/pca24/out/s1/fig.pdf" ] &&
-    [ ! -e "$s/pca24/out/s1/log.txt" ] && [ -f "$s/correction/data/x.json" ] && [ -f "$s/pca24/out/s1/t.tsv" ] &&
-    grep -q '^read <repo>/pca24/out/s1/t.tsv and ~/data/x$' "$s/anonymized_logs/pca24/out/s1/log.txt" &&
+    [ -f "$s/pca24/out/s1/log.txt" ] && [ -f "$s/correction/data/x.json" ] && [ -f "$s/pca24/out/s1/t.tsv" ] &&
     [ "$(sed -n 1p "$s/pca24/paper/main_tmlr.tex")" = "%" ] && [ "$(sed -n 2p "$s/pca24/paper/main_tmlr.tex")" = '\title{T} %' ] &&
     [ "$(sed -n 3p "$s/pca24/paper/main_tmlr.tex")" = 'Fifty\% of the texts\citep{taguchi2026}. %' ] &&
     ! grep -q '^%' "$s/pca24/paper/refs.bib" && grep -q 'a%20b' "$s/pca24/paper/refs.bib" &&
@@ -274,6 +264,10 @@ selftest() {
   t "a name inside a .gz file stops it" gz
   ja() { mk_repo; printf '注\n' >> "$R/pca24/out/s1/t.tsv"; commit_all; ! run "$T/o" && grep -q 'Japanese' "$T/out.txt"; }
   t "Japanese characters in a kept file stop it" ja
+  repo_path() { mk_repo; printf 'in: %s/pca24/out\n' "$R" >> "$R/pca24/out/s1/log.txt"; commit_all; ! run "$T/o" && grep -q 'check 3' "$T/out.txt"; }
+  t "the path of the repository in a kept file stops it" repo_path
+  home_path() { mk_repo; printf 'cache %s/.cache\n' "$HOME" >> "$R/pca24/out/s1/log.txt"; commit_all; ! run "$T/o" && grep -q 'check 3' "$T/out.txt"; }
+  t "the path of the home folder in a kept file stops it" home_path
   icr() { mk_repo; printf 'run on ICR\n' >> "$R/pca24/out/s1/t.tsv"; commit_all; ! run "$T/o" && grep -q 'check 3' "$T/out.txt"; }
   t "the word ICR stops it" icr
   fname() { mk_repo; printf 'x\n' > "$R/pca24/out/s1/kyoto.tsv"; commit_all; ! run "$T/o" && grep -q 'file names' "$T/out.txt"; }

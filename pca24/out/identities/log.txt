@@ -1,5 +1,4 @@
-pca24_identities.R   2026-12-15 11:21:47 
-repository: /user1/scl9/tag/LLM/sigma-order-pca24 
+pca24_identities.R   2026-12-16 14:00:24 
 
          algebra_all_ok                 dims_12             data_all_ok 
                    TRUE                    TRUE                    TRUE 
@@ -39,7 +38,7 @@ selftest OK
   correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus_gpt__2-4.json  md5 8ae7afb6d9aceefffff44156148c7cbb  records 40  prefix_space TRUE
   correction/data/runpod_prefix/results_sigma/sigfb_LLaDA-8B-Base__graphcorpus_gpt__3-4.json  md5 70ed2a91390281242fd961b0054b9bdb  records 39  prefix_space TRUE
   check: max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00;  text of 1847 records identical to the corpus files
-  PCA input: /user1/scl9/tag/LLM/sigma-order-pca24/pca24/out/delta_l2r_LLaDA/vectors.tsv.gz  md5 72da371b23b94e2cc1afcff41cf4d41b 
+  PCA input: pca24/out/delta_l2r_LLaDA/vectors.tsv.gz  md5 72da371b23b94e2cc1afcff41cf4d41b 
 
 == sigma_iLLaDA 
   correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__Fable5__0-2.json  md5 05e3d5362f4e17dceda54e95d767ea3c  records 100  prefix_space TRUE
@@ -57,7 +56,7 @@ selftest OK
   correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__graphcorpus_gpt__0-2.json  md5 c2ecedc7bd2f885fcb520f080a30064d  records 80  prefix_space TRUE
   correction/data/runpod_illada/results_sigma/sigfb_iLLaDA-8B-Base__graphcorpus_gpt__1-2.json  md5 aa168645219f620ffce46f7d5e8a5e0f  records 79  prefix_space TRUE
   check: max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00;  text of 1847 records identical to the corpus files
-  PCA input: /user1/scl9/tag/LLM/sigma-order-pca24/pca24/out/delta_l2r_iLLaDA/vectors.tsv.gz  md5 8fb82111736b3c6f8c97ee2aa586caea 
+  PCA input: pca24/out/delta_l2r_iLLaDA/vectors.tsv.gz  md5 8fb82111736b3c6f8c97ee2aa586caea 
 
 == sigma_bert-base 
   correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__graphcorpus_gpt__0-4.json  md5 b35f87bd5070b32f8132bcfc1be69b80  records 40  prefix_space NA
@@ -82,7 +81,7 @@ selftest OK
   order-intervention/results_sigfb/sigfb_bert-base-uncased__Gemini31__0-1.json  md5 9a23a56062a260902e7d1d2cade657d0  records 200  prefix_space NA
   order-intervention/results_sigfb/sigfb_bert-base-uncased__Opus46__0-1.json  md5 e3adfeb20b9fe87790d5dddee72241c2  records 200  prefix_space NA
   check: max |(ll_l2r - ll_r2l)/T - sigma_fb| 0.00e+00;  text of 1847 records identical to the corpus files
-  PCA input: /user1/scl9/tag/LLM/sigma-order-pca24/pca24/out/delta_l2r_bert-base/vectors.tsv.gz  md5 b3a23a1d6f4070a8482241abdd16e7f2 
+  PCA input: pca24/out/delta_l2r_bert-base/vectors.tsv.gz  md5 b3a23a1d6f4070a8482241abdd16e7f2 
                                                                                                    check        part          source    n        value   limit   ok
                                                                                                dimension         m_s               -   NA 1.200000e+01 1.2e+01 TRUE
                                                                                 symmetric and idempotent         m_s               -   NA 0.000000e+00 1.0e-12 TRUE

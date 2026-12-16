@@ -146,7 +146,7 @@ main_mlp <- function() {
   folds <- as.integer(arg("--folds", 10)); reps <- as.integer(arg("--reps", 5)); seed <- as.integer(arg("--seed", 1))
   dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
   sink(file.path(outdir, "log.txt"), split = TRUE)
-  cat("pca24_meanlogp.R  ", format(Sys.time()), "  folds", folds, " reps", reps, " seed", seed, "\nrepository:", REPO, "\n\n")
+  cat("pca24_meanlogp.R  ", format(Sys.time()), "  folds", folds, " reps", reps, " seed", seed, "\n\n")
   selftest(); selftest_mlp()
   src <- read_sources(); meta <- build_meta(); iso <- poly <- adj <- list(); det <- list()
   for (m in names(ROWS)) {

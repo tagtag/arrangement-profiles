@@ -87,7 +87,7 @@ main_cd <- function() {
   outdir <- arg("--out", file.path(PCA24, "out", "cyclic_dirs")); B <- as.integer(arg("--B", "2000"))
   dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
   sink(file.path(outdir, "log.txt"), split = TRUE)
-  cat("pca24_cyclic_dirs.R  ", format(Sys.time()), "  B", B, "\nrepository:", REPO, "\n\n"); selftest_cd()
+  cat("pca24_cyclic_dirs.R  ", format(Sys.time()), "  B", B, "\n\n"); selftest_cd()
   src <- read_sources(); meta <- build_meta(); tabs <- list(); difs <- list()
   for (row in ROWS) {
     cat("\n==", row, "\n"); D <- extract_dirs(source_files(src[src$name == row, ]), meta); cat(D$log, sep = "\n")

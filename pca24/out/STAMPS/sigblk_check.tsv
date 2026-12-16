@@ -1,13 +1,13 @@
 #step	sigblk_check
-#date	2026-12-07 14:55:03 JST
-#host	fe1
-#commit	ebb17e4
+#date	2026-12-16 13:51:37 JST
+#host	cs03
+#commit	f218b3e
 #R	R version 4.2.0 (2022-04-22)
 #command	Rscript R/pca24_sigblk_check.R
 kind	path	md5
-script	pca24/R/pca24_sigblk_check.R	d15a47cab24c0e3f47413e3771575872
-script	pca24/R/pca24_sigma_l2r_r2l.R	5c204531a95092e8d4fa7716e8de3ea5
-script	pca24/R/pca24_sigma_direction.R	45959550dd05cb6419d66384afaa859d
+script	pca24/R/pca24_sigblk_check.R	a0db18db7ba6b08930261bdaa4ded7ac
+script	pca24/R/pca24_sigma_l2r_r2l.R	439eac1ce4a3e625fcd70812e18d381b
+script	pca24/R/pca24_sigma_direction.R	f71f5a639fdd0c1c626e214db28e02d5
 script	pca24/R/pca24_run.R	8089d7de20e32f74d278394b8cb75287
 input	correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__graphcorpus_gpt__0-4.json	b35f87bd5070b32f8132bcfc1be69b80
 input	correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__graphcorpus_gpt__1-4.json	e79d71cf803ab8bafd66a53b7b029077
@@ -166,5 +166,5 @@ input	pca24/sigblk_run/results/sigfb_iLLaDA-8B-Base__graphcorpus__2-4.json	c75c0
 input	pca24/sigblk_run/results/sigfb_iLLaDA-8B-Base__graphcorpus__3-4.json	c8b6f43b6dd88f42a3f47a716df79bb4
 input	pca24/sigblk_run/results/sigfb_iLLaDA-8B-Base__graphcorpus_gpt__0-1.json	84afde81fae7d0ef77a9632409b16f93
 output	pca24/out/sigblk/blocks.tsv.gz	gz:142833e1da20fc33e7d1f95663e6a268
-output	pca24/out/sigblk/check.txt	fe6b5d651fadd440e83b4dd31923c662
+output	pca24/out/sigblk/check.txt	3891de0f5b2e43448160922767963d6c
 output	pca24/out/sigblk/compare.tsv	e987d477443c95ee594d572da717c094

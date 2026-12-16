@@ -1,5 +1,4 @@
-pca24_meanlogp.R   2026-12-07 14:53:29   folds 10  reps 5  seed 1 
-repository: /user1/scl9/tag/LLM/sigma-order-pca24 
+pca24_meanlogp.R   2026-12-16 13:49:53   folds 10  reps 5  seed 1 
 
    sum_is_identity         idempotent          symmetric              ranks 
               TRUE               TRUE               TRUE               TRUE 

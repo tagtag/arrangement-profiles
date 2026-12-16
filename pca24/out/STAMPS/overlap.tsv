@@ -1,15 +1,15 @@
 #step	overlap
-#date	2026-12-07 14:55:49 JST
-#host	fe1
-#commit	ebb17e4
+#date	2026-12-16 13:52:27 JST
+#host	cs03
+#commit	f218b3e
 #R	R version 4.2.0 (2022-04-22)
 #command	Rscript R/pca24_overlap.R
 kind	path	md5
-script	pca24/R/pca24_overlap.R	73809258b903d9ec781ec1c5dbfe695d
-script	pca24/R/pca24_arlogp.R	2ac8a78563fe328fcbc96966c74798e8
-script	pca24/R/pca24_meanlogp.R	0ecc223c527c76cf2266a95b5b0bd070
-script	pca24/R/pca24_sigma_l2r_r2l.R	5c204531a95092e8d4fa7716e8de3ea5
-script	pca24/R/pca24_sigma_direction.R	45959550dd05cb6419d66384afaa859d
+script	pca24/R/pca24_overlap.R	da5262787b980a4b0470909fa76ea7ce
+script	pca24/R/pca24_arlogp.R	29d95da8a0b7a5ca974e0fccf5a5dfc8
+script	pca24/R/pca24_meanlogp.R	0cc9f2ca5e03b1e212c87b07b153d972
+script	pca24/R/pca24_sigma_l2r_r2l.R	439eac1ce4a3e625fcd70812e18d381b
+script	pca24/R/pca24_sigma_direction.R	f71f5a639fdd0c1c626e214db28e02d5
 script	pca24/R/pca24_run.R	8089d7de20e32f74d278394b8cb75287
 input	correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__graphcorpus_gpt__0-4.json	b35f87bd5070b32f8132bcfc1be69b80
 input	correction/data/bert_sigfb/results_sigfb_gpt/sigfb_bert-base-uncased__graphcorpus_gpt__1-4.json	e79d71cf803ab8bafd66a53b7b029077
@@ -164,7 +164,7 @@ input	pca24/arlogp_run/results/blkord_gpt2__Gemini31__0-1.json	568dad95e5164922b
 input	pca24/arlogp_run/results/blkord_gpt2__Opus46__0-1.json	3bb72c5bad7f9d28748d51eaceda7459
 input	pca24/arlogp_run/results/blkord_gpt2__graphcorpus__0-1.json	30a35812cb0053a666287e02be2737ae
 input	pca24/arlogp_run/results/blkord_gpt2__graphcorpus_gpt__0-1.json	3222f520dc01dd24aad9b957e5ebc92d
-output	pca24/out/overlap/log.txt	896be83deea35047c0460be373d6abea
+output	pca24/out/overlap/log.txt	295ab042e61ff54c7aea975716f55354
 output	pca24/out/overlap/overlap_effect.tsv	a706d796aacd7bf2b82c9bc9ec5ab1b8
 output	pca24/out/overlap/overlap_per_text.tsv.gz	gz:2480943312e8244a4874537356741315
 output	pca24/out/overlap/versus_lm.tsv	5d1edc4dcdf40b66085a1f84ce6eaa56

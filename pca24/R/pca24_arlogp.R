@@ -107,7 +107,7 @@ main_ar <- function() {
   folds <- as.integer(arg("--folds", 10)); reps <- as.integer(arg("--reps", 5)); seed <- as.integer(arg("--seed", 1))
   dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
   sink(file.path(outdir, "log.txt"), split = TRUE)
-  cat("pca24_arlogp.R  ", format(Sys.time()), "  folds", folds, " reps", reps, " seed", seed, "\nrepository:", REPO, "\nresults:", dir, "\n\n")
+  cat("pca24_arlogp.R  ", format(Sys.time()), "  folds", folds, " reps", reps, " seed", seed, "\nresults:", sub(paste0(normalizePath(REPO), "/"), "", normalizePath(dir), fixed = TRUE), "\n\n")
   selftest(); selftest_mlp(); selftest_ar()
   mf <- file.path(dir, "MD5SUMS_results.txt")
   if (file.exists(mf)) { m <- read.table(mf, stringsAsFactors = FALSE, col.names = c("md5", "file")); got <- unname(tools::md5sum(file.path(dir, m$file)))

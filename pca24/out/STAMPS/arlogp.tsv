@@ -1,14 +1,14 @@
 #step	arlogp
-#date	2026-12-07 14:54:12 JST
-#host	fe1
-#commit	ebb17e4
+#date	2026-12-16 13:50:41 JST
+#host	cs03
+#commit	f218b3e
 #R	R version 4.2.0 (2022-04-22)
 #command	Rscript R/pca24_arlogp.R
 kind	path	md5
-script	pca24/R/pca24_arlogp.R	2ac8a78563fe328fcbc96966c74798e8
-script	pca24/R/pca24_meanlogp.R	0ecc223c527c76cf2266a95b5b0bd070
-script	pca24/R/pca24_sigma_l2r_r2l.R	5c204531a95092e8d4fa7716e8de3ea5
-script	pca24/R/pca24_sigma_direction.R	45959550dd05cb6419d66384afaa859d
+script	pca24/R/pca24_arlogp.R	29d95da8a0b7a5ca974e0fccf5a5dfc8
+script	pca24/R/pca24_meanlogp.R	0cc9f2ca5e03b1e212c87b07b153d972
+script	pca24/R/pca24_sigma_l2r_r2l.R	439eac1ce4a3e625fcd70812e18d381b
+script	pca24/R/pca24_sigma_direction.R	f71f5a639fdd0c1c626e214db28e02d5
 script	pca24/R/pca24_run.R	8089d7de20e32f74d278394b8cb75287
 input	correction/data/inputs/corpus_accepted.jsonl	a6db53c048e8dab186c02718b1b946c5
 input	correction/data/inputs/corpus_accepted_gpt.jsonl	d0217ea07eabf2aba1e38edcc810aefc
@@ -137,15 +137,15 @@ input	pca24/delta1/results/blkord_gpt2__Gemini31__0-1.json	aedfe5c0d126bc938a7dd
 input	pca24/delta1/results/blkord_gpt2__Opus46__0-1.json	66c56a2344f54366605128f1ab17e8d0
 input	pca24/delta1/results/blkord_gpt2__graphcorpus__0-1.json	53488ce7c55bf8d7c6d5a90d8b30c57e
 input	pca24/delta1/results/blkord_gpt2__graphcorpus_gpt__0-1.json	44538eda28e19d5f922a21513f24e299
-output	pca24/out/arlogp/adjacency.pdf	628e44d4d98295634a15bb485983eca7
+output	pca24/out/arlogp/adjacency.pdf	f68f82d0cadbe3c2dc7b777c44b15eff
 output	pca24/out/arlogp/adjacency.tsv	bf5303c32e25fa48f6a12c14b8d64067
 output	pca24/out/arlogp/compare.tsv	0a68fc94a24030cdaf73eb2d034feb0a
-output	pca24/out/arlogp/first_order_tables.pdf	9cc21296e6d82f994c4d3ed8f8599ca3
+output	pca24/out/arlogp/first_order_tables.pdf	8ca2be70270e3252cd0276c5c55d0705
 output	pca24/out/arlogp/first_order_tables.tsv	98099e41c498416c76831712d7eb18bc
 output	pca24/out/arlogp/holdout.tsv	5fc0e33a4b43ba956b233df7a683a5a8
 output	pca24/out/arlogp/isotypic.tsv	f3b718898cc6c41d83b7e79fd8d3ed22
 output	pca24/out/arlogp/length_control.tsv	32efb382eca82c7d8d6d69213926628e
-output	pca24/out/arlogp/log.txt	4354a5661fdeefbfa40679f2b4aab36e
+output	pca24/out/arlogp/log.txt	883ba7c023e368fca4d1868ec04d682d
 output	pca24/out/arlogp/poly_coef.tsv	51f9eba028091170b19363e5429d7054
 output	pca24/out/arlogp/sentence_effects.tsv	b08fde097fa39af165542746343f8f07
 output	pca24/out/arlogp/sentence_words.tsv	07d8bd895cc7d54531a3c5565d1a72c2

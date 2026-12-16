@@ -1,5 +1,5 @@
-pca24_sigma_direction.R   2026-12-07 14:52:28 
-in: /user1/scl9/tag/LLM/sigma-order-pca24/pca24/out  folds: 10  reps: 5  seed: 1 
+pca24_sigma_direction.R   2026-12-16 13:48:42 
+in: pca24/out  folds: 10  reps: 5  seed: 1 
 input md5:
   55024fc0f987425f283a6e4f72c75364  sigma_LLaDA/vectors.tsv.gz
   1aeae9c84723f2094dbee2c25bea60ed  sigma_iLLaDA/vectors.tsv.gz

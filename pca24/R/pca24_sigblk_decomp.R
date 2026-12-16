@@ -181,7 +181,7 @@ main_decomp <- function() {
   outdir <- arg("--out", file.path(PCA24, "out", "sigblk")); bf <- arg("--blocks", file.path(outdir, "blocks.tsv.gz"))
   dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
   sink(file.path(outdir, "decomp_log.txt"), split = TRUE)
-  cat("pca24_sigblk_decomp.R  ", format(Sys.time()), "\nblocks:", bf, " md5", unname(tools::md5sum(bf)), "\n\n")
+  cat("pca24_sigblk_decomp.R  ", format(Sys.time()), "\nblocks:", sub(paste0(normalizePath(REPO), "/"), "", normalizePath(bf), fixed = TRUE), " md5", unname(tools::md5sum(bf)), "\n\n")
   selftest_decomp()
   Ball <- read.delim(gzfile(bf), stringsAsFactors = FALSE)
   models <- intersect(names(MODEL_ROW_D), unique(Ball$model)); tabs <- list(); nts <- list()

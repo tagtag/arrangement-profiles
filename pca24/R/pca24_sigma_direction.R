@@ -307,7 +307,7 @@ main_dir <- function() {
   srcs <- c(intersect(detail, srcs), setdiff(srcs, detail))
   dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
   sink(file.path(outdir, "log.txt"), split = TRUE)
-  cat("pca24_sigma_direction.R  ", format(Sys.time()), "\nin:", normalizePath(indir), " folds:", folds, " reps:", reps, " seed:", seed, "\n")
+  cat("pca24_sigma_direction.R  ", format(Sys.time()), "\nin:", sub(paste0(normalizePath(REPO), "/"), "", normalizePath(indir), fixed = TRUE), " folds:", folds, " reps:", reps, " seed:", seed, "\n")
   cat("input md5:\n"); for (s in srcs) cat(sprintf("  %s  %s/vectors.tsv.gz\n", tools::md5sum(file.path(indir, s, "vectors.tsv.gz")), s)); cat("\n")
   selftest()
   meta <- build_meta()

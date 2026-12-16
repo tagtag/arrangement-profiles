@@ -1,6 +1,5 @@
-pca24_overlap.R   2026-12-07 14:55:38 
-repository: /user1/scl9/tag/LLM/sigma-order-pca24 
-autoregressive results: /user1/scl9/tag/LLM/sigma-order-pca24/pca24/arlogp_run 
+pca24_overlap.R   2026-12-16 13:52:15 
+autoregressive results: pca24/arlogp_run 
 
            words_form            words_stem            short_kept 
                  TRUE                  TRUE                  TRUE 

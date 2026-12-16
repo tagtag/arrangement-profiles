@@ -1,11 +1,11 @@
 #step	cyclic
-#date	2026-12-07 15:34:37 JST
-#host	fe1
-#commit	c5fe053
+#date	2026-12-16 13:48:34 JST
+#host	cs03
+#commit	f218b3e
 #R	R version 4.2.0 (2022-04-22)
 #command	Rscript R/pca24_cyclic.R --in out --out out/cyclic
 kind	path	md5
-script	pca24/R/pca24_cyclic.R	3582f235fcb897842d8342becf18fb0c
+script	pca24/R/pca24_cyclic.R	8174f7e38779f5305187ad83537b5a01
 script	pca24/R/pca24_run.R	8089d7de20e32f74d278394b8cb75287
 input	pca24/out/delta1_Qwen3-4B/vectors.tsv.gz	gz:d4a3f53bf310da3bd072a275364aba49
 input	pca24/out/delta1_gpt2-large/vectors.tsv.gz	gz:b3f295d6bc800f1b71c34c49ebab6b31
@@ -29,7 +29,7 @@ input	pca24/out/sigma_LLaDA/vectors.tsv.gz	gz:e1f2368042008803f9fc7b0310f5e1e5
 input	pca24/out/sigma_bert-base/vectors.tsv.gz	gz:83df96a6aa34716ecf6ead85bfa35db4
 input	pca24/out/sigma_iLLaDA/vectors.tsv.gz	gz:22a82a75087bb2885402357e5ef02ce9
 output	pca24/out/cyclic/cyclic_contrast.tsv	22f060e184c593c8fff9d96ef748cbba
-output	pca24/out/cyclic/log.txt	4c9fbd7d67d125abbcbbbedd875ea312
+output	pca24/out/cyclic/log.txt	d8f70754092d6d090fdad871d5ef20c1
 output	pca24/out/cyclic/pc4.tsv	32b0d3a161d1536841d007c310152196
 output	pca24/out/cyclic/settings.tsv	5aa9825d9da7ded7c267facb4d05fb16
 output	pca24/out/cyclic/settings_spread.tsv	ef5e2439e2324d72017d08fb2d035bbc

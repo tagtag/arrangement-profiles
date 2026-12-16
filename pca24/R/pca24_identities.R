@@ -154,14 +154,14 @@ main_id <- function() {
   pca <- arg("--pca", file.path(PCA24, "out")); outdir <- arg("--out", file.path(PCA24, "out", "identities"))
   dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
   sink(file.path(outdir, "log.txt"), split = TRUE)
-  cat("pca24_identities.R  ", format(Sys.time()), "\nrepository:", REPO, "\n\n"); selftest_id()
+  cat("pca24_identities.R  ", format(Sys.time()), "\n\n"); selftest_id()
   tab <- algebra_rows(); src <- read_sources(); meta <- build_meta()
   for (m in names(ROWS)) {
     cat("\n==", ROWS[[m]], "\n"); D <- extract_dirs(source_files(src[src$name == ROWS[[m]], ]), meta); cat(D$log, sep = "\n")
     o <- order(D$meta$key, method = "radix")
     pf <- file.path(pca, paste0("delta_l2r_", m), "vectors.tsv.gz")
     if (!file.exists(pf)) stop("missing ", pf, " (run the pca step first)")
-    cat("  PCA input:", pf, " md5", md5_gz(pf), "\n")
+    cat("  PCA input:", sub(paste0(normalizePath(REPO), "/"), "", normalizePath(pf), fixed = TRUE), " md5", md5_gz(pf), "\n")
     tab <- rbind(tab, data_rows(ROWS[[m]], D$l2r[o, , drop = FALSE], D$r2l[o, , drop = FALSE], D$meta$key[o], pf))
   }
   write_tsv(tab, file.path(outdir, "identities.tsv"))

@@ -136,7 +136,7 @@ main_cyc <- function() {
   srcs <- srcs[file.exists(file.path(indir, srcs, "vectors.tsv.gz"))]
   dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
   sink(file.path(outdir, "log.txt"), split = TRUE)
-  cat("pca24_cyclic.R  ", format(Sys.time()), "\nin:", normalizePath(indir), " bootstrap:", B, " seed:", seed, "\n")
+  cat("pca24_cyclic.R  ", format(Sys.time()), "\nin:", sub(paste0(normalizePath(REPO), "/"), "", normalizePath(indir), fixed = TRUE), " bootstrap:", B, " seed:", seed, "\n")
   cat("input md5:\n"); for (s in srcs) cat(sprintf("  %s  %s/vectors.tsv.gz\n", tools::md5sum(file.path(indir, s, "vectors.tsv.gz")), s)); cat("\n")
   selftest()
   D <- setNames(lapply(srcs, read_vec, indir = indir), srcs)

@@ -170,7 +170,7 @@ main_ov <- function() {
   skip_ar <- "--skip-ar" %in% a
   dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
   sink(file.path(outdir, "log.txt"), split = TRUE)
-  cat("pca24_overlap.R  ", format(Sys.time()), "\nrepository:", REPO, "\nautoregressive results:", if (skip_ar) "(skipped)" else dir, "\n\n")
+  cat("pca24_overlap.R  ", format(Sys.time()), "\nautoregressive results:", if (skip_ar) "(skipped)" else sub(paste0(normalizePath(REPO), "/"), "", normalizePath(dir), fixed = TRUE), "\n\n")
   selftest_ov()
   meta <- build_meta(); src <- read_sources(); complete <- !skip_ar
   # overlap per text, all 1847 texts, in byte order of the key
