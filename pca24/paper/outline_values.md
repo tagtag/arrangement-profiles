@@ -253,7 +253,7 @@
 | back.data | - | コード、この論文で計算した値、すべての解析の出力ファイル（3節で取り上げない事前の解析を含む）は GitHub のリポジトリに置き、arXiv に出したときに public にし、Zenodo に預ける。私たちと ChatGPT のコーパスと前の論文の値は前の論文の Zenodo v2.1.0（10.5281/zenodo.24975472）[taguchi2026]。沙川のコーパスは https://github.com/taksagawa/Paper2026 |  |
 | app.fw | - | 付録：単語から除いた機能語の一覧（pca24_overlap.R の FUNCTION_WORDS、アルファベット順） |  |
 | anon.ai | - | 匿名の版（main_tmlr.tex）の AI の使い方：back.ai と同じ文。ただしスクリプトの確かめはリポジトリではなく「スクリプトに付いた自己テストと検査」と書く。見出しは Use of AI |  |
-| anon.data | - | 匿名の版の Data availability：コード、この論文で計算した値、すべての解析の出力ファイルは DOI つきの公開リポジトリにあるが、匿名の査読のため引かない。補足資料に著者名を除いて入れる。前の論文のコーパスと値の Zenodo（[taguchi2026]）と沙川のコーパスの GitHub は back.data と同じ |  |
+| anon.data | - | 匿名の版の Data availability：コード、この論文で計算した値、すべての解析の出力ファイルは DOI つきの公開リポジトリにあるが、匿名の査読のため引かない。補足資料に著者名を除いて入れる（解析が描く図は入れない。スクリプトで描き直せる。2026-12-16）。前の論文のコーパスと値の Zenodo（[taguchi2026]）と沙川のコーパスの GitHub は back.data と同じ |  |
 
 ## 未決
 
