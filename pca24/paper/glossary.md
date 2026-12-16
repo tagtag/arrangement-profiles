@@ -23,9 +23,9 @@
 | マスク拡散言語モデル | | masked diffusion language model | 全トークンをマスクした状態から、マスクを外していくことで文章を生成する MLM。LLaDA、iLLaDA | 前の論文 | |
 | トークン列 | | token sequence | トークンの並び | 前の論文 | |
 | コーパス | | corpus | 書かれた文章の集まり | 前の論文 | dataset |
-| 沙川 | | Ref.~[sagawa2026] | 沙川の論文（PRX Intelligence）と公開コード | 前の論文 | |
-| 前の論文 | | Ref.~[taguchi2026]（引用の鍵は要確認） | 私たちの訂正版の論文（arXiv:2611.23049 v4） | 今回（決定） | 前の版；our previous paper, our earlier work |
-| 沙川のコーパス | | the corpora of Ref.~[sagawa2026] | 沙川が公開した5つのコーパス（Opus46、GPT54、GPT56、Gemini31、Fable5）。各100件の因果の文章と100件の非因果の文章 | 前の論文 | 沙川の5コーパス；Sagawa's corpora |
+| 沙川 | | \citet{sagawa2026}（著者名と年、Sagawa (2026)。2026-12-16 に TMLR の書式に合わせて Ref.~[sagawa2026] から変更） | 沙川の論文（PRX Intelligence）と公開コード | 前の論文 | |
+| 前の論文 | | \citet{taguchi2026}（著者名と年、Taguchi (2026)。2026-12-16 に Ref.~[taguchi2026] から変更） | 私たちの訂正版の論文（arXiv:2611.23049 v4） | 今回（決定） | 前の版；our previous paper, our earlier work |
+| 沙川のコーパス | | the corpora of \citet{sagawa2026} | 沙川が公開した5つのコーパス（Opus46、GPT54、GPT56、Gemini31、Fable5）。各100件の因果の文章と100件の非因果の文章 | 前の論文 | 沙川の5コーパス；Sagawa's corpora |
 | 私たちのコーパス | | the Claude–Gemini corpus | Claude と Gemini に生成させたコーパス（連鎖338件、空グラフ350件）。生成に使っていない会社の判定モデル2つで因果のグラフを確かめたもの | 前の論文 | 我々のコーパス、Claude/Gemini コーパス；our corpus |
 | ChatGPT のコーパス | | the ChatGPT corpus | 同じ手順で ChatGPT に生成させたコーパス（連鎖79件、空グラフ80件） | 前の論文 | |
 | 因果のグラフ、連鎖、空グラフ | | causal graph; chain graph; empty graph | 連鎖は、4つの文が一列に原因から結果へつながるグラフ。空グラフは辺のないグラフ | 前の論文 | causal chain（グラフの意味で） |

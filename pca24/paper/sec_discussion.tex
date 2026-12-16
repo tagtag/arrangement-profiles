@@ -5,14 +5,14 @@
 
 % para: disc.parts
 % claim: D1
-Every quantity made from $\bm{\Delta}_{\mathrm{block}}$ uses only the reversal-antisymmetric parts of the arrangement profiles, be it the block-level entropy production $L\,\Delta_{\mathrm{block}}(\mathrm{ABCD})$ of Ref.~\cite{sagawa2026}, the 24 values of $\bm{\Delta}_{\mathrm{block}}$ or their cyclic contrast: $\bm{\ell}^{\mathrm{a}}$ for the autoregressive models, and $\bm{m}^{\mathrm{a}}$ and $\bm{\sigma}^{\mathrm{a}}$ for the masked language models, which $\bm{\Delta}_{\mathrm{block}}$ contains only in the combination $2\bm{m}^{\mathrm{a}} + \bm{\sigma}^{\mathrm{a}}$ (Table~\ref{tab:parts}).
+Every quantity made from $\bm{\Delta}_{\mathrm{block}}$ uses only the reversal-antisymmetric parts of the arrangement profiles, be it the block-level entropy production $L\,\Delta_{\mathrm{block}}(\mathrm{ABCD})$ of \citet{sagawa2026}, the 24 values of $\bm{\Delta}_{\mathrm{block}}$ or their cyclic contrast: $\bm{\ell}^{\mathrm{a}}$ for the autoregressive models, and $\bm{m}^{\mathrm{a}}$ and $\bm{\sigma}^{\mathrm{a}}$ for the masked language models, which $\bm{\Delta}_{\mathrm{block}}$ contains only in the combination $2\bm{m}^{\mathrm{a}} + \bm{\sigma}^{\mathrm{a}}$ (Table~\ref{tab:parts}).
 Two of the effects that separated causal texts from non-causal texts lie in the reversal-symmetric parts instead: the adjacency of consecutive sentences, measured by the consecutive-pair contrast of $\bm{m}$ and $\bm{\ell}$ (Sections~\ref{sec:res-m-adj} and \ref{sec:res-ar-adj}), and the splitting of sentences B, C and D by sentence A, measured by the ends-minus-middle effect of sentence A in $\bm{\sigma}$ (Section~\ref{sec:res-sigma-split}).
 The weights of both contrasts are unchanged by reversal (Section~\ref{sec:contrasts}), so that both contrasts are zero on every $\bm{\Delta}_\omega$; whatever the model, neither effect can appear in $\bm{\Delta}_{\mathrm{block}}$.
 
 % para: disc.frenesy
 % claim: C4
-In stochastic thermodynamics, the path-space action, the negative logarithm of the probability of a path relative to its probability under a reference process, splits into a part that changes sign under time reversal and a part that does not, and the part that does not is the frenesy~\cite{maes2020}.
-In the framework of Ref.~\cite{sagawa2026}, the reversal of the arrangement plays the role of time reversal, and the block-level entropy production uses only the part that changes sign, $\bm{\ell}^{\mathrm{a}}$.
+In stochastic thermodynamics, the path-space action, the negative logarithm of the probability of a path relative to its probability under a reference process, splits into a part that changes sign under time reversal and a part that does not, and the part that does not is the frenesy~\citep{maes2020}.
+In the framework of \citet{sagawa2026}, the reversal of the arrangement plays the role of time reversal, and the block-level entropy production uses only the part that changes sign, $\bm{\ell}^{\mathrm{a}}$.
 The reversal-symmetric part $\bm{\ell}^{\mathrm{s}}$ thus corresponds to the frenesy.
 The correspondence does not go beyond this split: an arrangement profile has no reference process, and we claim no relation of stochastic thermodynamics, such as a fluctuation theorem, for either part.
 
@@ -20,9 +20,9 @@ The correspondence does not go beyond this split: an arrangement profile has no 
 % claim: D2
 Within the reversal-antisymmetric part, the separation by $\bm{\Delta}_{\mathrm{block}}$ lay more in $V_{(2,1,1)}$ than in $V_{(3,1)}$, and for every model except bert-base-uncased the cyclic contrast alone separated the written texts about as well as the LDA on $V_{(2,1,1)}$ (Tables~\ref{tab:cyclic} and \ref{tab:iso-delta}); the first-order coefficient $c_{11}$ of $\bm{m}^{\mathrm{a}}$ also separated them (Section~\ref{sec:res-dirs-c11}).
 The reversal-symmetric parts, which the entropy production does not use, separated them too.
-The 11-dimensional parts of $\bm{m}$ and $\bm{\ell}$ did so with a cross-validated AUC somewhat below but close to that of the reversal-antisymmetric parts, and across corpus groups (Sections~\ref{sec:res-m-ho} and \ref{sec:res-ar-ho}); for $\bm{\sigma}$, only the 11-dimensional part separated them both when fitted to the corpora of Ref.~\cite{sagawa2026} and evaluated on the Claude–Gemini corpus and the other way round, for all three masked language models (Table~\ref{tab:holdout}).
+The 11-dimensional parts of $\bm{m}$ and $\bm{\ell}$ did so with a cross-validated AUC somewhat below but close to that of the reversal-antisymmetric parts, and across corpus groups (Sections~\ref{sec:res-m-ho} and \ref{sec:res-ar-ho}); for $\bm{\sigma}$, only the 11-dimensional part separated them both when fitted to the corpora of \citet{sagawa2026} and evaluated on the Claude–Gemini corpus and the other way round, for all three masked language models (Table~\ref{tab:holdout}).
 The causal texts thus differ from the non-causal texts in the adjacency of their sentences in both parts: as directed adjacency in the reversal-antisymmetric part (the cyclic contrast) and as undirected adjacency of the consecutive pairs in the reversal-symmetric part (the consecutive-pair contrast).
-Separating causal texts from non-causal texts is therefore not specific to the part of the arrangement profile that the entropy production uses, in line with the conclusion of Ref.~\cite{taguchi2026}.
+Separating causal texts from non-causal texts is therefore not specific to the part of the arrangement profile that the entropy production uses, in line with the conclusion of \citet{taguchi2026}.
 
 % para: disc.split
 % claim: D7
@@ -40,16 +40,16 @@ The word overlap counts only words with the same spelling; paraphrases and close
 
 % para: disc.tok
 % claim: D6
-The midrank of the written arrangement, the quantity of Ref.~\cite{taguchi2026}, depended on the tokenization setting: on the non-causal texts its median was far from $1/2$ in setting 2A, whereas the AUC of the cyclic contrast hardly changed between settings 1, 2A and 2B (Section~\ref{sec:res-cyclic}).
+The midrank of the written arrangement, the quantity of \citet{taguchi2026}, depended on the tokenization setting: on the non-causal texts its median was far from $1/2$ in setting 2A, whereas the AUC of the cyclic contrast hardly changed between settings 1, 2A and 2B (Section~\ref{sec:res-cyclic}).
 A possible reason is that the cyclic contrast is a difference between eight arrangements and does not rest on the value at the written arrangement alone.
 
 % para: disc.prior
 % claim: D3 @6916df0e
 % src: R/pca24_identities.R mixed_shuffles @13edf562
 Earlier uses of rearranged sentences compare the written text with one other arrangement of its sentences.
-The shuffle test asks whether a model scores the written text above the same sentences in a random arrangement~\cite{barzilay2008}, and with a language model the scores are the log-probabilities of the two token sequences~\cite{laban2021}.
-The Continuous Structure Rate is the increase in perplexity under one random arrangement relative to the perplexity of the written text~\cite{cedro2026}, and features based on the perplexity of a text and of one random arrangement of its sentences have been used to detect machine-generated text~\cite{lacava2026}.
+The shuffle test asks whether a model scores the written text above the same sentences in a random arrangement~\citep{barzilay2008}, and with a language model the scores are the log-probabilities of the two token sequences~\citep{laban2021}.
+The Continuous Structure Rate is the increase in perplexity under one random arrangement relative to the perplexity of the written text~\citep{cedro2026}, and features based on the perplexity of a text and of one random arrangement of its sentences have been used to detect machine-generated text~\citep{lacava2026}.
 The shuffle test and the Continuous Structure Rate depend on the arrangement profile only through a difference $f(\mathrm{ABCD}) - f(\pi)$ for one arrangement $\pi$.
 For every one of the \V{id.shuffle.mixed} arrangements $\pi$ other than ABCD, the weight of this difference has both a first-order component and a second-order component, so that the difference mixes the effect of which sentence comes at which place with the effects of pairs of sentences, among them their adjacency.
-The rank of the written arrangement among all arrangements~\cite{barzilay2004} and the midrank of Ref.~\cite{taguchi2026} use all 24 values but reduce them to the rank of one value.
+The rank of the written arrangement among all arrangements~\citep{barzilay2004} and the midrank of \citet{taguchi2026} use all 24 values but reduce them to the rank of one value.
 Decomposing the whole arrangement profile separates these effects from each other, and the reversal-symmetric part from the reversal-antisymmetric part.

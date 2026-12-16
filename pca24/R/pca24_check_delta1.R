@@ -10,7 +10,7 @@
 #   correction/data/runpod_prefix/results_delta   (RunPod A100, float32):
 #       five models on the Claude-Gemini and ChatGPT corpora,
 #       Qwen3-4B-Base also on Sagawa's corpora
-#   order-intervention/results_blkord_sagawa      (ICR CPU, float32):
+#   order-intervention/results_blkord_sagawa      (PBS cluster CPU, float32):
 #       gpt2 ladder on Sagawa's corpora
 # Differences of float32 arithmetic on different hardware are expected at the
 # 1e-5 level per token (gpt2 against Ref. [1]'s published values: 2.4e-5).

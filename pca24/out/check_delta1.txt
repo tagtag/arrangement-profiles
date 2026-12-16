@@ -1,4 +1,4 @@
-# pca24_check_delta1.R  2026-12-07 14:39:32  host fe1
+# pca24_check_delta1.R  2026-12-16 13:20:17  host fe1
 # recomputed: /user1/scl9/tag/LLM/sigma-order-pca24/pca24/delta1/results
 model               corpus           n_new/expected  stored  matched  T_equal  max|dW|    median|dW|  max|dSD|   midrank_differs  verdict
 gpt2                graphcorpus       688/688       688      688      688  0.00e+00   0.00e+00   0.00e+00   0                ok

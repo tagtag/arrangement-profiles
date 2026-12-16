@@ -1,7 +1,7 @@
 #!/bin/bash
 #=====================================================================
-# Measure, before the 96-core run, how fast setting-1 Delta_block runs on an
-# ICR CPU node: Qwen/Qwen3-4B-Base and gpt2-xl, 3 texts per category of the
+# Measure, before the 96-core run, how fast setting-1 Delta_block runs on a
+# CPU node of the PBS cluster: Qwen/Qwen3-4B-Base and gpt2-xl, 3 texts per category of the
 # Claude-Gemini corpus (6 texts each; its texts are the longest of the seven
 # corpora, so the estimate errs on the slow side), 6 threads as one worker of
 # a d1big job.  Prints seconds per text (model loading excluded) and the
@@ -53,5 +53,5 @@ for m in $SMOKE_MODELS; do
     if (m ~ /Qwen/) printf "  -> Qwen3-4B-Base, 1847 texts on 12 workers of 6 threads (6 d1big jobs): about %.1f h\n", 1847 * p / 12 / 3600;
     else printf "  -> %s, 1847 texts on 8 workers of 3 threads (2 d1small jobs; 3 threads are slower than 6): at least %.1f h\n", m, 1847 * p / 8 / 3600 }'
 done
-echo "(gpt2, gpt2-medium and gpt2-large together cost about as much as gpt2-xl, from the ICR runs of results_blkord_sagawa)"
+echo "(gpt2, gpt2-medium and gpt2-large together cost about as much as gpt2-xl, from the runs of results_blkord_sagawa on the PBS cluster)"
 echo "=== done $(date)"

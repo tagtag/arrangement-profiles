@@ -33,12 +33,12 @@ echo "=== pca24 job ${PBS_JOBID:-local}  host $(hostname)  $(date)  cores $NC"
 if [ "$FINAL_DELTA1" = 1 ]; then
   : "${D1:?}"
   Q="$D1/queue"
-  if [ -d "$Q" ]; then       # computed on ICR by the queue (absent for RunPod results)
+  if [ -d "$Q" ]; then       # computed on the PBS cluster by the queue (absent for RunPod results)
     left=$(find "$Q/todo" "$Q/claimed" "$Q/failed" -name '*.task' 2>/dev/null | wc -l)
     echo "=== delta1 queue: done $(ls "$Q/done" 2>/dev/null | wc -l), not done $left"
   fi
   if ! "$RSCRIPT" R/pca24_check_delta1.R --d1 "$D1" --out "$OUT/check_delta1.txt"; then
-    echo "Not every text is recomputed (see above; on ICR: bash $PCA24/submit_delta1.sh status / requeue / submit)."
+    echo "Not every text is recomputed (see above; on the PBS cluster: bash $PCA24/submit_delta1.sh status / requeue / submit)."
     echo "PCA of delta1_* not run."
     exit 1
   fi

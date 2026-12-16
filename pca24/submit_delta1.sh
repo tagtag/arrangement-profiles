@@ -35,8 +35,8 @@ Q="$D1/queue"
 : "${RSCRIPT:=$HOME/miniconda3/envs/r_env/bin/Rscript}"
 : "${QSUB:=qsub}"                         # replaced only by the local test
 
-# model : texts per task : relative cost per text (gpt2 = 1; ICR CPU times of
-# results_blkord_sagawa for the gpt2 ladder, Qwen3-4B-Base assumed)
+# model : texts per task : relative cost per text (gpt2 = 1; CPU times on the PBS
+# cluster of results_blkord_sagawa for the gpt2 ladder, Qwen3-4B-Base assumed)
 MODELS="gpt2:700:1 gpt2-medium:300:2.8 gpt2-large:150:5.6 gpt2-xl:80:9.9 Qwen/Qwen3-4B-Base:40:27"
 CORPORA="graphcorpus graphcorpus_gpt Opus46 GPT54 GPT56 Gemini31 Fable5"
 

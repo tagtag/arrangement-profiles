@@ -1,0 +1,34 @@
+% main_tmlr.tex -- the anonymous version of the paper for the TMLR submission (TMLR style, no option).
+% The same sections as main.tex, with sec_backmatter_anon.tex in place of sec_backmatter.tex
+% (check_paper.R checks this). No authors, acknowledgements, funding, conflict of interest,
+% author contributions or links that name the authors; TMLR asks for those in the OpenReview form.
+\documentclass[10pt]{article}
+\usepackage{tmlr}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{url}
+
+\input{numbers.tex}
+
+\title{What the block-level entropy production of language models leaves out: the reversal-symmetric part of arrangement profiles}
+\author{Anonymous authors}
+
+\begin{document}
+\maketitle
+\input{sec_abstract}
+\input{sec_intro}
+\input{sec_methods}
+\input{sec_results}
+\input{sec_discussion}
+\input{sec_limitations}
+\input{sec_conclusions}
+\input{sec_backmatter_anon}
+\appendix
+\input{sec_appendix}
+
+\bibliography{refs}
+\bibliographystyle{tmlr}
+\end{document}
