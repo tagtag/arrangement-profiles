@@ -1,47 +1,28 @@
-% sec_backmatter.tex -- the sections after the conclusions (paper/outline.md): author contributions (the same
-% text as the earlier papers of Taguchi and Turki), acknowledgements with the
-% use of AI, funding, conflict of interest, and the availability of data, scripts and code.
+% sec_backmatter.tex -- the sections after the conclusions (paper/outline.md), with the headings and in the
+% order of the Elsevier guide for authors (2026-12-16): author contributions in CRediT roles, competing
+% interests, funding, the availability of data, scripts and code, the use of generative AI, and acknowledgements.
 % No claim; every paragraph is  % claim: -.
 
-\section*{Author contributions}
+\section*{CRediT authorship contribution statement}
 
 % para: back.contrib
 % claim: -
-Y.-H.T. planned the study and performed the analyses.
-Y.-H.T. and T.T. evaluated the results and wrote and reviewed the manuscript.
-Conceptualization, data curation, and analysis were performed by Y.-H.T.
-All the authors have read and agreed to the published version of the manuscript.
+\textbf{Y.-H. Taguchi:} Conceptualization, Methodology, Data curation, Formal analysis, Software, Writing -- original draft, Writing -- review \& editing.
+\textbf{Turki Turki:} Validation, Writing -- original draft, Writing -- review \& editing.
 
-\section*{Acknowledgements}
-
-% para: back.ack
-% claim: -
-Computation time was provided by the SuperComputer System, Institute for Chemical Research, Kyoto University.
-
-% para: back.ai
-% claim: -
-During the preparation of this manuscript, the authors used Claude Opus 5.5 (Anthropic) to support the drafting and revision of the English text.
-The authors also used Claude Opus 5.5 to support the writing of the analysis and verification scripts.
-The authors designed the study and fixed every claim and every term of the paper.
-The AI-assisted outputs are the English text of every section and the analysis and verification scripts.
-The authors reviewed, validated and critically assessed all AI-assisted outputs, including every sentence, every number and every script.
-The authors validated the scripts by running them, together with the self-tests and the checks of the repository (Data, scripts, code, and supplementary information availability).
-The authors take full responsibility for the content of the manuscript.
-Section~\ref{sec:texts} describes the large language models that generated the written texts and those that judged them.
-
-\section*{Funding}
-
-% para: back.fund
-% claim: -
-No funding agency supported the research of this paper.
-
-\section*{Conflict of interest disclosure}
+\section*{Declaration of competing interest}
 
 % para: back.coi
 % claim: -
 The authors declare no competing interests.
 
-\section*{Data, scripts, code, and supplementary information availability}
+\section*{Funding}
+
+% para: back.fund
+% claim: -
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sector.
+
+\section*{Data availability}
 
 % para: back.data
 % claim: -
@@ -50,3 +31,22 @@ The releases of the repository are archived on Zenodo under the DOI \url{https:/
 The line at the foot of each page gives the commit from which this version of the paper was built.
 The Claude--Gemini corpus, the ChatGPT corpus and the values of \citet{taguchi2026} that this paper uses are archived on Zenodo with the DOI \url{https://doi.org/10.5281/zenodo.24975472}.
 The corpora of \citet{sagawa2026} are available from \url{https://github.com/taksagawa/Paper2026}.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+
+% para: back.ai
+% claim: -
+During the preparation of this manuscript, the authors used Claude Opus 5.5 (Anthropic) to support the drafting and revision of the English text.
+The authors also used Claude Opus 5.5 to support the writing of the analysis and verification scripts.
+The authors designed the study and fixed every claim and every term of the paper.
+The AI-assisted outputs are the English text of every section and the analysis and verification scripts.
+The authors reviewed, validated and critically assessed all AI-assisted outputs, including every sentence, every number and every script.
+The authors validated the scripts by running them, together with the self-tests and the checks of the repository (Data availability).
+The authors take full responsibility for the content of the manuscript.
+Section~\ref{sec:texts} describes the large language models that generated the written texts and those that judged them.
+
+\section*{Acknowledgements}
+
+% para: back.ack
+% claim: -
+Computation time was provided by the SuperComputer System, Institute for Chemical Research, Kyoto University.

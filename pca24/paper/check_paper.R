@@ -28,9 +28,10 @@
 #                            introduction preview later words and are exempt from the first
 #                            half; see PREVIEW_FILES in paper_lib.R).  Paragraphs of the
 #                            plan not yet written: a note (an error with --final)
-#  11. the two main files   main_tmlr.tex (the anonymous TMLR version) reads the sections of
+#  11. the other main files main_tmlr.tex (the anonymous TMLR version) reads the sections of
 #                            main.tex in the same order, with sec_backmatter_anon for
-#                            sec_backmatter, and has the same title
+#                            sec_backmatter; main_neuro.tex (the Neurocomputing version)
+#                            reads them all in the same order; both have the title of main.tex
 # Tags: see paper_lib.R.  A stale fingerprint or checksum is fixed by re-reading the
 # paragraph and then  Rscript paper/stamp.R FILE:LINE  (which records it in revisions.md).
 #
@@ -102,15 +103,17 @@ tex_files_in_order <- function(paper) {
 }
 
 # main_tmlr.tex (the anonymous TMLR version) must read the sections of main.tex in the same order,
-# with sec_backmatter_anon in place of sec_backmatter, and must have the same title
+# with sec_backmatter_anon in place of sec_backmatter (anon = TRUE); main_neuro.tex (the Neurocomputing
+# version) must read them all in the same order (anon = FALSE); both must have the title of main.tex
 tex_inputs <- function(lines) { m <- tex_strip_comment(lines); inp <- regmatches(m, regexec("\\\\input\\{(sec_[^}]+)\\}", m))
   sub("\\.tex$", "", vapply(Filter(length, inp), `[`, "", 2)) }
 tex_title <- function(lines) sub("^.*\\\\title\\{(.*)\\}\\s*$", "\\1", grep("\\\\title\\{", tex_strip_comment(lines), value = TRUE))
-check_mains <- function(main, anon) {
-  if (is.null(anon)) return(character())
-  want <- sub("^sec_backmatter$", "sec_backmatter_anon", tex_inputs(main)); got <- tex_inputs(anon); e <- character()
-  if (!identical(want, got)) e <- sprintf("main_tmlr.tex reads %s; main.tex asks for %s", paste(got, collapse = " "), paste(want, collapse = " "))
-  if (!identical(tex_title(main), tex_title(anon))) e <- c(e, "main_tmlr.tex and main.tex have different titles")
+check_mains <- function(main, other, name = "main_tmlr.tex", anon = TRUE) {
+  if (is.null(other)) return(character())
+  want <- tex_inputs(main); if (anon) want <- sub("^sec_backmatter$", "sec_backmatter_anon", want)
+  got <- tex_inputs(other); e <- character()
+  if (!identical(want, got)) e <- sprintf("%s reads %s; main.tex asks for %s", name, paste(got, collapse = " "), paste(want, collapse = " "))
+  if (!identical(tex_title(main), tex_title(other))) e <- c(e, sprintf("%s and main.tex have different titles", name))
   e
 }
 
@@ -144,8 +147,9 @@ run_paper_checks <- function(R, final = FALSE) {
   paras <- unlist(lapply(tex_files_in_order(paper), function(f) tex_paragraphs(readLines(f, warn = FALSE, encoding = "UTF-8"), basename(f))), recursive = FALSE)
   pr <- check_plan(paras, read_plan(readLines(file.path(paper, "outline.md"), warn = FALSE, encoding = "UTF-8")))
   E$plan <- pr$errors
-  an <- file.path(paper, "main_tmlr.tex")
-  E$mains <- check_mains(readLines(file.path(paper, "main.tex"), warn = FALSE), if (file.exists(an)) readLines(an, warn = FALSE))
+  an <- file.path(paper, "main_tmlr.tex"); ne <- file.path(paper, "main_neuro.tex"); mm <- readLines(file.path(paper, "main.tex"), warn = FALSE)
+  E$mains <- c(check_mains(mm, if (file.exists(an)) readLines(an, warn = FALSE)),
+               check_mains(mm, if (file.exists(ne)) readLines(ne, warn = FALSE), "main_neuro.tex", anon = FALSE))
   if (length(pr$unwritten)) { m <- sprintf("paragraphs of the plan not written yet: %s", paste(pr$unwritten, collapse = ", ")); if (final) E$plan <- c(E$plan, m) else notes <- c(notes, m) }
   list(errors = E, notes = notes, n_tex = length(texs))
 }
@@ -226,6 +230,12 @@ selftest_paper <- function() {
   ok["mains_commented_input"] <- has(check_mains(mA, c("\\title{T}", "% \\input{sec_a}", "\\input{sec_backmatter_anon}", "\\input{sec_appendix}")), "main_tmlr.tex reads")
   ok["mains_title"] <- has(check_mains(mA, c("\\title{U}", "\\input{sec_a}", "\\input{sec_backmatter_anon}", "\\input{sec_appendix}")), "different titles")
   ok["mains_absent"] <- !length(check_mains(mA, NULL))
+  cn <- function(x) check_mains(mA, x, "main_neuro.tex", anon = FALSE)
+  ok["mains_neuro_good"] <- !length(cn(c("\\documentclass{elsarticle}", "\\title{T}", "\\input{sec_a}", "\\input{sec_backmatter}", "\\input{sec_appendix}")))
+  ok["mains_neuro_anon_backmatter"] <- has(cn(c("\\title{T}", "\\input{sec_a}", "\\input{sec_backmatter_anon}", "\\input{sec_appendix}")), "main_neuro.tex reads")
+  ok["mains_neuro_missing_section"] <- has(cn(c("\\title{T}", "\\input{sec_backmatter}", "\\input{sec_appendix}")), "main_neuro.tex reads")
+  ok["mains_neuro_order"] <- has(cn(c("\\title{T}", "\\input{sec_backmatter}", "\\input{sec_a}", "\\input{sec_appendix}")), "main_neuro.tex reads")
+  ok["mains_neuro_title"] <- has(cn(c("\\title{U}", "\\input{sec_a}", "\\input{sec_backmatter}", "\\input{sec_appendix}")), "main_neuro.tex and main.tex have different titles")
   # the introduction may use a later paragraph's word, but not out of plan order or without its own words
   ok["plan_intro_preview"] <- !length(cp(tex_paragraphs(c("% para: p.one", "% claim: M1", "The written text gives $x_\\pi$ with a leading space."), "sec_intro.tex"), two))
   ok["plan_intro_own_word"] <- has(cp(tex_paragraphs(c("% para: p.one", "% claim: M1", "The written text only."), "sec_intro.tex"), two), "should first use")

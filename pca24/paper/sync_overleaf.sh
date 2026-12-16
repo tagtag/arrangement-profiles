@@ -13,7 +13,7 @@
 #   bash paper/sync_overleaf.sh fetch           Overleaf's edits since the last send, as a patch
 #                                               for pca24/paper (/tmp/overleaf_edits.patch)
 #
-# Files exchanged: main.tex, main_tmlr.tex, sec_*.tex, refs.bib, tmlr.sty, tmlr.bst, fig/ (written in pca24/paper or in Overleaf),
+# Files exchanged: main.tex, main_tmlr.tex, main_neuro.tex, sec_*.tex, refs.bib, tmlr.sty, tmlr.bst, elsarticle.cls, elsarticle-harv.bst, fig/ (written in pca24/paper or in Overleaf),
 # and numbers.tex, build_info.tex (generated here; an edit to them in Overleaf stops the script).
 # The repository is the master copy: Overleaf's edits come back only through fetch, a patch
 # that is applied, checked (paper/check_paper.R) and committed in pca24/paper.
@@ -31,7 +31,7 @@ PAPER="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PCA24="$(dirname "$PAPER")"
 OVL="${OVERLEAF_DIR:-$HOME/LLM2/LLM_paper_2}"
 PATCH="${OVERLEAF_PATCH:-/tmp/overleaf_edits.patch}"
-WRITTEN=(main.tex main_tmlr.tex 'sec_*.tex' refs.bib fig tmlr.sty tmlr.bst)   # pathspecs of the files written by people (tmlr.sty and tmlr.bst: the TMLR style, not modified)
+WRITTEN=(main.tex main_tmlr.tex main_neuro.tex 'sec_*.tex' refs.bib fig tmlr.sty tmlr.bst elsarticle.cls elsarticle-harv.bst)   # pathspecs of the files written by people (tmlr.sty and tmlr.bst: the TMLR style; elsarticle.cls and elsarticle-harv.bst: the Elsevier class; neither modified)
 GENERATED=(numbers.tex build_info.tex)               # written by paper/make_numbers.R and paper/build.R
 
 die() { echo "STOPPED: $*" >&2; exit 1; }
@@ -41,7 +41,7 @@ BR=$(git -C "$OVL" symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null | s
 REMOTE="origin/$BR"
 
 # the exchanged files present in a directory (relative names)
-files_in() { (cd "$1" && { ls main.tex main_tmlr.tex sec_*.tex refs.bib tmlr.sty tmlr.bst numbers.tex build_info.tex 2>/dev/null || true; [ -d fig ] && find fig -type f; true; } | sort -u); }
+files_in() { (cd "$1" && { ls main.tex main_tmlr.tex main_neuro.tex sec_*.tex refs.bib tmlr.sty tmlr.bst elsarticle.cls elsarticle-harv.bst numbers.tex build_info.tex 2>/dev/null || true; [ -d fig ] && find fig -type f; true; } | sort -u); }
 # the last commit made by a send
 last_send() { git -C "$OVL" log --format=%H -E --grep='^pca24 [0-9a-f]{7,}' -1 "$REMOTE" 2>/dev/null || true; }
 # files changed on GitHub after the last send (or since the start when nothing was sent)
@@ -64,7 +64,7 @@ status)
   echo "files that differ between pca24/paper and GitHub:"
   any=0
   for f in $( { files_in "$PAPER"; git -C "$OVL" ls-tree -r --name-only "$REMOTE"; } | sort -u); do
-    case "$f" in main.tex|main_tmlr.tex|sec_*.tex|refs.bib|tmlr.sty|tmlr.bst|numbers.tex|build_info.tex|fig/*) ;; *) echo "  (only on GitHub, not exchanged) $f"; continue;; esac
+    case "$f" in main.tex|main_tmlr.tex|main_neuro.tex|sec_*.tex|refs.bib|tmlr.sty|tmlr.bst|elsarticle.cls|elsarticle-harv.bst|numbers.tex|build_info.tex|fig/*) ;; *) echo "  (only on GitHub, not exchanged) $f"; continue;; esac
     if ! same_as_paper "$f"; then any=1
       if [ ! -f "$PAPER/$f" ]; then echo "  only on GitHub: $f"; elif ! git -C "$OVL" cat-file -e "$REMOTE:$f" 2>/dev/null; then echo "  only in pca24/paper: $f"; else echo "  differs: $f"; fi; fi
   done

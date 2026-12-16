@@ -108,7 +108,8 @@ files.
 - `paper/build.R` runs the numbers and the checks, and builds the PDFs of
   `paper/main.tex`, the version with the names of the authors, with the
   commit, the state of the numbers and the result of the checks in its footer,
-  and of `paper/main_tmlr.tex`, the anonymous version for double-blind review.
+  of `paper/main_tmlr.tex`, the anonymous version for double-blind review, and
+  of `paper/main_neuro.tex`, the version for Neurocomputing.
 - `paper/make_supplement.sh` makes the anonymous supplementary material for
   the review from the last commit, and checks it; `paper/README_supplement.md`
   is its README.

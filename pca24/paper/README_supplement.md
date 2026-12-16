@@ -57,8 +57,9 @@ for f in R/*.R paper/*.R; do grep -q -- --selftest "$f" && Rscript "$f" --selfte
   `paper/make_numbers.R` then writes the same `paper/numbers.tex` as the one
   here, except for its status line, which says `unchecked here` instead of
   `fresh`.
-- The files that name the authors: the LaTeX source of the version with the
-  names (`main.tex`) and its back matter (`sec_backmatter.tex`), the licence
+- The files that name the authors: the LaTeX source of the versions with the
+  names (`main.tex`, and a version in the style of a journal with the files
+  that only it uses) and their back matter (`sec_backmatter.tex`), the licence
   file and the README at the top of the repository.
 - The working files of the authors, which are in Japanese (`outline.md`,
   `outline_values.md`, `glossary.md` and `revisions.md` in `pca24/paper/`),

@@ -43,7 +43,7 @@ LIMIT=${MAKE_SUPPLEMENT_LIMIT:-100000000}
 # relative to pca24/: the files that name the authors, the working files in Japanese and the
 # files that only the checks of the paper sources use, the instructions for RunPod in Japanese,
 # the helper for the online editor, this script, and its README (which becomes README.md)
-DROP=(paper/main.tex paper/sec_backmatter.tex paper/build_info.tex
+DROP=(paper/main.tex paper/main_neuro.tex paper/elsarticle.cls paper/elsarticle-harv.bst paper/sec_backmatter.tex paper/build_info.tex
       paper/outline.md paper/outline_values.md paper/glossary.md paper/revisions.md
       paper/check_paper.R paper/check_terms.R paper/check_glossary.R paper/paper_lib.R
       paper/allowed_numbers.tsv paper/stamp.R paper/build.R

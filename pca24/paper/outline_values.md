@@ -13,7 +13,7 @@
 
 | 節 | 内容 | 主張 |
 | --- | --- | --- |
-| 要旨 | 題：What the block-level entropy production of language models leaves out: the reversal-symmetric part of arrangement profiles（2026-12-14 決定）。1段落、数は入れない：沙川のブロック単位のエントロピー生成、σ と同じく値の一部しか使わない、24通りの並べ方のプロファイルと4つの部分、反対称な部分だけを使う（対称な部分は frenesy にあたる）、巡回の対比、対称な部分もほぼ同じくらい分ける、特有ではない、単語の重なりの対照 | C1、C4、C6、C16、C24、D1、D2、D4、D5 |
+| 要旨 | 題：What the block-level entropy production of language models leaves out: the reversal-symmetric part of arrangement profiles（2026-12-14 決定）。1段落、数は入れない、250語以内（Neurocomputing、2026-12-16）：沙川のブロック単位のエントロピー生成、σ と同じく値の一部しか使わない、24通りの並べ方のプロファイルと4つの部分、反対称な部分だけを使う（対称な部分は frenesy にあたる）、巡回の対比、対称な部分もほぼ同じくらい分ける、特有ではない、単語の重なりの対照 | C1、C4、C6、C16、C24、D1、D2、D4、D5 |
 | 1 序論 | 沙川のブロック単位のエントロピー生成は因果の文章で大きい傾向。前の論文：分けることは先頭空白に左右され、σ はゼロを持つが弱くしか分けず、分けることはエントロピー生成の証拠にならない。どちらもモデルが与える値の一部しか使わない（先行研究の並べ替えも1つの並べ方と比べる）。24通りの値を並べ方のプロファイルとして全部使い、マスクを外す順序の入れ替えと逆順で4つの部分に分ける。frenesy との対応。結果の予告と節の順 | C1–C4、D2、D4、D5 の予告（M1、M2、M4 の数を使う） |
 | 2 方法 | コーパスと、文章を生成した大規模言語モデル（2.1）。文章の解析に使ったモデル、トークン化の設定 ①、②-A、②-B、対数確率（2.2）。ℓ、ℓ_ω、m、Δ_ω、σ と4つの部分（2.3）。S_4 の成分と一次の対比（2.4）。PCA（2.5）。巡回の対比、隣り合うことの効果、A を両端に置く効果、文ごとの寄与、単語の重なり（2.6）。統計と、事前に決めた解析と探索の区別（2.7） | C1–C3、M1–M7、C14a、C22 |
 | 3.1 | Δ_block の PCA：第4主成分が巡回の型。巡回の対比はトークン化の設定に左右されない | C5–C7 |
@@ -27,7 +27,8 @@
 | 4 議論 | Δ_block から作る量はどれも反対称な部分だけを使い、対称な部分の2つの効果は原理的に現れない。確率熱力学との対応（frenesy）。因果の文章を分けることはエントロピー生成が使う部分に特有ではない。A を両端に置く効果の中身。単語の重なりの対照。トークン化の設定と巡回の対比。先行研究の1回の並べ替えの量は一次と二次の成分の混ざったもの | C4、D1–D7 |
 | 5 限界 | 4文だけ、大規模言語モデルが生成した文章だけ、探索で見つけた効果は新しい文章で確かめる必要、仕組みが分かっていない2つのこと、単語の重なりの対照の範囲 | L1–L4、L6、L7（L5 は外した。方法 2.2 にある） |
 | 6 結論 | 4つの部分への分け方。Δ_block は反対称な部分だけを使う。対称な部分も因果の文章を分け、分けることはエントロピー生成が使う部分に特有ではない。1つの並べ方とだけ比べる量は位置と隣り合いの効果を混ぜる。言語モデルを使わない対照を並べて示すべき | C1、C2、D1〜D5 から（新しい主張はない。2026-12-14 に足した） |
-| 結論の後の節 | 著者の貢献（過去の論文と同じ文）、謝辞（計算時間と AI の使い方）、研究資金、利益相反、Data, scripts, code, and supplementary information availability。番号のない節で、結論と付録 A の間（2026-12-15 決定） | − |
+| 結論の後の節 | Elsevier の投稿案内の見出しと順（2026-12-16）：CRediT authorship contribution statement、Declaration of competing interest、Funding、Data availability、Declaration of generative AI and AI-assisted technologies in the manuscript preparation process、Acknowledgements。番号のない節で、結論と付録 A の間（2026-12-15 決定）。arXiv の名前入りの版（main.tex）と共通 | − |
+| Neurocomputing の版 | main_neuro.tex：Elsevier の elsarticle のクラス（版 3.3、手を加えずに同梱）で、main.tex と同じ節を同じ順に読む。10pt で本文の幅は main.tex と同じ（表がそのまま収まる）。表題のページに所属の住所、責任著者のメール、キーワード7つ。参考文献の様式は elsarticle-harv。2026-12-16 | − |
 | 結論の後の節（匿名の版） | TMLR の投稿用の main_tmlr.tex では sec_backmatter_anon.tex を読む：AI の使い方と Data availability だけ（著者の貢献、謝辞、研究資金、利益相反は OpenReview のフォームで申告）。2026-12-16 | − |
 | 付録 A | 単語の重なりで除いた機能語の一覧 | − |
 
@@ -245,12 +246,12 @@
 | lim.mech | L4, L6 | 説明のない2つのこと：LLaDA と iLLaDA で B、C、D が分けられることの損が因果の文章で右から組み立てるときだけ大きいこと（4節）。bert-base が LLaDA 系と違うことが、1つのマスク率 15% で訓練されたことで説明できるか（3.7） |  |
 | lim.overlap | L7 | 単語の重なりの対照は同じ綴りの単語だけ（語形のまま、語尾を削った版）。言い換えや意味の近さは見ていない |  |
 | concl | C1, C2, D1, D2, D3, D4, D5 | 1段落：(1) 24通りの対数確率を並べ方のプロファイルとし、MLM の48個の値は4つの部分に過不足なく分かれる。(2) Δ_block から作る量はエントロピー生成も含め反対称な部分だけを使う。(3) 因果の文章の違いは、反対称な部分では向きのある隣り合い（巡回の対比）、対称な部分では続く文の向きを問わない隣り合いと B、C、D が A で分けられることで、対称な部分もほぼ同じくらい分ける。(4) 分けることはエントロピー生成が使う部分に特有ではない。(5) 1つの並べ方との比較は位置と文の組の効果を混ぜ、プロファイル全体の分解で分けられる。(6) 続く組の対比は単語の重なりでは説明されないが、ChatGPT のコーパスは重なりだけでほぼ分かれるので、言語モデルを使わない対照と並べて示すべき |  |
-| back.contrib | - | 著者の貢献：田口と Turki の過去の論文と同じ文（2026-12-15。Biology 2026 の orphan gene の論文の版1、Preprints 202608.1930 で確かめた） |  |
-| back.ack | - | 謝辞：化研のスーパーコンピュータの計算時間 |  |
-| back.ai | - | 謝辞：AI の使い方（前の論文の PCI 版の文を著者2人に合わせる）。Claude Opus 5.5 で英語の文章と解析・検証のスクリプトを書く支援を受けた。研究の設計、主張と用語は著者が決めた。すべての出力を著者が確かめた。スクリプトは自己テストとリポジトリの検査とともに走らせて確かめた。責任は著者。文章を生成した大規模言語モデルと判定したモデルは 2.1 |  |
-| back.fund | - | 研究資金：なし |  |
+| back.contrib | - | 著者の貢献：Elsevier が求める CRediT の役割名で書く（2026-12-16。それまでは田口と Turki の過去の論文と同じ文）。田口：Conceptualization、Methodology、Data curation、Formal analysis、Software、Writing – original draft、Writing – review & editing。Turki：Validation、Writing – original draft、Writing – review & editing |  |
 | back.coi | - | 利益相反：なし（PCI 指定の文は、投稿先が TMLR になったので 2026-12-16 に外した） |  |
-| back.data | - | コード、この論文で計算した値、すべての解析の出力ファイル（3節で取り上げない事前の解析を含む）は https://github.com/tagtag/arrangement-profiles にある。リリースは Zenodo に預け、全版の DOI（10.5281/zenodo.25272552）を書く。各ページの下の行が論文を作ったコミットを示す。私たちと ChatGPT のコーパスと前の論文の値は前の論文の Zenodo v2.1.0（10.5281/zenodo.24975472）[taguchi2026]。沙川のコーパスは https://github.com/taksagawa/Paper2026 |  |
+| back.fund | - | 研究資金：なし。Elsevier の投稿案内の決まり文句で書く（2026-12-16） |  |
+| back.data | - | 見出しは Data availability（2026-12-16）。コード、この論文で計算した値、すべての解析の出力ファイル（3節で取り上げない事前の解析を含む）は https://github.com/tagtag/arrangement-profiles にある。リリースは Zenodo に預け、全版の DOI（10.5281/zenodo.25272552）を書く。各ページの下の行が論文を作ったコミットを示す。私たちと ChatGPT のコーパスと前の論文の値は前の論文の Zenodo v2.1.0（10.5281/zenodo.24975472）[taguchi2026]。沙川のコーパスは https://github.com/taksagawa/Paper2026 |  |
+| back.ai | - | AI の使い方（前の論文の PCI 版の文を著者2人に合わせる）。見出しは Elsevier の決まった見出し（2026-12-16）。Claude Opus 5.5 で英語の文章と解析・検証のスクリプトを書く支援を受けた。研究の設計、主張と用語は著者が決めた。すべての出力を著者が確かめた。スクリプトは自己テストとリポジトリの検査とともに走らせて確かめた。責任は著者。文章を生成した大規模言語モデルと判定したモデルは 2.1 |  |
+| back.ack | - | 謝辞：化研のスーパーコンピュータの計算時間。Elsevier の投稿案内に従い、結論の後の節の最後に置く（2026-12-16） |  |
 | app.fw | - | 付録：単語から除いた機能語の一覧（pca24_overlap.R の FUNCTION_WORDS、アルファベット順） |  |
 | anon.ai | - | 匿名の版（main_tmlr.tex）の AI の使い方：back.ai と同じ文。ただしスクリプトの確かめはリポジトリではなく「スクリプトに付いた自己テストと検査」と書く。見出しは Use of AI |  |
 | anon.data | - | 匿名の版の Data availability：コード、この論文で計算した値、すべての解析の出力ファイルは DOI つきの公開リポジトリにあるが、匿名の査読のため引かない。補足資料に著者名を除いて入れる（解析が描く図は入れない。スクリプトで描き直せる。2026-12-16）。前の論文のコーパスと値の Zenodo（[taguchi2026]）と沙川のコーパスの GitHub は back.data と同じ |  |
@@ -258,4 +259,4 @@
 ## 未決
 
 - 新しいリポジトリは tagtag/arrangement-profiles（2026-12-15 決定）。arXiv に出す日に public にし、v1.0.0 のリリースで得た全版の DOI を本文に入れる（2026-12-16 決定）。2.7 で「本文で取り上げない事前の解析の結果は、コードと一緒に公開する出力ファイルにある」と書いた（2026-12-13）。
-- 投稿先は TMLR → JAIR → SciPost Physics Core の順（2026-12-16、共著者の了承）。TMLR は二重盲検で、TMLR のスタイルファイル（tmlr.sty、tmlr.bst）を使う。PCI StatML 用の標本の大きさの根拠は、PCI に出さないので要らない。
+- 投稿先は TMLR → JAIR → SciPost Physics Core の順と決めていた（2026-12-16、共著者の了承）が、TMLR は12月の休みで 2027-01-04 まで新規投稿を受け付けず、待てないので Neurocomputing（Elsevier）に出す（2026-12-16。共著者には事後に知らせる）。JAIR は再現性のチェックリストに partially が多すぎ、SciPost Physics Core は生成 AI の規則（文章の手直しを超える使い方はおそらく許されないとする）、Computational Linguistics は敷居が高すぎ、NEJLT は IF がないので外した。TMLR 用の匿名の版（main_tmlr.tex、sec_backmatter_anon.tex）は残す。PCI StatML 用の標本の大きさの根拠は、PCI に出さないので要らない。

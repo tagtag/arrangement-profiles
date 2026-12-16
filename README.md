@@ -46,7 +46,7 @@ Rscript paper/run_step.R all     # every analysis step; writes out/ and the reco
 Rscript paper/check_fresh.R      # every output table against the record of the run that made it
 Rscript paper/make_numbers.R     # every number of the paper, from the output tables -> paper/numbers.tex
 Rscript paper/check_paper.R      # the checks of the paper sources
-Rscript paper/build.R            # numbers, checks and, where latexmk is installed, paper/build/main.pdf and main_tmlr.pdf
+Rscript paper/build.R            # numbers, checks and, where latexmk is installed, paper/build/main.pdf, main_tmlr.pdf and main_neuro.pdf
 ```
 
 The scripts need R (version 4.2.0 was used) and the R package `jsonlite`.
@@ -103,6 +103,9 @@ In `pca24/paper/`, `main.tex` is the version of the paper with the names of
 the authors and `main_tmlr.tex` the anonymous version for double-blind review.
 Both read the same `sec_*.tex`, except that `main_tmlr.tex` reads
 `sec_backmatter_anon.tex` in place of `sec_backmatter.tex`.
+`main_neuro.tex` is the version for the submission to Neurocomputing, in the
+Elsevier class `elsarticle` (`elsarticle.cls` and `elsarticle-harv.bst`, not
+modified); it reads the same `sec_*.tex` as `main.tex`.
 `outline.md` (claims and their evidence), `glossary.md` (the terms of the
 paper) and `revisions.md` (corrections of quoted numbers) are the authors'
 working files, in Japanese; `check_paper.R` reads them. `sync_overleaf.sh`

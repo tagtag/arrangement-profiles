@@ -51,7 +51,7 @@ run_build <- function(R, final = FALSE) {
   cat(sprintf("\n== LaTeX  (footer: %s)\n", footer))
   if (!nzchar(Sys.which("latexmk"))) { cat("latexmk is not installed here: paper/build_info.tex written; compile elsewhere (Overleaf)\n"); return(if (n > 0) 1L else 0L) }
   old <- setwd(paper); on.exit(setwd(old))
-  for (m in c("main", if (file.exists("main_tmlr.tex")) "main_tmlr")) {   # the version with the authors, and the anonymous TMLR version
+  for (m in c("main", if (file.exists("main_tmlr.tex")) "main_tmlr", if (file.exists("main_neuro.tex")) "main_neuro")) {   # the version with the authors, the anonymous TMLR version and the Neurocomputing version
     lx <- system2("latexmk", c("-pdf", "-interaction=nonstopmode", "-halt-on-error", "-outdir=build", paste0(m, ".tex")), stdout = TRUE, stderr = TRUE)
     st_l <- attr(lx, "status"); if (!is.null(st_l) && st_l != 0) { cat(tail(lx, 30), sep = "\n"); cat(sprintf("\nLaTeX FAILED (paper/build/%s.log)\n", m)); return(1L) }
     w <- grep("Warning|undefined", readLines(file.path("build", paste0(m, ".log")), warn = FALSE), value = TRUE)
