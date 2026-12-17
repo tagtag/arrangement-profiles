@@ -258,3 +258,4 @@
 
 - 新しいリポジトリは tagtag/arrangement-profiles（2026-12-15 決定）。arXiv に出す日に public にし、v1.0.0 のリリースで得た全版の DOI を本文に入れる（2026-12-16 決定）。2.7 で「本文で取り上げない事前の解析の結果は、コードと一緒に公開する出力ファイルにある」と書いた（2026-12-13）。
 - 投稿先は TMLR → JAIR → SciPost Physics Core の順と決めていた（2026-12-16、共著者の了承）が、TMLR は12月の休みで 2027-01-04 まで新規投稿を受け付けず、待てないので Neurocomputing（Elsevier）に出す（2026-12-16。共著者には事後に知らせる）。JAIR は再現性のチェックリストに partially が多すぎ、SciPost Physics Core は生成 AI の規則（文章の手直しを超える使い方はおそらく許されないとする）、Computational Linguistics は敷居が高すぎ、NEJLT は IF がないので外した。TMLR 用の匿名の版（main_tmlr.tex、sec_backmatter_anon.tex）は残す。PCI StatML 用の標本の大きさの根拠は、PCI に出さないので要らない。
+- arXiv に 2612.26012 として告知された（v1、2026-12-17）。同じ日に Neurocomputing に投稿した（Regular article、購読型）。README と Zenodo の記録（.zenodo.json の related_identifiers）に arXiv の番号を入れ、v1.0.1 を出す。改訂のときに main_neuro.tex の付録の参照を直す（elsarticle では本文の「Appendix~\ref{app:fw}」が「Appendix Appendix A」になる。2026-12-17 に直さずに出すと決めた）。

@@ -2,7 +2,8 @@
 
 Code and computed values for the paper *What the block-level entropy production
 of language models leaves out: the reversal-symmetric part of arrangement
-profiles*, by Y.-H. Taguchi and Turki Turki (arXiv identifier to be added).
+profiles*, by Y.-H. Taguchi and Turki Turki, arXiv:2612.26012
+(https://arxiv.org/abs/2612.26012).
 
 Releases are archived on Zenodo under the DOI
 https://doi.org/10.5281/zenodo.25272552, which covers all released versions.
